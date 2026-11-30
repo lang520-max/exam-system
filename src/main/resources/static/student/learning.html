@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人刷题 · 在线考试系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/learning.css">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+</head>
+<body>
+<nav id="nav"></nav>
+
+<div class="container ln-page">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">个人刷题</h1>
+      <p class="page-sub">
+        先标记哪些知识点自己不会，系统据此推荐练习。练习范围由你自己选，今日任务帮你组合到期复习、薄弱巩固和新题。
+        <strong>近期表现只是根据最近 30 天真实作答算出的启发式判断</strong>，不代表考试通过率。
+      </p>
+    </div>
+  </div>
+
+  <div id="unavailable"></div>
+
+  <div id="content" style="display:none">
+    <div class="ln-grid">
+      <div class="ln-stack">
+
+        <!-- 1 · 题库 -->
+        <div class="card">
+          <h3 class="card-title">选择题库</h3>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="bank">题库 / 科目</label>
+              <select id="bank"></select>
+            </div>
+            <div class="form-row">
+              <label>这个题库</label>
+              <div id="bank-meta" class="ln-muted">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 · 自由练题 -->
+        <div class="card">
+          <h3 class="card-title">选择练习范围</h3>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="f-category">知识点</label>
+              <select id="f-category"><option value="">全部知识点</option></select>
+            </div>
+            <div class="form-row">
+              <label for="f-type">题型</label>
+              <select id="f-type">
+                <option value="">全部题型</option>
+                <option value="0">单选题</option>
+                <option value="1">多选题</option>
+                <option value="2">判断题</option>
+                <option value="3">填空题</option>
+                <option value="4">简答题</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="f-difficulty">难度</label>
+              <select id="f-difficulty">
+                <option value="">全部难度</option>
+                <option value="1">简单</option>
+                <option value="2">中等</option>
+                <option value="3">困难</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="f-count">题量</label>
+              <select id="f-count">
+                <option value="5">5 道</option>
+                <option value="10" selected>10 道</option>
+                <option value="20">20 道</option>
+                <option value="30">30 道</option>
+                <option value="50">50 道</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:4px">
+            <button class="btn" id="btn-recommend">推荐练习</button>
+            <button class="btn btn-ghost" id="btn-random">随机练习</button>
+            <span class="ln-muted" id="pool-hint"></span>
+          </div>
+          <p class="ln-muted" style="margin:10px 0 0">
+            推荐练习按「到期复习 → 薄弱知识点 → 还没练过」分配题量，只在你选的范围里出题；
+            48 小时内做过的题不会重复推荐，题不够时会如实少给。随机练习不设冷却，可主动重练。
+          </p>
+        </div>
+        <div class="card" id="daily-card">
+          <h3 class="card-title">今日任务与间隔复习</h3>
+          <p class="ln-muted">使用上面选择的题库、知识点、题型、难度和题量。目标为 40% 到期复习、40% 薄弱巩固、20% 新题；某类不足时补入其他可练题，不提前抽未到期的复习题。</p>
+          <div id="daily-summary" class="ln-daily-summary" aria-live="polite">选择范围后生成今日建议。</div>
+          <div id="daily-active" class="ln-daily-active"></div>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="btn" id="btn-daily" disabled>开始今日任务</button>
+            <button class="btn btn-ghost" id="btn-daily-refresh">刷新安排</button>
+          </div>
+          <div id="daily-reviews" style="margin-top:16px"></div>
+          <p class="ln-muted" style="margin:12px 0 0">复习间隔为 2、4、7、14、30 天。答错、部分分、蒙对或没把握会回到 2 天；隔够时间且有把握答对才延长。看解析后立刻重做不提升阶段。主观题自评后才安排复习，主观题与客观表现仍分别统计。无需 AI 调用。</p>
+        </div>
+
+        <!-- 2 · 知识点 -->
+        <div class="card">
+          <h3 class="card-title">知识点自评与近期表现</h3>
+          <p class="ln-muted" style="margin:0 0 10px">
+            「我的自评」由你自己设置，系统不会覆盖它。「近期表现」只用你真实的客观题作答计算：
+            同一道题 48 小时内重复做只算一次，蒙对与没把握会按较低权重计入表现指标。
+            主观题自评单独统计，不混进正确率。
+          </p>
+          <div class="table-wrap">
+            <table class="ln-knowledge">
+              <thead>
+              <tr>
+                <th style="min-width:150px">知识点</th>
+                <th style="min-width:70px">可练题量</th>
+                <th style="min-width:170px">我的自评</th>
+                <th style="min-width:220px">近期表现</th>
+                <th style="min-width:120px">主观题</th>
+              </tr>
+              </thead>
+              <tbody id="knowledge-body">
+              <tr><td colspan="5" class="empty">正在加载…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 右侧 -->
+      <div class="ln-side">
+
+        <div class="card">
+          <h3 class="card-title">继续上次练习</h3>
+          <div id="resume-body" class="ln-muted">正在加载…</div>
+        </div>
+
+        <div class="card" id="paper-setup" style="scroll-margin-top:calc(var(--topbar-h) + 12px)">
+          <h3 class="card-title">模拟练习</h3>
+          <p class="ln-muted" style="margin:0 0 10px">
+            答对得满分，空题 0 分，答错按比例扣分，<strong>总分可以为负</strong>。
+            中途只暂存作答，交卷或到点后才给结果。
+          </p>
+          <div class="form-row">
+            <label for="s-penalty">答错扣分比例</label>
+            <input type="number" id="s-penalty" min="0" max="100" step="5" value="50">
+            <div class="hint" id="penalty-hint">答错扣 50%：3 分题答错扣 1.50 分</div>
+          </div>
+          <div class="form-row">
+            <label for="s-duration">时限（分钟）</label>
+            <select id="s-duration">
+              <option value="5">5 分钟</option>
+              <option value="10">10 分钟</option>
+              <option value="20">20 分钟</option>
+              <option value="30">30 分钟</option>
+              <option value="45">45 分钟</option>
+              <option value="60">60 分钟</option>
+              <option value="90" selected>90 分钟</option>
+              <option value="120">120 分钟</option>
+              <option value="180">180 分钟</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="btn-sim-random">随机组卷</button>
+            <button class="btn btn-ghost" id="btn-sim-recommend">推荐组卷</button>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--rule);margin:14px 0">
+          <div class="form-row">
+            <label for="s-paper">或选择完整试卷</label>
+            <select id="s-paper"><option value="">（不选整卷）</option></select>
+            <div class="hint" id="paper-hint">整卷按原卷题目与分值，最多 200 题。</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="btn-sim-paper">开始整卷模拟</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">练习历史</h3>
+          <p class="ln-muted" style="margin:0 0 10px">复盘做过的每一轮，随时继续没做完的练习。</p>
+          <a class="btn btn-ghost btn-block" href="/student/learning-history.html">打开历史记录</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/vendor/katex/katex.min.js"></script>
+<script src="/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/math.js"></script>
+<script src="/js/learning/common.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var config = null;
+  var banks = [];
+  var currentBankId = null;
+  var categories = [];      // 当前题库的知识点（含 availableCount 等）
+  var papers = [];
+  var bankEpoch = 0;
+  var pendingCreate = null;
+  var dailyEpoch = 0;
+  var dailyReady = false;
+  var bankLoading = false;
+  var creating = false;     // 防双击：创建会话期间禁用按钮
+
+  var el = {
+    content: document.getElementById('content'),
+    unavailable: document.getElementById('unavailable'),
+    bank: document.getElementById('bank'),
+    bankMeta: document.getElementById('bank-meta'),
+    knowledgeBody: document.getElementById('knowledge-body'),
+    category: document.getElementById('f-category'),
+    type: document.getElementById('f-type'),
+    difficulty: document.getElementById('f-difficulty'),
+    count: document.getElementById('f-count'),
+    poolHint: document.getElementById('pool-hint'),
+    resume: document.getElementById('resume-body'),
+    penalty: document.getElementById('s-penalty'),
+    penaltyHint: document.getElementById('penalty-hint'),
+    duration: document.getElementById('s-duration'),
+    paper: document.getElementById('s-paper'),
+    paperHint: document.getElementById('paper-hint')
+  };
+
+  UI.renderNav('student', 'learning');
+
+  Ln.guard(function () {
+    Ln.showUnavailable(el.unavailable, '个人刷题功能暂未开放，请稍后再试。');
+  }).then(function (cfg) {
+    config = cfg;
+    el.content.style.display = '';
+    return loadBanks();
+  }).catch(function () { /* guard 已经给出提示 */ });
+
+  /* ------------------------------------------------------------- 题库 */
+
+  function loadBanks() {
+    return API.get('/api/learning/banks').then(function (list) {
+      banks = list || [];
+      if (!banks.length) {
+        el.bank.innerHTML = '<option value="">暂无可用题库</option>';
+        el.bankMeta.textContent = '题库里还没有启用的题目，请联系教师';
+        el.knowledgeBody.innerHTML = '<tr><td colspan="5" class="empty">暂无可用题库</td></tr>';
+        return;
+      }
+      el.bank.innerHTML = banks.map(function (b) {
+        return '<option value="' + b.id + '">' + UI.esc(b.name)
+          + (b.subject ? '（' + UI.esc(b.subject) + '）' : '')
+          + ' · ' + b.total + ' 题</option>';
+      }).join('');
+      var query = new URLSearchParams(location.search);
+      var bankId = query.get('bankId');
+      var paperId = query.get('paperId');
+      if (/^[1-9]\d*$/.test(bankId) && /^[1-9]\d*$/.test(paperId)
+          && banks.some(function (bank) { return String(bank.id) === bankId; })) {
+        el.bank.value = bankId;
+        return selectBank(bankId, paperId);
+      }
+
+      var saved = null;
+      try { saved = localStorage.getItem('ln.bankId'); } catch (e) { saved = null; }
+      var exists = banks.some(function (b) { return String(b.id) === String(saved); });
+      el.bank.value = exists ? saved : String(banks[0].id);
+      return selectBank(el.bank.value);
+    }).catch(function (err) {
+      UI.toast('题库加载失败：' + Ln.errorText(err), 'error');
+    });
+  }
+
+  function selectBank(bankId, preferredPaperId) {
+    ++bankEpoch;
+    ++dailyEpoch; dailyReady = false; bankLoading = true;
+    document.getElementById("btn-daily").disabled = true;
+    el.category.innerHTML = '<option value="">全部知识点</option>';
+    document.getElementById("daily-summary").textContent = "正在加载这个题库的安排…";
+    document.getElementById("daily-active").innerHTML = "";
+    document.getElementById("daily-reviews").innerHTML = "";
+    var epoch = bankEpoch;
+    categories = []; papers = [];
+    currentBankId = bankId ? Number(bankId) : null;
+    if (!currentBankId) { bankLoading = false; return Promise.resolve(); }
+    if (!preferredPaperId) {
+      try { localStorage.setItem('ln.bankId', String(currentBankId)); } catch (e) { /* 忽略隐私模式 */ }
+    }
+    var bank = banks.filter(function (b) { return b.id === currentBankId; })[0];
+    el.bankMeta.textContent = bank
+      ? (bank.subject || '未设科目') + ' · 共 ' + bank.total + ' 道启用题'
+      : '—';
+    el.knowledgeBody.innerHTML = '<tr><td colspan="5" class="empty">正在加载…</td></tr>';
+    return Promise.all([loadKnowledge(), loadPapers(preferredPaperId)]).then(function () {
+      if (epoch !== bankEpoch) return;
+      bankLoading = false;
+      renderPoolHint();
+      return loadDaily();
+    });
+  }
+
+  /* --------------------------------------------------------- 知识点 */
+
+  function loadKnowledge() {
+    var epoch = bankEpoch;
+    return API.get('/api/learning/knowledge?bankId=' + currentBankId).then(function (data) {
+      if (epoch !== bankEpoch) { return; }
+      categories = (data && data.categories) || [];
+      renderKnowledge();
+      renderCategoryOptions();
+      restoreScope();
+    }).catch(function (err) {
+      if (epoch !== bankEpoch) { return; }
+      el.knowledgeBody.innerHTML = '<tr><td colspan="5" class="empty">'
+        + UI.esc('知识点加载失败：' + Ln.errorText(err)) + '</td></tr>';
+    });
+  }
+
+  function renderKnowledge() {
+    if (!categories.length) {
+      el.knowledgeBody.innerHTML = '<tr><td colspan="5" class="empty">这个题库还没有知识点</td></tr>';
+      return;
+    }
+    el.knowledgeBody.innerHTML = categories.map(function (c, i) {
+      var o = c.objective || {};
+      var s = c.subjective || {};
+      var name = c.category === null
+        ? '<span class="ln-cat-null">（未分类）</span>'
+        : '<span class="ln-cat">' + UI.esc(c.category) + '</span>';
+
+      var prefCell;
+      if (!c.canSetPreference) {
+        prefCell = '<span class="ln-muted">未分类题目不支持自评</span>';
+      } else {
+        prefCell = '<select class="ln-level-select" data-idx="' + i + '" aria-label="设置自评">'
+          + ['UNSET', 'UNFAMILIAR', 'REVIEW', 'FAMILIAR'].map(function (v) {
+            return '<option value="' + v + '"' + (c.selfLevel === v ? ' selected' : '') + '>'
+              + Ln.selfLevelName(v) + '</option>';
+          }).join('')
+          + '</select>';
+      }
+
+      // 普通正确率与表现指标分开写：把 evidenceRate 叫「正确率」会让人以为蒙对也算全对
+      var perf = '<span class="badge ' + Ln.levelBadge(o.level) + '">' + Ln.levelName(o.level) + '</span>';
+      if (o.sampleCount > 0) {
+        perf += '<div class="ln-metric"><span>普通正确率 <b>' + Ln.percent(o.accuracy) + '</b>'
+          + '（' + o.correctCount + '/' + o.sampleCount + '）</span>'
+          + '<span>表现指标 <b>' + Ln.percent(o.evidenceRate) + '</b>'
+          + ' · ' + o.sampleCount + ' 题 / ' + o.distinctDays + ' 天</span></div>';
+      } else {
+        perf += '<div class="ln-metric"><span>还没有可用的作答记录</span></div>';
+      }
+
+      var subj = (s.evaluatedCount || 0) + ' 已评'
+        + ((s.pendingCount || 0) > 0 ? ' / <strong>' + s.pendingCount + ' 待评</strong>' : '');
+
+      return '<tr>'
+        + '<td>' + name + '</td>'
+        + '<td>' + c.availableCount + '</td>'
+        + '<td>' + prefCell + '</td>'
+        + '<td>' + perf + '</td>'
+        + '<td>' + subj + '</td>'
+        + '</tr>';
+    }).join('');
+
+    Array.prototype.forEach.call(el.knowledgeBody.querySelectorAll('select[data-idx]'), function (sel) {
+      sel.addEventListener('change', function () { savePreference(Number(sel.dataset.idx), sel); });
+    });
+  }
+
+  function savePreference(index, selectEl) {
+    var c = categories[index];
+    if (!c) { return; }
+    var level = selectEl.value;
+    selectEl.disabled = true;
+    API.put('/api/learning/knowledge/preference', {
+      bankId: currentBankId,
+      category: c.category,
+      selfLevel: level,
+      expectedVersion: c.preferenceVersion === null ? null : c.preferenceVersion
+    }).then(function (vo) {
+      c.selfLevel = vo.selfLevel;
+      c.preferenceVersion = vo.preferenceVersion;
+      if (c === categories[index]) { loadDaily(); }
+      UI.toast(level === 'UNSET' ? '已清除该知识点的自评' : '已记为「' + Ln.selfLevelName(level) + '」', 'success');
+    }).catch(function (err) {
+      Ln.toastError(err);
+      // 版本冲突或其它失败：重新拉一次，保证界面显示的是服务端的真实状态
+      return loadKnowledge();
+    }).then(function () {
+      selectEl.disabled = false;
+    });
+  }
+
+  function renderCategoryOptions() {
+    var opts = categories.filter(function (c) { return c.category !== null; });
+    el.category.innerHTML = '<option value="">全部知识点</option>' + opts.map(function (c) {
+      return '<option value="' + UI.esc(c.category) + '">' + UI.esc(c.category)
+        + '（' + c.availableCount + ' 题）</option>';
+    }).join('');
+  }
+
+  function scopeKey() { var user = Store.getUser() || {}; return 'ln.scope.' + (user.userId || user.username || '') + '.' + currentBankId; }
+  function persistScope() {
+    try { localStorage.setItem(scopeKey(), JSON.stringify({ category:el.category.value, type:el.type.value, difficulty:el.difficulty.value, count:el.count.value })); } catch (e) { /* optional */ }
+  }
+  function restoreScope() {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(scopeKey()) || '{}'); } catch (e) { saved = {}; }
+    ['category', 'type', 'difficulty', 'count'].forEach(function (key) {
+      var value = saved[key] === undefined ? (key === 'count' ? '10' : '') : String(saved[key]);
+      if (Array.prototype.some.call(el[key].options, function (option) { return option.value === value; })) el[key].value = value;
+    });
+  }
+
+  function renderPoolHint() {
+    var cat = el.category.value;
+    var total = cat
+      ? (categories.filter(function (c) { return c.category === cat; })[0] || {}).availableCount || 0
+      : categories.reduce(function (sum, c) { return sum + (c.availableCount || 0); }, 0);
+    el.poolHint.textContent = total ? ('范围内共 ' + total + ' 道题') : '这个范围里没有题目';
+  }
+
+  function loadDaily() {
+    var epoch = ++dailyEpoch;
+    dailyReady = false;
+    var button = document.getElementById('btn-daily');
+    button.disabled = true;
+    if (!currentBankId || bankLoading) return Promise.resolve();
+    var source = scopeBody();
+    var params = new URLSearchParams({ bankId: source.bankId, count: el.count.value });
+    ['category', 'type', 'difficulty'].forEach(function (key) {
+      if (source[key] !== undefined) params.set(key, source[key]);
+    });
+    var summary = document.getElementById('daily-summary');
+    summary.textContent = '正在计算当前范围的复习安排…';
+    document.getElementById('daily-active').innerHTML = '';
+    document.getElementById('daily-reviews').innerHTML = '';
+    return API.get('/api/learning/daily?' + params.toString()).then(function (plan) {
+      if (epoch !== dailyEpoch) return;
+      dailyReady = plan.actualCount > 0 && !(plan.activeTasks || []).length;
+      button.disabled = !dailyReady || creating;
+      summary.innerHTML = '<strong>' + UI.esc(plan.date) + ' · 当前范围</strong>'
+        + '<div class="ln-daily-metrics"><span>今日已评 <b>' + plan.todayAnswered + '</b> 题</span>'
+        + '<span>待自评 <b>' + plan.todayPending + '</b> 题</span>'
+        + '<span>到期 <b>' + plan.availableDue + '</b> 题</span></div>'
+        + '<div>今日目标 ' + plan.requestedCount + ' 题，还需作答 ' + plan.remainingCount + ' 题。</div>'
+        + '<div>本轮建议 ' + plan.actualCount + ' / ' + plan.remainingCount + ' 题：到期复习 '
+        + plan.dueCount + ' · 薄弱巩固 ' + plan.weakCount + ' · 新题 ' + plan.unseenCount + '</div>'
+        + (plan.shortage ? '<p class="ln-muted">当前可练题不足；不会提前重复未到期题。可放宽范围，或使用上方随机练习主动重练。</p>' : '')
+        + (plan.goalReached ? '<p><strong>今日范围内的作答目标已完成。</strong>' + (plan.todayPending ? '还有主观题待自评，请到历史补齐。' : '可以复盘，或明天继续。') + '</p>' : '')
+        + (!plan.actualCount && !plan.goalReached ? '<p class="ln-muted">这个范围暂时没有到期题或新题。'
+          + (plan.nextReviewAt ? '下次复习：' + UI.esc(UI.fmtTime(plan.nextReviewAt)) : (plan.todayPending ? '待自评题请先在历史中完成自评。' : '当前范围暂无可练题，请放宽筛选。')) + '</p>' : '')
+        + '<div class="ln-muted" style="margin-top:6px">按题目当前版本去重统计；开始时按最新记录组题，未完成任务请优先继续。</div>';
+      document.getElementById('daily-active').innerHTML = ((plan.activeTasks || []).length ? '<p class="ln-muted">请优先继续本题库的未完成任务；如需重选范围，可先到历史放弃旧任务。</p>' : '') + (plan.activeTasks || []).map(function (task) {
+        return '<div class="ln-daily-task"><span>本题库未完成任务 · 已提交 ' + task.submittedCount + ' / ' + task.actualCount
+          + '</span><a class="btn btn-sm btn-ghost" href="/student/learning-session.html?id=' + task.id + '">继续任务</a></div>';
+      }).join('');
+      document.getElementById('daily-reviews').innerHTML = '<h4 style="margin:0 0 8px">复习队列'
+        + '（已安排 ' + plan.scheduledCount + ' 题，展示最早 8 题）</h4>'
+        + ((plan.reviews || []).length ? '<ul class="ln-review-list">' + plan.reviews.map(function (review) {
+          var signals = { WRONG:'答错', PARTIAL:'部分分', UNANSWERED:'不会', GUESSED:'蒙对', UNSURE:'没把握', CORRECT:'巩固' };
+          return '<li><span>' + UI.esc(review.category || '未分类') + ' · 题目 #' + review.questionId
+            + ' · ' + UI.esc(signals[review.signal] || review.signal) + '</span><span class="ln-muted">'
+            + (review.due ? '已到期' : UI.esc(UI.fmtTime(review.dueAt))) + '</span></li>';
+        }).join('') + '</ul>' : '<span class="ln-muted">还没有已评的复习记录。完成作答后这里会显示下次复习时间。</span>');
+    }).catch(function (err) {
+      if (epoch !== dailyEpoch) return;
+      summary.textContent = '安排读取失败：' + Ln.errorText(err) + '。可以点击“刷新安排”重试。';
+    });
+  }
+
+  /* ----------------------------------------------------------- 试卷 */
+
+  function loadPapers(preferredPaperId) {
+    var epoch = bankEpoch;
+    return API.get('/api/learning/papers?bankId=' + currentBankId).then(function (list) {
+      if (epoch !== bankEpoch) { return; }
+      papers = list || [];
+      if (!papers.length) {
+        el.paper.innerHTML = '<option value="">（这个题库没有可用试卷）</option>';
+        el.paperHint.textContent = '整卷练习需要教师已发布的试卷。';
+        return;
+      }
+      el.paper.innerHTML = '<option value="">（不选整卷）</option>' + papers.map(function (p) {
+        return '<option value="' + p.id + '">' + UI.esc(p.title)
+          + ' · ' + p.questionCount + ' 题 / ' + (p.totalScore === null ? '-' : p.totalScore) + ' 分'
+          + (p.duration ? ' / ' + p.duration + ' 分钟' : '') + '</option>';
+      }).join('');
+      el.paperHint.textContent = '整卷按原卷题目与分值，最多 200 题。';
+      if (preferredPaperId && papers.some(function (paper) { return String(paper.id) === preferredPaperId; })) {
+        el.paper.value = preferredPaperId;
+        if (new URLSearchParams(location.search).get('penalty') === '0') {
+          el.penalty.value = '0';
+          el.penalty.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (location.hash === '#paper-setup') {
+          document.getElementById('paper-setup').scrollIntoView();
+        }
+      }
+    }).catch(function () {
+      if (epoch !== bankEpoch) { return; }
+      el.paper.innerHTML = '<option value="">（试卷列表加载失败）</option>';
+    });
+  }
+
+  /* --------------------------------------------------------- 创建会话 */
+
+  function scopeBody() {
+    var source = { kind: 'BANK', bankId: currentBankId };
+    var cat = el.category.value;
+    if (cat) { source.category = cat; }
+    if (el.type.value !== '') { source.type = Number(el.type.value); }
+    if (el.difficulty.value !== '') { source.difficulty = Number(el.difficulty.value); }
+    return source;
+  }
+
+  function createSession(body, button) {
+    if (creating) { return; }
+    if (bankLoading || !currentBankId) { UI.toast('请等题库加载完成后再开始', 'info'); return; }
+    var signature = JSON.stringify(Object.assign({}, body, { requestId: null }));
+    if (pendingCreate && pendingCreate.signature !== signature) {
+      UI.toast('上次创建结果未确认，请使用原设置重试，或到历史查看是否已创建', 'warn'); return;
+    }
+    if (pendingCreate) { body = pendingCreate.body; }
+    else { pendingCreate = { signature: signature, body: body }; }
+    creating = true;
+    var origin = button ? button.textContent : '';
+    if (button) { button.disabled = true; button.textContent = '创建中…'; }
+
+    API.post('/api/learning/sessions', body).then(function (session) {
+      pendingCreate = null;
+      location.href = '/student/learning-session.html?id=' + session.id;
+    }).catch(function (err) {
+      if (typeof err.code === 'number' && err.code >= 400 && err.code < 500) { pendingCreate = null; }
+      if (Ln.errorCode(err) === 'DAILY_GOAL_REACHED') {
+        UI.toast('今日目标已完成，可以复盘或随机练习主动重练', 'success'); loadDaily();
+      } else if (Ln.errorCode(err) === 'POOL_EMPTY') {
+        UI.toast('这个范围里没有可练的题（可能都在 48 小时内做过），换个知识点或改用随机练习', 'warn');
+      } else {
+        Ln.toastError(err);
+      }
+    }).then(function () {
+      creating = false;
+      if (button) { button.disabled = button.id === 'btn-daily' ? !dailyReady : false; button.textContent = origin; }
+    });
+  }
+
+  function freeSession(strategy) {
+    createSession({
+      requestId: UI.uuid(),
+      mode: 'FREE',
+      strategy: strategy,
+      source: scopeBody(),
+      count: Number(el.count.value)
+    }, strategy === 'RECOMMENDED' ? document.getElementById('btn-recommend')
+      : document.getElementById('btn-random'));
+  }
+
+  function penaltyRatio() {
+    var pct = Number(el.penalty.value);
+    if (isNaN(pct) || pct < 0 || pct > 100) {
+      UI.toast('扣分比例需要在 0～100 之间', 'warn');
+      return null;
+    }
+    // 后端要的是 0～1 的小数（0.5 表示 50%），传 50 会被判成 50 倍扣分
+    return (pct / 100).toFixed(4);
+  }
+
+  function simulationSession(strategy) {
+    strategy = strategy === 'RECOMMENDED' ? strategy : 'RANDOM';
+    var ratio = penaltyRatio();
+    if (ratio === null) { return; }
+    createSession({
+      requestId: UI.uuid(),
+      mode: 'SIMULATION',
+      strategy: strategy,
+      source: scopeBody(),
+      count: Number(el.count.value),
+      penaltyRatio: ratio,
+      durationSeconds: Number(el.duration.value) * 60
+    }, document.getElementById(strategy === 'RECOMMENDED' ? 'btn-sim-recommend' : 'btn-sim-random'));
+  }
+
+  function paperSession() {
+    var examId = el.paper.value;
+    if (!examId) { UI.toast('请先选择一份试卷', 'warn'); return; }
+    var ratio = penaltyRatio();
+    if (ratio === null) { return; }
+    var paper = papers.filter(function (p) { return String(p.id) === String(examId); })[0] || {};
+    createSession({
+      requestId: UI.uuid(),
+      mode: 'SIMULATION',
+      strategy: 'PAPER',
+      source: { kind: 'PAPER', examId: Number(examId) },
+      penaltyRatio: ratio,
+      // 整卷用原卷时长：后端默认 5400 秒，显式传才能尊重卷面设置
+      durationSeconds: (paper.duration ? paper.duration * 60 : Number(el.duration.value) * 60)
+    }, document.getElementById('btn-sim-paper'));
+  }
+
+  /* --------------------------------------------------------- 继续练习 */
+
+  function loadResume() {
+    return API.get('/api/learning/sessions?status=ACTIVE&size=3').then(function (page) {
+      var records = (page && page.records) || [];
+      if (!records.length) {
+        el.resume.innerHTML = '<span class="ln-muted">没有未完成的练习。</span>';
+        return;
+      }
+      el.resume.innerHTML = records.map(function (r) {
+        var when = r.deadlineAt ? ('截止 ' + UI.fmtTime(r.deadlineAt)) : UI.fmtTime(r.startedAt);
+        return '<div style="margin-bottom:10px">'
+          + '<div><span class="badge ' + Ln.statusBadge(r.status) + '">' + Ln.modeName(r.mode) + '</span> '
+          + '<span class="ln-muted">' + UI.esc(Ln.strategyName(r.strategy)) + ' · '
+          + r.actualCount + ' 题 · ' + when + '</span></div>'
+          + '<div class="ln-row" style="margin-top:6px">'
+          + '<a class="btn btn-sm" href="/student/learning-session.html?id=' + r.id + '">继续</a>'
+          + '<button class="btn btn-sm btn-ghost" data-abandon="' + r.id + '">放弃</button>'
+          + '</div></div>';
+      }).join('');
+      Array.prototype.forEach.call(el.resume.querySelectorAll('[data-abandon]'), function (btn) {
+        btn.addEventListener('click', function () { abandon(Number(btn.dataset.abandon)); });
+      });
+    }).catch(function () {
+      el.resume.innerHTML = '<span class="ln-muted">未完成的练习读取失败。</span>';
+    });
+  }
+
+  function abandon(sessionId) {
+    UI.confirm({
+      title: '放弃这一轮练习？',
+      text: '已提交的自由练题结果会保留，模拟练习则整轮不计入表现。',
+      okText: '放弃',
+      danger: true
+    }).then(function (ok) {
+      if (!ok) { return; }
+      API.post('/api/learning/sessions/' + sessionId + '/abandon').then(function () {
+        UI.toast('已放弃这一轮', 'success');
+        loadResume();
+      }).catch(Ln.toastError);
+    });
+  }
+
+  /* ------------------------------------------------------------ 事件 */
+
+  el.bank.addEventListener('change', function () { selectBank(el.bank.value); });
+  [el.category, el.type, el.difficulty, el.count].forEach(function (control) {
+    control.addEventListener('change', function () { renderPoolHint(); persistScope(); loadDaily(); });
+  });
+  document.getElementById('btn-recommend').addEventListener('click', function () { freeSession('RECOMMENDED'); });
+  document.getElementById('btn-random').addEventListener('click', function () { freeSession('RANDOM'); });
+  document.getElementById('btn-sim-random').addEventListener('click', function () { simulationSession('RANDOM'); });
+  document.getElementById('btn-sim-recommend').addEventListener('click', function () { simulationSession('RECOMMENDED'); });
+  document.getElementById('btn-sim-paper').addEventListener('click', paperSession);
+
+  el.penalty.addEventListener('input', function () {
+    var pct = Number(el.penalty.value);
+    if (isNaN(pct)) { return; }
+    // 用一个具体例子说明比例的含义，避免用户把 50 理解成 50 分
+    el.penaltyHint.textContent = pct === 0
+      ? '答错不扣分'
+      : '答错扣 ' + pct + '%：3 分题答错扣 ' + (3 * pct / 100).toFixed(2) + ' 分';
+  });
+
+  document.getElementById('btn-daily-refresh').addEventListener('click', loadDaily);
+  document.getElementById('btn-daily').addEventListener('click', function () {
+    if (!dailyReady || creating || bankLoading) return;
+    createSession({requestId:UI.uuid(), mode:'FREE', strategy:'DAILY', source:scopeBody(), count:Number(el.count.value)}, this);
+  });
+  loadResume();
+})();
+</script>
+</body>
+</html>

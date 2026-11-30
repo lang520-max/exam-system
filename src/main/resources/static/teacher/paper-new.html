@@ -54,7 +54,7 @@
       </div>
       <div class="form-row">
         <label>及格分</label>
-        <input type="number" id="f-pass" min="0" placeholder="留空则按总分 60% 自动">
+        <input type="number" id="f-pass" min="0" step="0.01" placeholder="留空则按总分 60% 自动">
         <div class="hint">不能高于总分</div>
       </div>
     </div>
@@ -155,7 +155,7 @@
       + '<div><label style="font-size:12px;font-weight:500">数量</label>'
       + '<input type="number" class="r-count" min="1" value="' + (count || 5) + '"></div>'
       + '<div><label style="font-size:12px;font-weight:500">每题分值</label>'
-      + '<input type="number" class="r-score" min="1" value="' + (score || 5) + '"></div>'
+      + '<input type="number" class="r-score" min="0.01" step="0.01" value="' + (score || 5) + '"></div>'
       + '<div><button class="btn btn-sm btn-ghost r-del">删除</button></div>';
     document.getElementById('rules').appendChild(div);
 

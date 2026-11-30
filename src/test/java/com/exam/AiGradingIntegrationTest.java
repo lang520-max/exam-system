@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.mock.mockito.MockBean;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -76,18 +77,18 @@ class AiGradingIntegrationTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem r1 = new ExamGenerateDTO.RuleItem();
         r1.setType(QuestionType.SINGLE);
         r1.setCount(1);
-        r1.setScore(OBJECTIVE_FULL_SCORE);
+        r1.setScore(BigDecimal.valueOf(OBJECTIVE_FULL_SCORE));
 
         ExamGenerateDTO.RuleItem r2 = new ExamGenerateDTO.RuleItem();
         r2.setType(QuestionType.FILL);
         r2.setCount(1);
-        r2.setScore(SUBJECTIVE_FULL_SCORE);
+        r2.setScore(BigDecimal.valueOf(SUBJECTIVE_FULL_SCORE));
 
         ExamGenerateDTO form = new ExamGenerateDTO();
         form.setTitle("AI 判分测试卷_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(10);
+        form.setPassScore(BigDecimal.TEN);
         form.setRules(List.of(r1, r2));
 
         Exam created = examRuleService.generateExam(form, teacher.getId());
@@ -156,7 +157,7 @@ class AiGradingIntegrationTest extends BaseIntegrationTest {
                 .findFirst().orElseThrow();
         assertThat(objective.getPendingReview()).isFalse();
         assertThat(objective.getIsCorrect()).isTrue();
-        assertThat(objective.getEarnedScore()).isEqualTo(OBJECTIVE_FULL_SCORE);
+        assertThat(objective.getEarnedScore()).isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL_SCORE));
     }
 
     // ---------------- AI 开启 ----------------
@@ -165,14 +166,14 @@ class AiGradingIntegrationTest extends BaseIntegrationTest {
     @DisplayName("AI 开启时主观题得到分数与理由，记录直接出分")
     void aiEnabled_scoresSubjective() {
         when(aiGradingService.isEnabled()).thenReturn(true);
-        when(aiGradingService.grade(anyString(), anyString(), anyInt(), anyString()))
-                .thenReturn(new AiGradingService.AiScore(8, Correctness.PARTIAL,
+        when(aiGradingService.gradeFormal(anyString(), anyString(), org.mockito.ArgumentMatchers.nullable(String.class), org.mockito.ArgumentMatchers.any(BigDecimal.class), anyString(), org.mockito.ArgumentMatchers.anyList()))
+                .thenReturn(new AiGradingService.FormalScore(BigDecimal.valueOf(8), Correctness.PARTIAL,
                         "思路正确，结论有笔误。", "test-model"));
 
         Long recordId = submitExam();
         StudentAnswer subjective = subjectiveAnswerOf(recordId);
 
-        assertThat(subjective.getScore()).isEqualTo(8);
+        assertThat(subjective.getScore()).isEqualByComparingTo(BigDecimal.valueOf(8));
         assertThat(subjective.getIsCorrect()).isEqualTo(Correctness.PARTIAL);
         assertThat(subjective.getGradedBy()).isEqualTo(GradedBy.AI);
         assertThat(subjective.getAiReason()).isEqualTo("思路正确，结论有笔误。");
@@ -180,7 +181,7 @@ class AiGradingIntegrationTest extends BaseIntegrationTest {
 
         // 客观题 5 + 主观题 8 = 13，且没有题待复核 → 直接出分
         ExamRecord record = recordMapper.selectById(recordId);
-        assertThat(record.getScore()).isEqualTo(13);
+        assertThat(record.getScore()).isEqualByComparingTo(BigDecimal.valueOf(13));
         assertThat(record.getStatus()).isEqualTo(GRADED);
     }
 
@@ -188,15 +189,15 @@ class AiGradingIntegrationTest extends BaseIntegrationTest {
     @DisplayName("AI 给出满分时该题判为「正确」")
     void aiFullMarks_markedCorrect() {
         when(aiGradingService.isEnabled()).thenReturn(true);
-        when(aiGradingService.grade(anyString(), anyString(), anyInt(), anyString()))
-                .thenReturn(new AiGradingService.AiScore(SUBJECTIVE_FULL_SCORE, Correctness.CORRECT,
+        when(aiGradingService.gradeFormal(anyString(), anyString(), org.mockito.ArgumentMatchers.nullable(String.class), org.mockito.ArgumentMatchers.any(BigDecimal.class), anyString(), org.mockito.ArgumentMatchers.anyList()))
+                .thenReturn(new AiGradingService.FormalScore(BigDecimal.valueOf(SUBJECTIVE_FULL_SCORE), Correctness.CORRECT,
                         "完全正确。", "test-model"));
 
         Long recordId = submitExam();
 
-        assertThat(subjectiveAnswerOf(recordId).getScore()).isEqualTo(SUBJECTIVE_FULL_SCORE);
+        assertThat(subjectiveAnswerOf(recordId).getScore()).isEqualByComparingTo(BigDecimal.valueOf(SUBJECTIVE_FULL_SCORE));
         assertThat(recordMapper.selectById(recordId).getScore())
-                .isEqualTo(OBJECTIVE_FULL_SCORE + SUBJECTIVE_FULL_SCORE);
+                .isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL_SCORE + SUBJECTIVE_FULL_SCORE));
     }
 
     // ---------------- AI 失败降级 ----------------
@@ -206,7 +207,7 @@ class AiGradingIntegrationTest extends BaseIntegrationTest {
     void aiFailure_degradesToPendingWithoutLosingObjectiveScore() {
         when(aiGradingService.isEnabled()).thenReturn(true);
         // 模拟超时/限流/返回畸形 —— 服务一律返回 null
-        when(aiGradingService.grade(anyString(), anyString(), anyInt(), anyString())).thenReturn(null);
+        when(aiGradingService.gradeFormal(anyString(), anyString(), org.mockito.ArgumentMatchers.nullable(String.class), org.mockito.ArgumentMatchers.any(BigDecimal.class), anyString(), org.mockito.ArgumentMatchers.anyList())).thenReturn(null);
 
         Long recordId = submitExam();
 
@@ -216,7 +217,7 @@ class AiGradingIntegrationTest extends BaseIntegrationTest {
 
         ExamRecord record = recordMapper.selectById(recordId);
         // 客观题的 5 分照常计入，没有被 AI 失败连带清零
-        assertThat(record.getScore()).isEqualTo(OBJECTIVE_FULL_SCORE);
+        assertThat(record.getScore()).isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL_SCORE));
         assertThat(record.getStatus()).isEqualTo(PENDING_GRADE);
     }
 
@@ -224,7 +225,7 @@ class AiGradingIntegrationTest extends BaseIntegrationTest {
     @DisplayName("AI 失败时成绩单仍正确标出「待复核」")
     void aiFailure_stillReportedAsPending() {
         when(aiGradingService.isEnabled()).thenReturn(true);
-        when(aiGradingService.grade(anyString(), anyString(), anyInt(), anyString())).thenReturn(null);
+        when(aiGradingService.gradeFormal(anyString(), anyString(), org.mockito.ArgumentMatchers.nullable(String.class), org.mockito.ArgumentMatchers.any(BigDecimal.class), anyString(), org.mockito.ArgumentMatchers.anyList())).thenReturn(null);
 
         Long recordId = submitExam();
         ExamResultVO result = examService.getResult(recordId, student.getId());

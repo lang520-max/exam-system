@@ -17,6 +17,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
@@ -65,13 +66,13 @@ class TokenAndExamVisibilityTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem rule = new ExamGenerateDTO.RuleItem();
         rule.setType(QuestionType.SINGLE);
         rule.setCount(1);
-        rule.setScore(10);
+        rule.setScore(BigDecimal.TEN);
 
         ExamGenerateDTO form = new ExamGenerateDTO();
         form.setTitle(title);
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(6);
+        form.setPassScore(BigDecimal.valueOf(6));
         form.setRules(List.of(rule));
 
         Exam created = examRuleService.generateExam(form, teacher.getId());

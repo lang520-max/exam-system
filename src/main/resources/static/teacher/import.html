@@ -7,6 +7,21 @@
   <link rel="stylesheet" href="/css/style.css">
   <!-- 模板与预览里可能含 LaTeX，这里也接上 KaTeX -->
   <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<style>
+  .word-review-grid { display:grid; grid-template-columns:minmax(180px, 1fr) minmax(0, 2fr); gap:18px; padding:16px 0; }
+  .word-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .word-original, .word-full-source { white-space:pre-wrap; overflow:auto; max-height:320px; padding:12px; background:var(--canvas-3); border:1px solid var(--rule-2); border-radius:8px; font:inherit; }
+  .word-question { border:1px solid var(--rule-2); border-radius:8px; margin:12px 0; padding:12px; }
+  .word-question summary { cursor:pointer; font-weight:600; }
+  .word-options { margin-bottom:12px; }
+  .word-options > label { font-size:12.5px; font-weight:600; }
+  .word-option { display:flex; gap:8px; align-items:center; margin:6px 0; }
+  .word-option span { width:20px; }
+  .word-option input { flex:1; }
+  .word-message { white-space:pre-wrap; }
+  #word-review[hidden], #word-success[hidden], .word-options[hidden] { display:none !important; }
+  @media(max-width:700px) { .word-review-grid { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
 <div id="nav"></div>
@@ -16,9 +31,8 @@
     <div>
       <h1 class="page-title">导入试卷</h1>
       <p class="page-sub">
-        把符合模板格式的 JSON 导进来：题目可以随卷新建，也可以按
-        <code>questionId</code> 引用题库里已有的题。导入的试卷一律是<b>草稿</b>，
-        学生看不见，确认无误后到「考试管理」点「发布」。
+        上传 Word 试卷，逐题检查识别结果后导入。试卷保存为<b>草稿</b>，
+        确认无误后到「考试管理」发布。也可展开高级选项导入 JSON。
       </p>
     </div>
     <div class="btn-row">
@@ -32,16 +46,40 @@
       <div class="form-row mb-0">
         <label for="f-bank">导入到</label>
         <select id="f-bank">
-          <option value="">— 按 JSON 里的 bank / bankId —</option>
+          <option value="">— 请选择题库（JSON 可自带题库） —</option>
         </select>
         <div class="hint">
-          选中某个题库就导进它；保持默认则看 JSON：给了 <code>bankId</code> 用它，
-          只给了 <code>bank.name</code> 就按名字找，找不到会新建。
+          Word 导入需要选择已有题库；JSON 也可以在内容中指定或新建题库。
         </div>
       </div>
     </div>
   </div>
 
+  <div class="card" id="word-import-card">
+    <div class="hint-row"><h3 class="card-title" style="margin:0">2 · 导入 Word 试卷</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="word-template">下载 Word 模板</button></div>
+    <p class="muted">支持 .docx，最大 5 MB。请使用手动输入的题号和选项；Word 公式、图片或自动编号需先转换为可编辑文字或 LaTeX。</p>
+    <input type="file" id="word-file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <p id="word-status" class="word-message" role="status">上传前可以先下载模板，按模板填写试题和答案。</p>
+    <div id="word-success" hidden><a class="btn" href="/teacher/exams.html">去考试管理查看草稿</a></div>
+    <div id="word-review" hidden>
+      <h3 class="card-title">3 · 核对识别结果</h3>
+      <p class="word-message" id="word-warnings"></p>
+      <div class="word-fields">
+        <div class="form-row"><label for="word-title">试卷名称</label><input type="text" id="word-title"></div>
+        <div class="form-row"><label for="word-duration">考试时长（分钟）</label><input type="number" min="1" step="1" id="word-duration"></div>
+        <div class="form-row"><label for="word-pass-score">及格分（留空按总分 60%）</label><input type="number" min="0" step="1" id="word-pass-score"></div>
+      </div>
+      <details><summary>查看完整提取原文</summary><pre class="word-full-source" id="word-source"></pre></details>
+      <div class="hint-row"><strong id="word-count"></strong><button type="button" class="btn btn-ghost btn-sm" id="word-add">添加题目</button></div>
+      <div id="word-questions"></div>
+      <p><label><input type="checkbox" id="word-confirm"> 我已逐题对照原文，核对题型、题干、选项、答案和分值</label></p>
+      <div class="word-message" id="word-errors" role="alert"></div>
+      <button type="button" class="btn" id="word-submit">导入为草稿</button>
+    </div>
+  </div>
+
+  <details class="card"><summary><strong>高级导入：JSON</strong></summary>
   <div class="card">
     <div class="hint-row">
       <h3 class="card-title" style="margin:0">2 · JSON 内容</h3>
@@ -86,6 +124,7 @@
   </div>
 
   <div id="result-host"></div>
+  </details>
 </div>
 
 <script src="/vendor/katex/katex.min.js"></script>
@@ -162,7 +201,7 @@
   function loadBanks() {
     return API.get('/api/banks').then(function (list) {
       var sel = document.getElementById('f-bank');
-      sel.innerHTML = '<option value="">— 按 JSON 里的 bank / bankId —</option>'
+      sel.innerHTML = '<option value="">— 请选择题库（JSON 可自带题库） —</option>'
         + (list || []).map(function (b) {
           return '<option value="' + b.id + '">' + UI.esc(b.name)
             + (b.subject ? '（' + UI.esc(b.subject) + '）' : '') + '</option>';
@@ -415,5 +454,6 @@
   loadBanks();
 })();
 </script>
+<script src="/js/word-import.js"></script>
 </body>
 </html>

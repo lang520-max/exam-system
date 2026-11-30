@@ -17,4 +17,6 @@ public class PracticeCheckForm {
 
     /** 学生的作答；未作答时为空串或 null */
     private String answer;
+    /** 仅用户主动请求时调用付费 AI。 */
+    private boolean requestAi;
 }

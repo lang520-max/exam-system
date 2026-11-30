@@ -1,14 +1,18 @@
 package com.exam.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.exam.common.constant.ExamStatus;
 import com.exam.common.exception.BusinessException;
 import com.exam.dto.request.FaceEnrollForm;
 import com.exam.dto.request.FaceVerifyForm;
 import com.exam.dto.response.FaceStatusVO;
 import com.exam.dto.response.FaceVerifyResultVO;
+import com.exam.entity.Exam;
 import com.exam.entity.ExamRecord;
 import com.exam.entity.FaceVerifyLog;
 import com.exam.entity.UserFace;
+import com.exam.mapper.ExamMapper;
 import com.exam.mapper.ExamRecordMapper;
 import com.exam.mapper.FaceVerifyLogMapper;
 import com.exam.mapper.UserFaceMapper;
@@ -56,6 +60,7 @@ public class FaceRecognitionService {
     private final ExamRecordMapper recordMapper;
 
     private final boolean enabled;
+    private final ExamMapper examMapper;
     private final double threshold;
     private final int passWindowSeconds;
     private final int maxRetries;
@@ -75,6 +80,7 @@ public class FaceRecognitionService {
                                   FaceVerifyLogMapper logMapper,
                                   ExamRecordMapper recordMapper,
                                   @Value("${app.face.enabled:false}") boolean enabled,
+                                  ExamMapper examMapper,
                                   @Value("${app.face.threshold:75}") double threshold,
                                   @Value("${app.face.pass-window-seconds:300}") int passWindowSeconds,
                                   @Value("${app.face.max-retries:3}") int maxRetries,
@@ -90,6 +96,7 @@ public class FaceRecognitionService {
         this.logMapper = logMapper;
         this.recordMapper = recordMapper;
         this.enabled = enabled;
+        this.examMapper = examMapper;
         this.threshold = threshold;
         this.passWindowSeconds = Math.max(30, passWindowSeconds);
         this.maxRetries = Math.max(1, maxRetries);
@@ -146,6 +153,13 @@ public class FaceRecognitionService {
 
     public boolean isEnabled() {
         return enabled;
+    }
+
+    public boolean isRequiredForExam(Long examId) {
+        return enabled && examId != null && examMapper.exists(Wrappers.lambdaQuery(Exam.class)
+                .eq(Exam::getId, examId)
+                .ge(Exam::getStatus, ExamStatus.IN_PROGRESS)
+                .eq(Exam::getFaceVerificationRequired, true));
     }
 
     public int getMaxRetries() {
@@ -207,8 +221,8 @@ public class FaceRecognitionService {
      */
     @Transactional
     public FaceVerifyResultVO verify(Long userId, FaceVerifyForm form, String ip) {
-        requireEnabled();
         Long examId = form.getExamId();
+        requireVerificationForExam(examId);
         UserFace face = faceMapper.selectByUserId(userId);
         if (face == null) {
             FaceVerifyResultVO vo = base();
@@ -289,7 +303,7 @@ public class FaceRecognitionService {
      */
     @Transactional
     public void override(Long userId, Long examId, Long operatorId, String reason, String ip) {
-        requireEnabled();
+        requireVerificationForExam(examId);
         writeLog(userId, examId, null, SCENE_OVERRIDE, RESULT_OVERRIDE_PASS, null, 0, ip,
                 reason == null || reason.isBlank() ? "教师人工放行" : truncate(reason, 200), operatorId);
         // 若这名考生这场考试已经有记录（例如失败前已开考过），把记录一并标记
@@ -369,6 +383,13 @@ public class FaceRecognitionService {
     }
 
     // ---------------------------------------------------------------- 内部
+
+    private void requireVerificationForExam(Long examId) {
+        requireEnabled();
+        if (!isRequiredForExam(examId)) {
+            throw new BusinessException(409, "这场考试无需人脸核验");
+        }
+    }
 
     private void requireEnabled() {
         if (!enabled) {

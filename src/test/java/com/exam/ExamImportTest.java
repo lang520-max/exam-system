@@ -22,6 +22,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
@@ -31,7 +32,9 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.containsString;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -58,6 +61,75 @@ class ExamImportTest extends BaseIntegrationTest {
     private PlatformTransactionManager transactionManager;
 
     private static final String PASSWORD = "123456";
+
+    @Test
+    @DisplayName("小数卷可导入、发布、判分和教师复核，及格线精确到半分")
+    void formalExamSupportsHalfPoints() throws Exception {
+        String teacherToken = "Bearer " + tokenOf(teacher.getUsername());
+        String studentToken = "Bearer " + tokenOf(student.getUsername());
+        String input = """
+                {"bankId": %d, "title": "半分回归卷", "duration": 120, "passScore": 90, "questions": [
+                  {"type":0,"score":1.5,"content":"完形题","options":{"A":"正确项","B":"干扰项"},"answer":"A"},
+                  {"type":0,"score":2.5,"content":"阅读题","options":{"A":"正确项","B":"干扰项"},"answer":"A"},
+                  {"type":2,"score":84,"content":"计分边界用题","answer":"A"},
+                  {"type":0,"score":1.5,"content":"错题","options":{"A":"正确项","B":"干扰项"},"answer":"A"},
+                  {"type":4,"score":2.5,"content":"主观题","answer":"示例"}
+                ]}
+                """.formatted(bank.getId());
+
+        var imported = mockMvc.perform(post("/api/exams/import").header("Authorization", teacherToken)
+                        .contentType(MediaType.APPLICATION_JSON).content(input))
+                .andExpect(jsonPath("$.code").value(200))
+                .andExpect(jsonPath("$.data.exams[0].totalScore").value(92.0))
+                .andReturn();
+        long examId = objectMapper.readTree(imported.getResponse().getContentAsByteArray())
+                .path("data").path("exams").get(0).path("id").asLong();
+        var snapshot = objectMapper.readTree(examMapper.selectById(examId).getQuestionSnapshot());
+        long cloze = snapshot.get(0).path("questionId").asLong();
+        long reading = snapshot.get(1).path("questionId").asLong();
+        long boundary = snapshot.get(2).path("questionId").asLong();
+        long wrong = snapshot.get(3).path("questionId").asLong();
+        long subjective = snapshot.get(4).path("questionId").asLong();
+
+        mockMvc.perform(put("/api/exams/{id}/publish", examId).header("Authorization", teacherToken))
+                .andExpect(jsonPath("$.code").value(200));
+        var started = mockMvc.perform(post("/api/exams/{id}/start", examId).header("Authorization", studentToken))
+                .andExpect(jsonPath("$.code").value(200)).andReturn();
+        long recordId = objectMapper.readTree(started.getResponse().getContentAsByteArray()).path("data").path("id").asLong();
+        mockMvc.perform(post("/api/exams/submit").header("Authorization", studentToken)
+                        .header("X-Request-Id", java.util.UUID.randomUUID().toString())
+                        .contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsBytes(Map.of(
+                                "recordId", recordId, "answers", Map.of(cloze, "A", reading, "A", boundary, "A", wrong, "B", subjective, "作答")))))
+                .andExpect(jsonPath("$.code").value(200));
+
+        var result = mockMvc.perform(get("/api/exams/records/{id}/result", recordId).header("Authorization", studentToken))
+                .andExpect(jsonPath("$.data.score").value(88.0)).andReturn();
+        var answers = objectMapper.readTree(result.getResponse().getContentAsByteArray()).path("data").path("answers");
+        Map<Long, BigDecimal> earnedByQuestion = new LinkedHashMap<>();
+        answers.forEach(answer -> earnedByQuestion.put(answer.path("questionId").asLong(), answer.path("earnedScore").decimalValue()));
+        assertThat(earnedByQuestion.get(cloze)).isEqualByComparingTo("1.5");
+        assertThat(earnedByQuestion.get(reading)).isEqualByComparingTo("2.5");
+        assertThat(earnedByQuestion.get(cloze).add(earnedByQuestion.get(reading))).isEqualByComparingTo("4");
+        assertThat(earnedByQuestion.get(wrong)).isZero();
+
+        var review = mockMvc.perform(get("/api/exams/{id}/review", examId).header("Authorization", teacherToken))
+                .andExpect(jsonPath("$.code").value(200)).andReturn();
+        var reviewItems = objectMapper.readTree(review.getResponse().getContentAsByteArray())
+                .path("data").path("records").get(0).path("answers");
+        long answerId = java.util.stream.StreamSupport.stream(reviewItems.spliterator(), false)
+                .filter(answer -> answer.path("questionId").asLong() == subjective)
+                .findFirst().orElseThrow().path("answerId").asLong();
+        for (double awarded : List.of(1.5, 2.0)) {
+            mockMvc.perform(put("/api/exams/answers/review").header("Authorization", teacherToken)
+                            .contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsBytes(Map.of(
+                                    "items", List.of(Map.of("answerId", answerId, "score", awarded))))))
+                    .andExpect(jsonPath("$.code").value(200));
+            mockMvc.perform(get("/api/exams/records/{id}/result", recordId).header("Authorization", studentToken))
+                    .andExpect(jsonPath("$.data.score").value(88 + awarded))
+                    .andExpect(jsonPath("$.data.passed").value(awarded == 2.0))
+                    .andExpect(jsonPath("$.data.answers[?(@.questionId == " + subjective + ")].earnedScore").value(org.hamcrest.Matchers.contains(awarded)));
+        }
+    }
 
     // ==================== 正常导入 ====================
 
@@ -107,7 +179,7 @@ class ExamImportTest extends BaseIntegrationTest {
 
         Exam exam = examMapper.selectById(examId);
         assertThat(exam.getStatus()).isZero();
-        assertThat(exam.getTotalScore()).isEqualTo(100);
+        assertThat(exam.getTotalScore()).isEqualByComparingTo(BigDecimal.valueOf(100));
         assertThat(exam.getCreatedBy()).isEqualTo(teacher.getId());
         assertThat(exam.getQuestionSnapshot()).contains("\"score\":30");
 
@@ -401,7 +473,7 @@ class ExamImportTest extends BaseIntegrationTest {
         ExamImportDTO.ImportQuestion q = new ExamImportDTO.ImportQuestion();
         q.setType(type);
         q.setDifficulty(1);
-        q.setScore(score);
+        q.setScore(BigDecimal.valueOf(score));
         q.setContent(content);
         q.setAnswer(answer);
         Map<String, String> opts = new LinkedHashMap<>();

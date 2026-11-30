@@ -74,6 +74,7 @@
 <script src="/vendor/katex/katex.min.js"></script>
 <script src="/vendor/katex/contrib/auto-render.min.js"></script>
 <script src="/js/api.js"></script>
+<script src="/js/answer-images.js"></script>
 <script src="/js/charts.js"></script>
 <script src="/js/math.js"></script>
 <script>
@@ -195,19 +196,39 @@
 
   /* ---------------------------------------------------- 成绩单详情 */
 
+  var detailVersion = 0;
+
+  function followGrade(recordId, version, attempts) {
+    if (!currentResult || !currentResult.pendingReviewCount || attempts <= 0) { return; }
+    setTimeout(function () {
+      if (version !== detailVersion) { return; }
+      API.get('/api/exams/records/' + recordId + '/result').then(function (res) {
+        if (version !== detailVersion) { return; }
+        currentResult = res;
+        renderDetail();
+        if (!res.pendingReviewCount) { load(); }
+        else { followGrade(recordId, version, attempts - 1); }
+      }).catch(function () { if (version === detailVersion) { followGrade(recordId, version, attempts - 1); } });
+    }, 5000);
+  }
+
   function openDetail(recordId) {
+    var version = ++detailVersion;
     var card = document.getElementById('detail-card');
     card.style.display = '';
     document.getElementById('detail-body').innerHTML = '<div class="spinner">加载成绩单…</div>';
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     return API.get('/api/exams/records/' + recordId + '/result').then(function (res) {
+      if (version !== detailVersion) { return; }
       currentResult = res;
       onlyWrong = false;
       document.getElementById('btn-only-wrong').textContent = '只看错题';
       document.getElementById('detail-title').textContent = '成绩单 · ' + (res.examTitle || '');
       renderDetail();
+      followGrade(recordId, version, 36);
     }).catch(function (err) {
+      if (version !== detailVersion) { return; }
       document.getElementById('detail-body').innerHTML =
         '<div class="empty text-danger">' + UI.esc(err.message) + '</div>';
     });
@@ -277,15 +298,18 @@
     if (!res) { return; }
     var pending = res.pendingReviewCount || 0;
     // passed === null 表示还有题没评完，服务端刻意不给及格判定
-    var cls = res.passed === true ? 'pass' : (res.passed === false ? 'fail' : '');
+    var finalGrade = res.status === 2 && pending === 0;
+    var cls = finalGrade && res.passed === true ? 'pass' : (finalGrade && res.passed === false ? 'fail' : '');
 
     var hero = '<div class="score-hero">'
       + '<div class="score-big ' + cls + '">' + UI.esc(res.score === null ? '-' : res.score) + '</div>'
       + '<div class="score-total">满分 ' + UI.esc(res.totalScore) + '　'
-      + (res.passed === true ? '<span class="text-ok">及格</span>'
-        : res.passed === false ? '<span class="text-danger">未及格</span>'
-        : '<span class="text-warn">待复核</span>')
+      + (finalGrade && res.passed === true ? '<span class="text-ok">及格</span>'
+        : finalGrade && res.passed === false ? '<span class="text-danger">未及格</span>'
+        : res.status === 3 ? '<span class="text-warn">超时未交卷</span>'
+        : '<span class="text-warn">成绩待定</span>')
       + '</div>'
+      + (res.autoSubmitted ? '<div class="muted">系统到时自动交卷</div>' : '')
       // 有题没评上时，当前总分只是「已知部分」的合计，必须说清楚
       + (pending > 0
           ? '<div class="muted" style="font-size:12px;margin-top:6px">含 '
@@ -312,7 +336,7 @@
 
       var scoreCell;
       if (a.pendingReview) {
-        scoreCell = '<span class="badge badge-warn" title="未启用 AI 评分，或该题 AI 评分失败">待复核</span>';
+        scoreCell = '<span class="badge badge-warn">待复核</span>';
       } else if (a.earnedScore > 0) {
         scoreCell = '<span class="badge ' + (a.isCorrect ? 'badge-success' : 'badge-warn') + '">+'
           + UI.esc(a.earnedScore) + '</span>';
@@ -320,7 +344,9 @@
         scoreCell = '<span class="badge badge-danger">0</span>';
       }
 
-      var stu = a.studentAnswer ? UI.esc(a.studentAnswer) : '<span class="muted">未作答</span>';
+      var images = AnswerImages.render(res.recordId, a.imageIds, false);
+      var stu = (a.studentAnswer ? UI.esc(a.studentAnswer) : '') + images;
+      if (!stu) { stu = '<span class="muted">未作答</span>'; }
 
       // AI 评分理由：让学生知道分是怎么来的，而不是只看到一个数字
       var aiNote = (a.gradedBy === 'AI' && a.aiReason)
@@ -363,10 +389,14 @@
     renderDetail();
   });
   document.getElementById('btn-close-detail').addEventListener('click', function () {
+    detailVersion++;
     document.getElementById('detail-card').style.display = 'none';
     currentResult = null;
   });
-  document.getElementById('btn-refresh').addEventListener('click', function () { load(); });
+  document.getElementById('btn-refresh').addEventListener('click', function () {
+    load();
+    if (currentResult) { openDetail(currentResult.recordId); }
+  });
 
   function load() {
     document.getElementById('tbody').innerHTML = '<tr><td colspan="7" class="spinner">加载中…</td></tr>';

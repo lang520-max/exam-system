@@ -19,7 +19,9 @@ spring:
   sql:
     init:
       mode: always
-      schema-locations: classpath:schema-h2.sql
+      # schema-learning-h2.sql 是 V5 个人刷题表的 H2 版（全部 IF NOT EXISTS，
+      # dev 是文件库、每次启动都会重跑）。放在基础 schema 之后，顺序不能反。
+      schema-locations: classpath:schema-h2.sql,classpath:schema-learning-h2.sql
       # 顺序有意义：先账号，再题库/题目/试卷（后者的 created_by 指向 teacher1）
       data-locations: classpath:data-h2.sql,classpath:data-h2-shengben.sql
       encoding: UTF-8
@@ -37,3 +39,9 @@ app:
     enabled: false
   rabbitmq:
     enabled: false
+
+# 学习模块在 dev 档默认打开，方便本机联调；生产仍由 LEARNING_ENABLED 控制（默认 false）。
+# dev 是文件库，定时任务留着能验证过期结束，但会话不多，30 秒一次没有压力。
+learning:
+  enabled: ${LEARNING_ENABLED:true}
+  scheduling-enabled: true

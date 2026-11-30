@@ -24,4 +24,8 @@ public class PracticeResultVO {
     private String correctAnswer;
     /** 答案解析 */
     private String analysis;
+    /** AI 建议分数仅用于学习反馈，不计入客观题正确率。 */
+    private Integer aiScore;
+    private Integer aiMaxScore;
+    private String aiReason;
 }

@@ -47,9 +47,10 @@ public class FaceController {
      * **不含任何用户数据**的信息，所以允许匿名访问。</p>
      */
     @GetMapping("/config")
-    public Result<java.util.Map<String, Object>> config() {
+    public Result<java.util.Map<String, Object>> config(@RequestParam(name = "examId", required = false) Long examId) {
         java.util.Map<String, Object> m = new java.util.LinkedHashMap<>();
         m.put("enabled", faceService.isEnabled());
+        m.put("examVerificationRequired", faceService.isRequiredForExam(examId));
         m.put("threshold", faceService.getThreshold());
         m.put("maxRetries", faceService.getMaxRetries());
         m.put("passWindowSeconds", faceService.getPassWindowSeconds());

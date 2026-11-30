@@ -70,7 +70,8 @@ public class PracticeController {
 
     /** 对答案：提交一道题的作答，返回是否正确 + 参考答案 + 解析。 */
     @PostMapping("/check")
-    public Result<PracticeResultVO> check(@Valid @RequestBody PracticeCheckForm form) {
-        return Result.success(practiceService.check(form.getQuestionId(), form.getAnswer()));
+    public Result<PracticeResultVO> check(@Valid @RequestBody PracticeCheckForm form,
+            @org.springframework.security.core.annotation.AuthenticationPrincipal com.exam.auth.JwtUser user) {
+        return Result.success(practiceService.check(form.getQuestionId(), form.getAnswer(), form.isRequestAi(), user.getId()));
     }
 }

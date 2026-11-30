@@ -6,6 +6,7 @@ import com.exam.entity.Question;
 import com.exam.entity.StudentAnswer;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -17,13 +18,15 @@ public class ExamResultVO {
     private Long recordId;
     private Long examId;
     private String examTitle;
-    private Integer totalScore;
-    private Integer score;
+    private BigDecimal totalScore;
+    private BigDecimal score;
     private Integer correctCount;
     private Integer totalCount;
     /** 尚未评分的题数（主观题且 AI 未启用或调用失败） */
     private Integer pendingReviewCount;
     private Boolean passed;
+    private Boolean autoSubmitted;
+    private Integer status;
     private List<AnswerItem> answers;
 
     @Data
@@ -41,11 +44,12 @@ public class ExamResultVO {
         private String options;
         private Integer type;
         private String studentAnswer;
+        private List<Long> imageIds;
         private String correctAnswer;
         /** 该题在本卷中的满分（取自试卷快照） */
-        private Integer score;
+        private BigDecimal score;
         /** 该题实际得分 */
-        private Integer earnedScore;
+        private BigDecimal earnedScore;
         /** 是否完全正确（拿到满分）。部分正确时为 false，但 earnedScore > 0 */
         private Boolean isCorrect;
         /** 是否尚未评分。true 时前端应显示「待复核」而不是「答错」 */
@@ -57,17 +61,18 @@ public class ExamResultVO {
         /** 答案解析（错题复习最需要的一段；题库里没有则为 null） */
         private String analysis;
 
-        public static AnswerItem from(StudentAnswer sa, Question q, Integer fullScore) {
+        public static AnswerItem from(StudentAnswer sa, Question q, BigDecimal fullScore) {
             AnswerItem item = new AnswerItem();
             item.setQuestionId(sa.getQuestionId());
             item.setQuestionContent(q == null ? null : q.getContent());
             item.setOptions(q == null ? null : q.getOptions());
             item.setType(q == null ? null : q.getType());
+            item.setStudentAnswer(sa.getAnswer());
             item.setCorrectAnswer(q == null ? null : q.getAnswer());
             item.setAnalysis(q == null ? null : q.getAnalysis());
 
-            int full = fullScore == null ? 0 : fullScore;
-            int earned = sa.getScore() == null ? 0 : sa.getScore();
+            BigDecimal full = fullScore == null ? BigDecimal.ZERO : fullScore;
+            BigDecimal earned = sa.getScore() == null ? BigDecimal.ZERO : sa.getScore();
             item.setScore(full);
             item.setEarnedScore(earned);
 
@@ -84,7 +89,7 @@ public class ExamResultVO {
                     && QuestionType.isObjective(q.getType());
             item.setIsCorrect(graded && (objective
                     ? Integer.valueOf(Correctness.CORRECT).equals(sa.getIsCorrect())
-                    : full > 0 && earned >= full));
+                    : full.signum() > 0 && earned.compareTo(full) >= 0));
             item.setGradedBy(sa.getGradedBy());
             item.setPendingReview(!graded);
             item.setAiReason(sa.getAiReason());

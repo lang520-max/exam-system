@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exam.learning.persistence.LearningSessionItemMapper">
+
+    <sql id="columns">
+        id, session_id, user_id, position_no, question_id, bank_id, category, question_type, difficulty,
+        snapshot_json, snapshot_hash, question_version_hash, full_score, recommendation_reason,
+        draft_answer, submitted_answer, submission_request_id, submission_payload_hash,
+        confidence, verdict, grading_source, awarded_score, signed_score,
+        submitted_at, evaluated_at, updated_at, version
+    </sql>
+
+    <!--
+      「证据」的统一口径：本人的真实提交，且属于
+        - FREE 会话（逐题提交即刻生效，放弃后已提交的题仍算数），或
+        - 已结束的 SIMULATION（中途不产生证据）。
+
+      两个容易漏掉的条件：
+        1. submitted_at 非空 —— 未提交的题天然被排除；
+        2. 模拟练习的作答必须<b>非空白</b> —— 交卷时会把每道题都写成「已提交」，
+           若不额外判空，「来不及做」就会被记成「不会」，进而污染表现分析和 48 小时冷却。
+           自由练题的空白是用户主动点「不会，看答案」，那是真证据，所以要保留。
+          TRIM 兼顾 null / 空串 / 纯空白三种写法。
+    -->
+    <sql id="evidenceJoin">
+        FROM learning_session_item i
+        JOIN learning_session s ON s.id = i.session_id AND s.user_id = i.user_id
+        WHERE i.user_id = #{userId}
+          AND i.bank_id = #{bankId}
+          AND i.submitted_at IS NOT NULL
+          AND (s.mode = 'FREE' OR s.status = 'FINISHED')
+          AND (s.mode = 'FREE'
+               OR (i.submitted_answer IS NOT NULL AND i.verdict &lt;&gt; 'UNANSWERED'))
+    </sql>
+
+    <select id="selectByIdAndUser" resultType="com.exam.learning.persistence.entity.LearningSessionItem">
+        SELECT <include refid="columns"/> FROM learning_session_item
+        WHERE id = #{itemId} AND user_id = #{userId}
+    </select>
+
+    <select id="selectByIdInSession" resultType="com.exam.learning.persistence.entity.LearningSessionItem">
+        SELECT <include refid="columns"/> FROM learning_session_item
+        WHERE id = #{itemId} AND session_id = #{sessionId} AND user_id = #{userId}
+    </select>
+
+    <select id="selectForUpdate" resultType="com.exam.learning.persistence.entity.LearningSessionItem">
+        SELECT <include refid="columns"/> FROM learning_session_item
+        WHERE id = #{itemId} AND session_id = #{sessionId} AND user_id = #{userId} FOR UPDATE
+    </select>
+
+    <select id="selectBySession" resultType="com.exam.learning.persistence.entity.LearningSessionItem">
+        SELECT <include refid="columns"/> FROM learning_session_item
+        WHERE session_id = #{sessionId} AND user_id = #{userId}
+        ORDER BY position_no
+    </select>
+
+    <select id="lockBySession" resultType="com.exam.learning.persistence.entity.LearningSessionItem">
+        SELECT <include refid="columns"/> FROM learning_session_item
+        WHERE session_id = #{sessionId} AND user_id = #{userId}
+        ORDER BY position_no FOR UPDATE
+    </select>
+
+    <!-- 暂存：仅 ACTIVE 且未提交可写；带 expectedVersion 时拒绝旧页面覆盖新内容 -->
+    <update id="updateDraft">
+        UPDATE learning_session_item
+        SET draft_answer = #{answer},
+            updated_at = #{updatedAt},
+            version = version + 1
+        WHERE id = #{itemId}
+          AND session_id = #{sessionId}
+          AND user_id = #{userId}
+          AND submitted_at IS NULL
+          AND version = #{expectedVersion}
+    </update>
+
+    <!--
+      逐题提交：submitted_at IS NULL 是最后一道防线。
+      即便两个请求同时通过了 Java 侧的「未提交」检查，也只有一条能真正写进去，
+      另一条影响 0 行 → 服务层据此返回 409，不会出现重复计分。
+    -->
+    <update id="updateSubmission">
+        UPDATE learning_session_item
+        SET submitted_answer = #{answer},
+            submission_request_id = #{requestId},
+            submission_payload_hash = #{payloadHash},
+            confidence = #{confidence},
+            verdict = #{verdict},
+            grading_source = #{gradingSource},
+            awarded_score = #{awardedScore},
+            signed_score = #{signedScore},
+            submitted_at = #{submittedAt},
+            evaluated_at = #{evaluatedAt},
+            updated_at = #{updatedAt},
+            version = version + 1
+        WHERE id = #{itemId}
+          AND session_id = #{sessionId}
+          AND user_id = #{userId}
+          AND submitted_at IS NULL
+          AND version = #{expectedVersion}
+    </update>
+
+    <update id="updateSubmissionOnFinish">
+        UPDATE learning_session_item
+        SET submitted_answer = #{answer},
+            verdict = #{verdict},
+            grading_source = #{gradingSource},
+            awarded_score = #{awardedScore},
+            signed_score = #{signedScore},
+            submitted_at = #{submittedAt},
+            evaluated_at = #{evaluatedAt},
+            updated_at = #{updatedAt},
+            version = version + 1
+        WHERE id = #{itemId}
+          AND session_id = #{sessionId}
+          AND user_id = #{userId}
+          AND submitted_at IS NULL
+          AND version = #{expectedVersion}
+    </update>
+
+    <!-- 信心标记只改 confidence：不改提交次数、不改 submitted_at（它记录「何时真正作答」） -->
+    <update id="updateConfidence">
+        UPDATE learning_session_item
+        SET confidence = #{confidence},
+            updated_at = #{updatedAt},
+            version = version + 1
+        WHERE id = #{itemId}
+          AND session_id = #{sessionId}
+          AND user_id = #{userId}
+          AND submitted_at IS NOT NULL
+          AND version = #{expectedVersion}
+    </update>
+
+    <update id="updateSelfGrade">
+        UPDATE learning_session_item
+        SET verdict = #{verdict},
+            grading_source = 'SELF',
+            awarded_score = #{awardedScore},
+            signed_score = #{signedScore},
+            evaluated_at = #{evaluatedAt},
+            updated_at = #{updatedAt},
+            version = version + 1
+        WHERE id = #{itemId}
+          AND session_id = #{sessionId}
+          AND user_id = #{userId}
+          AND submitted_at IS NOT NULL
+          AND question_type IN (3, 4)
+          AND version = #{expectedVersion}
+    </update>
+
+    <select id="aggregate" resultType="com.exam.learning.persistence.row.AggregateRow">
+        SELECT COALESCE(SUM(signed_score), 0) AS known_score,
+               COALESCE(SUM(CASE WHEN verdict = 'PENDING' THEN 1 ELSE 0 END), 0) AS pending_count
+        FROM learning_session_item
+        WHERE session_id = #{sessionId}
+    </select>
+
+    <!--
+      客观题证据（keyset 分页）：30 天窗口 + 48 小时冷却边界。
+      多取的 48 小时不是「窗口」而是「冷却边界」：某题在窗口起点前 1 小时刚做过、
+      起点后 1 小时又做一次，第二次不该被当成独立作答。只查窗口内会让边界丢失。
+
+      用 (submitted_at, id) 游标翻页而不是 LIMIT N 截断：截断会让高频知识点的记录
+      挤掉其它知识点，也会丢掉边界记录；游标翻页保证「读到的就是全部」。
+    -->
+    <select id="selectEvidencePage" resultType="com.exam.learning.persistence.row.EvidenceRow">
+        SELECT i.id AS item_id,
+               i.question_id,
+               i.question_version_hash,
+               i.category,
+               i.verdict,
+               i.confidence,
+               i.submitted_at
+        <include refid="evidenceJoin"/>
+          AND i.question_type IN (0, 1, 2)
+          AND i.verdict IN ('CORRECT', 'WRONG', 'UNANSWERED')
+          AND i.submitted_at &gt;= #{from}
+          AND i.submitted_at &lt;= #{now}
+        <if test="afterAt != null">
+          AND (i.submitted_at &gt; #{afterAt}
+               OR (i.submitted_at = #{afterAt} AND i.id &gt; #{afterId}))
+        </if>
+        ORDER BY i.submitted_at, i.id
+        LIMIT #{limit}
+    </select>
+
+    <!--
+      每题最近一次真实作答。窗口函数只取 rn = 1，避免 N+1。
+      last_attempt_at 是 lifetime 的：30 天没练 ≠ 从未练过。
+    -->
+    <select id="selectLatestAttempts" resultType="com.exam.learning.persistence.row.LatestAttemptRow">
+        SELECT t.question_id, t.question_type, t.category, t.verdict, t.confidence,
+               t.awarded_score, t.full_score, t.submitted_at
+        FROM (
+            SELECT i.question_id, i.question_type, i.category, i.verdict, i.confidence,
+                   i.awarded_score, i.full_score, i.submitted_at,
+                   ROW_NUMBER() OVER (PARTITION BY i.question_id
+                                      ORDER BY i.submitted_at DESC, i.id DESC) AS rn
+            <include refid="evidenceJoin"/>
+        ) t
+        WHERE t.rn = 1
+    </select>
+
+    <select id="selectSubjectiveStats" resultType="com.exam.learning.persistence.row.SubjectiveStatRow">
+        SELECT i.category AS category,
+               COALESCE(SUM(CASE WHEN i.verdict IS NOT NULL AND i.verdict &lt;&gt; 'PENDING' THEN 1 ELSE 0 END), 0)
+                   AS evaluated_count,
+               COALESCE(SUM(CASE WHEN i.verdict = 'PENDING' THEN 1 ELSE 0 END), 0) AS pending_count
+        <include refid="evidenceJoin"/>
+          AND i.question_type IN (3, 4)
+        GROUP BY i.category
+    </select>
+
+    <select id="selectReviewPage" resultType="com.exam.learning.persistence.row.ReviewAttemptRow">
+        SELECT i.id AS item_id, i.question_id, i.question_version_hash, i.verdict, i.confidence, i.submitted_at
+        <include refid="evidenceJoin"/>
+          AND i.submitted_at &lt;= #{now}
+        <if test="afterAt != null">
+          AND (i.submitted_at &gt; #{afterAt} OR (i.submitted_at = #{afterAt} AND i.id &gt; #{afterId}))
+        </if>
+        ORDER BY i.submitted_at, i.id LIMIT #{limit}
+    </select>
+</mapper>

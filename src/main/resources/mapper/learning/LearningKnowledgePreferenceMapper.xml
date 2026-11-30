@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exam.learning.persistence.LearningKnowledgePreferenceMapper">
+
+    <sql id="columns">
+        id, user_id, bank_id, category, self_level, updated_at, version
+    </sql>
+
+    <select id="selectByBank" resultType="com.exam.learning.persistence.entity.LearningKnowledgePreference">
+        SELECT <include refid="columns"/> FROM learning_knowledge_preference
+        WHERE user_id = #{userId} AND bank_id = #{bankId}
+    </select>
+
+    <select id="selectOne" resultType="com.exam.learning.persistence.entity.LearningKnowledgePreference">
+        SELECT <include refid="columns"/> FROM learning_knowledge_preference
+        WHERE user_id = #{userId} AND bank_id = #{bankId} AND category = #{category}
+    </select>
+
+    <!-- 条件更新：expectedVersion 对不上就是「旧页面」，返回 0 行由服务层转成 409 -->
+    <update id="updateLevel">
+        UPDATE learning_knowledge_preference
+        SET self_level = #{selfLevel},
+            updated_at = #{updatedAt},
+            version = version + 1
+        WHERE id = #{id} AND user_id = #{userId} AND version = #{expectedVersion}
+    </update>
+
+    <delete id="deleteOne">
+        DELETE FROM learning_knowledge_preference
+        WHERE id = #{id} AND user_id = #{userId} AND version = #{expectedVersion}
+    </delete>
+
+</mapper>

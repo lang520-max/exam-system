@@ -18,6 +18,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
@@ -352,7 +353,7 @@ class WebLayerTest extends BaseIntegrationTest {
         mockMvc.perform(get("/api/exams/records/" + recordId + "/result")
                         .header("Authorization", "Bearer " + studentToken))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.score").value(exam.getTotalScore()))
+                .andExpect(jsonPath("$.data.score").value(exam.getTotalScore().doubleValue()))
                 .andExpect(jsonPath("$.data.passed").value(true));
     }
 
@@ -458,11 +459,11 @@ class WebLayerTest extends BaseIntegrationTest {
         form.setTitle("HTTP 试卷_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(5);
+        form.setPassScore(BigDecimal.valueOf(5));
         ExamGenerateDTO.RuleItem rule = new ExamGenerateDTO.RuleItem();
         rule.setType(QuestionType.SINGLE);
         rule.setCount(1);
-        rule.setScore(10);
+        rule.setScore(BigDecimal.TEN);
         form.setRules(List.of(rule));
 
         Exam exam = examRuleService.generateExam(form, teacher.getId());

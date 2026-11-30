@@ -6,12 +6,16 @@ import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
  * 考试记录 Mapper
  */
 public interface ExamRecordMapper extends BaseMapper<ExamRecord> {
+
+    @Select("SELECT * FROM exam_record WHERE id = #{id} FOR UPDATE")
+    ExamRecord selectByIdForUpdate(Long id);
 
     /**
      * 条件更新交卷（防重复交卷核心）
@@ -20,9 +24,13 @@ public interface ExamRecordMapper extends BaseMapper<ExamRecord> {
     @Update("UPDATE exam_record SET status = #{newStatus}, end_time = NOW(), " +
             "score = #{score} WHERE id = #{id} AND status = #{oldStatus}")
     int compareAndSetSubmit(@Param("id") Long id,
-                            @Param("score") Integer score,
+                            @Param("score") BigDecimal score,
                             @Param("oldStatus") int oldStatus,
                             @Param("newStatus") int newStatus);
+
+    @Update("UPDATE exam_record SET status = 1, end_time = #{deadline}, score = 0, " +
+            "auto_submitted = TRUE WHERE id = #{id} AND status = 0")
+    int submitAtDeadline(@Param("id") Long id, @Param("deadline") java.time.LocalDateTime deadline);
 
     /**
      * 判分收尾的条件更新：写总分、推进状态，<b>但不动交卷时间</b>。
@@ -46,7 +54,7 @@ public interface ExamRecordMapper extends BaseMapper<ExamRecord> {
     @Update("UPDATE exam_record SET status = #{newStatus}, score = #{score}, " +
             "end_time = COALESCE(end_time, NOW()) WHERE id = #{id} AND status = #{oldStatus}")
     int compareAndSetGradingResult(@Param("id") Long id,
-                                   @Param("score") Integer score,
+                                   @Param("score") BigDecimal score,
                                    @Param("oldStatus") int oldStatus,
                                    @Param("newStatus") int newStatus);
 
@@ -72,7 +80,7 @@ public interface ExamRecordMapper extends BaseMapper<ExamRecord> {
      */
     @Update("UPDATE exam_record SET score = #{score}, status = #{status} WHERE id = #{id}")
     int updateScoreAndStatus(@Param("id") Long id,
-                             @Param("score") Integer score,
+                             @Param("score") BigDecimal score,
                              @Param("status") Integer status);
 
     /**
@@ -94,7 +102,9 @@ public interface ExamRecordMapper extends BaseMapper<ExamRecord> {
             "AND r.start_time IS NOT NULL " +
             "AND e.duration IS NOT NULL " +
             "AND TIMESTAMPADD(SECOND, #{graceSeconds}, " +
-            "        TIMESTAMPADD(MINUTE, e.duration, r.start_time)) < NOW()")
+            " CASE WHEN e.closed_exam = TRUE AND e.end_time IS NOT NULL " +
+            " THEN LEAST(e.end_time, TIMESTAMPADD(MINUTE, e.duration, r.start_time)) " +
+            " ELSE TIMESTAMPADD(MINUTE, e.duration, r.start_time) END) < NOW()")
     List<Long> selectExpiredOngoingIds(@Param("graceSeconds") long graceSeconds);
 
     /**
@@ -106,11 +116,21 @@ public interface ExamRecordMapper extends BaseMapper<ExamRecord> {
      * <p>{@code status = 1} 直接写成字面量而不是引用常量：注解里的值必须是编译期常量，
      * 且 SQL 与 Java 常量之间跨引擎（H2/MySQL）都成立。</p>
      */
-    @Select("SELECT id FROM exam_record " +
-            "WHERE status = 1 " +
-            "AND end_time IS NOT NULL " +
-            "AND end_time < TIMESTAMPADD(SECOND, -#{stuckSeconds}, NOW())")
-    List<Long> selectStuckPendingGradeIds(@Param("stuckSeconds") long stuckSeconds);
+    @Select("""
+            SELECT r.id FROM exam_record r
+            WHERE r.status = 1 AND r.end_time < TIMESTAMPADD(SECOND, -#{stuckSeconds}, NOW())
+              AND EXISTS (
+                SELECT 1 FROM student_answer a JOIN question q ON q.id = a.question_id
+                WHERE a.record_id = r.id AND a.graded_by IS NULL
+                  AND (q.type IN (0,1,2) OR
+                       (#{aiEnabled} = TRUE AND r.id > #{afterId} AND a.ai_attempts < 3
+                        AND q.answer IS NOT NULL AND TRIM(q.answer) <> ''))
+              )
+            ORDER BY r.end_time, r.id LIMIT 128
+            """)
+    List<Long> selectStuckPendingGradeIds(@Param("stuckSeconds") long stuckSeconds,
+                                         @Param("aiEnabled") boolean aiEnabled,
+                                         @Param("afterId") long afterId);
 
     /**
      * 统计某场考试的成绩。
@@ -138,5 +158,5 @@ public interface ExamRecordMapper extends BaseMapper<ExamRecord> {
      */
     @Select("SELECT COUNT(*) FROM exam_record WHERE exam_id = #{examId} " +
             "AND status = 2 AND score >= #{passScore}")
-    int countPassed(@Param("examId") Long examId, @Param("passScore") Integer passScore);
+    int countPassed(@Param("examId") Long examId, @Param("passScore") BigDecimal passScore);
 }

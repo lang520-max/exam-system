@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
+import java.math.BigDecimal;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -46,19 +47,19 @@ class GradingAiTransactionBoundaryTest extends GradingFixtureTestBase {
     private final AtomicInteger aiCallCount = new AtomicInteger();
 
     /** 假 AI：先断言「没有活动事务」，再按题面返回不同分数 */
-    private AiGradingService.AiScore answeringOutsideTransaction(String questionContent) {
+    private AiGradingService.FormalScore answeringOutsideTransaction(String questionContent) {
         assertThat(TransactionSynchronizationManager.isActualTransactionActive())
                 .as("AI 调用期间不应存在活动事务：一次调用最长 app.ai.timeout-seconds 秒，"
                         + "N 道主观题还是串行，包在事务里会长时间占住数据库连接")
                 .isFalse();
         aiCallCount.incrementAndGet();
         int score = "主观题一".equals(questionContent) ? FIRST_SUBJECTIVE_SCORE : SECOND_SUBJECTIVE_SCORE;
-        return new AiGradingService.AiScore(score, Correctness.PARTIAL, "理由：" + questionContent, "test-model");
+        return new AiGradingService.FormalScore(BigDecimal.valueOf(score), Correctness.PARTIAL, "理由：" + questionContent, "test-model");
     }
 
-    private void stubAi(org.mockito.stubbing.Answer<AiGradingService.AiScore> answer) {
+    private void stubAi(org.mockito.stubbing.Answer<AiGradingService.FormalScore> answer) {
         when(aiGradingService.isEnabled()).thenReturn(true);
-        when(aiGradingService.grade(anyString(), anyString(), anyInt(), anyString())).thenAnswer(answer);
+        when(aiGradingService.gradeFormal(anyString(), anyString(), org.mockito.ArgumentMatchers.nullable(String.class), org.mockito.ArgumentMatchers.any(BigDecimal.class), anyString(), org.mockito.ArgumentMatchers.anyList())).thenAnswer(answer);
     }
 
     private void assertTestItselfHasNoTransaction() {
@@ -78,11 +79,11 @@ class GradingAiTransactionBoundaryTest extends GradingFixtureTestBase {
         assertThat(aiCallCount).hasValue(2);
         assertThat(summary.pendingReviewCount()).isZero();
         assertThat(summary.aiGradedCount()).isEqualTo(2);
-        assertThat(summary.objectiveScore()).isEqualTo(OBJECTIVE_FULL);
-        assertThat(summary.aiScore()).isEqualTo(FIRST_SUBJECTIVE_SCORE + SECOND_SUBJECTIVE_SCORE);
+        assertThat(summary.objectiveScore()).isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL));
+        assertThat(summary.aiScore()).isEqualByComparingTo(BigDecimal.valueOf(FIRST_SUBJECTIVE_SCORE + SECOND_SUBJECTIVE_SCORE));
 
         StudentAnswer subjective = answerOf(subjectiveQuestionId);
-        assertThat(subjective.getScore()).isEqualTo(FIRST_SUBJECTIVE_SCORE);
+        assertThat(subjective.getScore()).isEqualByComparingTo(BigDecimal.valueOf(FIRST_SUBJECTIVE_SCORE));
         assertThat(subjective.getGradedBy()).isEqualTo(GradedBy.AI);
         assertThat(subjective.getIsCorrect()).isEqualTo(Correctness.PARTIAL);
         assertThat(subjective.getAiReason()).isEqualTo("理由：主观题一");
@@ -91,17 +92,17 @@ class GradingAiTransactionBoundaryTest extends GradingFixtureTestBase {
         // 第二题的分数不能被第一题串掉 —— 批量写分用的是 CASE id WHEN ...，
         // 一旦行与分数错位，这里立刻能看出来
         StudentAnswer subjective2 = answerOf(subjective2QuestionId);
-        assertThat(subjective2.getScore()).isEqualTo(SECOND_SUBJECTIVE_SCORE);
+        assertThat(subjective2.getScore()).isEqualByComparingTo(BigDecimal.valueOf(SECOND_SUBJECTIVE_SCORE));
         assertThat(subjective2.getAiReason()).isEqualTo("理由：主观题二");
 
         // 客观题按试卷快照判分（题库默认值是 3，卷面是 8），且不受 AI 影响
         StudentAnswer objective = answerOf(objectiveQuestionId);
-        assertThat(objective.getScore()).isEqualTo(OBJECTIVE_FULL);
+        assertThat(objective.getScore()).isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL));
         assertThat(objective.getGradedBy()).isEqualTo(GradedBy.AUTO);
 
         ExamRecord record = recordMapper.selectById(recordId);
         assertThat(record.getScore())
-                .isEqualTo(OBJECTIVE_FULL + FIRST_SUBJECTIVE_SCORE + SECOND_SUBJECTIVE_SCORE);
+                .isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL + FIRST_SUBJECTIVE_SCORE + SECOND_SUBJECTIVE_SCORE));
         assertThat(record.getStatus()).isEqualTo(RecordStatus.GRADED);
     }
 
@@ -123,7 +124,7 @@ class GradingAiTransactionBoundaryTest extends GradingFixtureTestBase {
         assertThat(aiCallCount).hasValue(2);
         assertThat(summary.pendingReviewCount()).isEqualTo(2);
         assertThat(summary.aiGradedCount()).isZero();
-        assertThat(summary.totalScore()).isEqualTo(OBJECTIVE_FULL);
+        assertThat(summary.totalScore()).isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL));
 
         for (Long questionId : new Long[]{subjectiveQuestionId, subjective2QuestionId}) {
             StudentAnswer subjective = answerOf(questionId);
@@ -138,7 +139,7 @@ class GradingAiTransactionBoundaryTest extends GradingFixtureTestBase {
         assertThat(record.getStatus()).isEqualTo(RecordStatus.PENDING_GRADE);
         assertThat(record.getScore())
                 .as("客观题的 8 分必须保留，不能被 AI 失败连带清零")
-                .isEqualTo(OBJECTIVE_FULL);
+                .isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL));
     }
 
     @Test
@@ -148,7 +149,7 @@ class GradingAiTransactionBoundaryTest extends GradingFixtureTestBase {
 
         GradingEngine.GradeSummary summary = gradingEngine.grade(recordId);
 
-        verify(aiGradingService, never()).grade(anyString(), anyString(), anyInt(), anyString());
+        verify(aiGradingService, never()).gradeFormal(anyString(), anyString(), org.mockito.ArgumentMatchers.nullable(String.class), org.mockito.ArgumentMatchers.any(BigDecimal.class), anyString(), org.mockito.ArgumentMatchers.anyList());
         assertThat(summary.pendingReviewCount()).isEqualTo(2);
         assertThat(answerOf(subjectiveQuestionId).getGradedBy()).isNull();
         assertThat(recordMapper.selectById(recordId).getStatus()).isEqualTo(RecordStatus.PENDING_GRADE);
@@ -165,6 +166,6 @@ class GradingAiTransactionBoundaryTest extends GradingFixtureTestBase {
         assertThat(second).as("只有「待判分」才处理，已出分的记录重复投递应跳过").isNull();
         assertThat(aiCallCount).hasValue(2);
         assertThat(recordMapper.selectById(recordId).getScore())
-                .isEqualTo(OBJECTIVE_FULL + FIRST_SUBJECTIVE_SCORE + SECOND_SUBJECTIVE_SCORE);
+                .isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL + FIRST_SUBJECTIVE_SCORE + SECOND_SUBJECTIVE_SCORE));
     }
 }

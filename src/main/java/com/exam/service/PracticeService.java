@@ -14,6 +14,7 @@ import com.exam.mapper.QuestionMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -44,10 +45,15 @@ public class PracticeService {
 
     private final QuestionMapper questionMapper;
     private final QuestionBankMapper bankMapper;
+    private final AiGradingService aiGradingService;
 
-    public PracticeService(QuestionMapper questionMapper, QuestionBankMapper bankMapper) {
+    @org.springframework.beans.factory.annotation.Autowired
+    private PracticeAiQuota aiQuota;
+
+    public PracticeService(QuestionMapper questionMapper, QuestionBankMapper bankMapper, AiGradingService aiGradingService) {
         this.questionMapper = questionMapper;
         this.bankMapper = bankMapper;
+        this.aiGradingService = aiGradingService;
     }
 
     /**
@@ -115,8 +121,16 @@ public class PracticeService {
      * 填空/简答没有可靠的自动判据，返回 {@code judged=false} + 参考答案，由学生自评。</p>
      */
     public PracticeResultVO check(Long questionId, String studentAnswer) {
+        return check(questionId, studentAnswer, false);
+    }
+
+    public PracticeResultVO check(Long questionId, String studentAnswer, boolean requestAi) {
+        return check(questionId, studentAnswer, requestAi, null);
+    }
+
+    public PracticeResultVO check(Long questionId, String studentAnswer, boolean requestAi, Long userId) {
         Question q = questionMapper.selectById(questionId);
-        if (q == null) {
+        if (q == null || !Integer.valueOf(1).equals(q.getStatus()) || questionMapper.countRestrictions(questionId) > 0) {
             throw new BusinessException(404, "题目不存在");
         }
 
@@ -135,6 +149,25 @@ public class PracticeService {
         } else {
             vo.setJudged(false);
             vo.setCorrect(null);
+            // 主观题的建议评分与客观题正确率分开；调用失败仍可自评。
+            if (requestAi && studentAnswer != null && !studentAnswer.isBlank() && aiGradingService.isEnabled()) {
+                BigDecimal fullScore = q.getScore() == null || q.getScore().signum() <= 0
+                        ? BigDecimal.TEN : q.getScore();
+                if (!AiGradingService.supportsFullScore(fullScore)) {
+                    return vo;
+                }
+                int maxScore = fullScore.intValueExact();
+                java.util.function.Supplier<AiGradingService.AiScore> request =
+                        () -> aiGradingService.grade(q.getContent(), q.getAnswer(), maxScore, studentAnswer);
+                AiGradingService.AiScore result = userId == null ? request.get() : aiQuota.grade(userId,
+                        java.util.Arrays.asList(aiGradingService.getModel(), questionId, q.getContent(),
+                                q.getAnswer(), maxScore, studentAnswer), request);
+                if (result != null) {
+                    vo.setAiScore(result.score());
+                    vo.setAiMaxScore(maxScore);
+                    vo.setAiReason(result.reason());
+                }
+            }
         }
         return vo;
     }

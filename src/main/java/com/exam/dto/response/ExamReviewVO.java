@@ -2,6 +2,7 @@ package com.exam.dto.response;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -17,8 +18,8 @@ public class ExamReviewVO {
 
     private Long examId;
     private String examTitle;
-    private Integer totalScore;
-    private Integer passScore;
+    private BigDecimal totalScore;
+    private BigDecimal passScore;
 
     /** 全部考生尚未评分的题数合计 —— 教师最关心的一个数 */
     private Integer pendingTotal;
@@ -33,7 +34,7 @@ public class ExamReviewVO {
         /** 0-考试中 1-待判分 2-已出分 3-超时 */
         private Integer status;
         private String statusText;
-        private Integer score;
+        private BigDecimal score;
         /** 该考生尚未评分的题数 */
         private Integer pendingCount;
         private List<AnswerItem> answers;
@@ -49,9 +50,10 @@ public class ExamReviewVO {
         private String questionContent;
         private String correctAnswer;
         private String studentAnswer;
+        private List<Long> imageIds;
         /** 该题在本卷中的满分（取自试卷快照） */
-        private Integer fullScore;
-        private Integer earnedScore;
+        private BigDecimal fullScore;
+        private BigDecimal earnedScore;
         /** null=待复核 / AUTO / AI / TEACHER */
         private String gradedBy;
         private String aiReason;

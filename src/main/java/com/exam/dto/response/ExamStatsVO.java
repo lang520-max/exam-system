@@ -3,6 +3,7 @@ package com.exam.dto.response;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,9 +20,9 @@ public class ExamStatsVO {
     private int passCount;
     private double passRate;
     private double avgScore;
-    private int maxScore;
-    private int minScore;
-    private int medianScore;
+    private BigDecimal maxScore;
+    private BigDecimal minScore;
+    private BigDecimal medianScore;
 
     /**
      * 分数分布（按<b>得分率</b>分 5 段），供前端画直方图。

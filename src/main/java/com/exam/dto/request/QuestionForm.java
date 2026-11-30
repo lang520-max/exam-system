@@ -1,5 +1,8 @@
 package com.exam.dto.request;
 
+import java.math.BigDecimal;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -49,8 +52,9 @@ public class QuestionForm {
 
     /** 分值 */
     @NotNull(message = "分值不能为空")
-    @Min(value = 1, message = "分值必须大于 0")
-    private Integer score;
+    @DecimalMin(value = "0.01", message = "分值必须大于 0")
+    @Digits(integer = 10, fraction = 2, message = "分值最多保留两位小数")
+    private BigDecimal score;
 
     /**
      * 选项，JSON 字符串。选择题必填，判断题与主观题可留空：

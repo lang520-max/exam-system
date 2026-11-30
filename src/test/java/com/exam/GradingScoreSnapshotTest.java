@@ -18,6 +18,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -61,7 +62,7 @@ class GradingScoreSnapshotTest extends BaseIntegrationTest {
         // 卷面把这道题定为 20 分
         Exam exam = generatePublishedExam(q.getId(), 20);
 
-        assertThat(exam.getTotalScore()).as("试卷总分应取规则里的 20 分").isEqualTo(20);
+        assertThat(exam.getTotalScore()).as("试卷总分应取规则里的 20 分").isEqualByComparingTo(BigDecimal.valueOf(20));
 
         ExamRecord record = examService.startExam(exam.getId(), student.getId(), "127.0.0.1");
         Map<Long, String> answers = new LinkedHashMap<>();
@@ -72,7 +73,7 @@ class GradingScoreSnapshotTest extends BaseIntegrationTest {
         assertThat(graded.getStatus()).isEqualTo(GRADED);
         assertThat(graded.getScore())
                 .as("全对得分必须等于卷面分值 20，而不是题库默认的 5")
-                .isEqualTo(20);
+                .isEqualByComparingTo(BigDecimal.valueOf(20));
     }
 
     @Test
@@ -88,10 +89,10 @@ class GradingScoreSnapshotTest extends BaseIntegrationTest {
         assertThat(result.getAnswers()).hasSize(1);
         assertThat(result.getAnswers().get(0).getScore())
                 .as("展示的满分应为卷面 20 分")
-                .isEqualTo(20);
-        assertThat(result.getAnswers().get(0).getEarnedScore()).isEqualTo(20);
+                .isEqualByComparingTo(BigDecimal.valueOf(20));
+        assertThat(result.getAnswers().get(0).getEarnedScore()).isEqualByComparingTo(BigDecimal.valueOf(20));
         assertThat(result.getAnswers().get(0).getIsCorrect()).isTrue();
-        assertThat(result.getScore()).isEqualTo(exam.getTotalScore());
+        assertThat(result.getScore()).isEqualByComparingTo(exam.getTotalScore());
         assertThat(result.getPassed()).isTrue();
     }
 
@@ -108,7 +109,7 @@ class GradingScoreSnapshotTest extends BaseIntegrationTest {
                         new Rule(q2.getId(), QuestionType.MULTIPLE, 25),
                         new Rule(q3.getId(), QuestionType.JUDGE, 10)));
 
-        assertThat(exam.getTotalScore()).isEqualTo(50);
+        assertThat(exam.getTotalScore()).isEqualByComparingTo(BigDecimal.valueOf(50));
 
         ExamRecord record = examService.startExam(exam.getId(), student.getId(), "127.0.0.1");
         Map<Long, String> answers = new LinkedHashMap<>();
@@ -120,7 +121,7 @@ class GradingScoreSnapshotTest extends BaseIntegrationTest {
         ExamRecord graded = recordMapper.selectById(record.getId());
         assertThat(graded.getScore())
                 .as("全对必须等于试卷总分 50（15+25+10），而不是题库的 5+5+5")
-                .isEqualTo(50);
+                .isEqualByComparingTo(BigDecimal.valueOf(50));
     }
 
     @Test
@@ -164,7 +165,7 @@ class GradingScoreSnapshotTest extends BaseIntegrationTest {
                 .as("判分结论就是「答对」，不能因为分数小于卷面满分而变成「没全对」——"
                         + "否则「只看错题」会把答对的题留在错题列表里（第二轮 Bug 13）")
                 .isTrue();
-        assertThat(item.getEarnedScore()).isEqualTo(12);
+        assertThat(item.getEarnedScore()).isEqualByComparingTo(BigDecimal.valueOf(12));
     }
 
     // ---- helpers ----
@@ -189,8 +190,8 @@ class GradingScoreSnapshotTest extends BaseIntegrationTest {
         exam.setBankId(bank.getId());
         exam.setDuration(30);
         int total = rules.stream().mapToInt(Rule::score).sum();
-        exam.setTotalScore(total);
-        exam.setPassScore(Math.max(1, total / 2));
+        exam.setTotalScore(BigDecimal.valueOf(total));
+        exam.setPassScore(BigDecimal.valueOf(Math.max(1, total / 2)));
         exam.setStatus(1);
         exam.setCreatedBy(teacher.getId());
 

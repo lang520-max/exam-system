@@ -137,28 +137,8 @@
         </div>
 
         <p class="hint muted" style="margin:0 0 15px">
-          注册接口只创建「学生」账号，无法自行注册为教师。
+          注册为学生账号。登录后可从右上角账号菜单进入「人脸录入」。
         </p>
-
-        <!-- 人脸采集（V3）：启用门禁时才显示，见页尾脚本 -->
-        <div class="form-row" id="row-rg-face" style="display:none">
-          <label>人脸采集<span class="muted">（注册后用于开考前的核验：按提示慢慢转头）</span></label>
-          <div class="face-capture">
-            <div class="face-stage">
-              <video id="rg-face-video" playsinline autoplay muted></video>
-              <img id="rg-face-preview" alt="采集结果" style="display:none">
-              <div class="face-placeholder" id="rg-face-placeholder">
-                点「开始采集」，把脸放入框内并按提示慢慢转头
-              </div>
-            </div>
-            <div class="face-progress" style="margin-bottom:8px"><i id="rg-face-bar"></i></div>
-            <div class="face-hint" id="rg-face-hint"></div>
-            <div class="face-actions">
-              <button type="button" class="btn btn-sm" id="rg-face-capture">开始采集</button>
-              <button type="button" class="btn-text" id="rg-face-recapture" style="display:none">重新采集</button>
-            </div>
-          </div>
-        </div>
 
         <button type="submit" class="btn btn-block" id="btn-register">注 册</button>
       </form>
@@ -450,158 +430,36 @@
   /* ---------------------------------------------------- 注册 */
   formReg.addEventListener('submit', function (e) {
     e.preventDefault();
-    // 人脸配置还没取回来时先等它 —— 否则「配置在路上」的那几百毫秒里点提交，
-    // 就能绕开「注册必须先采集人脸」这道前端校验
-    if (faceCfg === null) {
-      faceCfgPromise.then(doRegister);
-      return;
-    }
-    doRegister();
-  });
-
-  function doRegister() {
     if (!validateRegister()) { return; }
-    if (faceCfg.enabled && !faceImage) {
-      showServerError('请先完成人脸采集（点上方「开始采集」并按提示慢慢转头）');
-      UI.toast('请先完成人脸采集', 'error');
-      return;
-    }
     var btn = document.getElementById('btn-register');
+    if (btn.disabled) { return; }
     setBusy(btn, true, '注册中…', '注 册');
+    var username = document.getElementById('rg-username').value.trim();
+    var password = document.getElementById('rg-password').value;
 
     API.post('/api/auth/register', {
-      username: document.getElementById('rg-username').value.trim(),
+      username: username,
       realName: document.getElementById('rg-realname').value.trim(),
-      password: document.getElementById('rg-password').value,
+      password: password,
       email: document.getElementById('rg-email').value.trim()
-    }, { redirectOn401: false }).then(function (user) {
-      UI.toast('注册成功，正在自动登录…', 'success');
-      // 注册完直接用同一口令登录，省得用户再输一遍
+    }, { redirectOn401: false }).then(function () {
       return API.post('/api/auth/login', {
-        username: user.username,
-        password: document.getElementById('rg-password').value
-      }, { redirectOn401: false }).then(function (loginVo) {
-        // 登录态到手后立刻把底片写进库：注册接口本身不接收人脸，
-        // 这样「注册」与「采集」是两步，但用户只感知一次
-        if (!faceCfg.enabled || !faceImage) { return afterLogin(loginVo); }
-        Store.setLogin(loginVo);
-        return API.post('/api/face/enroll', { imageBase64: faceImage, liveness: true, source: 'ENROLL' })
-          .then(function () {
-            UI.toast('人脸底片已录入', 'success');
-            return afterLogin(loginVo);
-          })
-          .catch(function (err) {
-            // 底片录入失败不该吞掉「注册成功」这个事实：先放人进去，让他到「人脸录入」页补
-            UI.toast('人脸底片录入失败：' + err.message + '（可登录后在「人脸录入」页补录）', 'error');
-            return afterLogin(loginVo);
-          });
+        username: username,
+        password: password
+      }, { redirectOn401: false }).then(afterLogin, function () {
+        tabLogin.click();
+        document.getElementById('lg-username').value = username;
+        var loginPassword = document.getElementById('lg-password');
+        loginPassword.value = '';
+        loginPassword.focus();
+        showServerError('注册成功。请使用刚设置的密码登录。');
+        setBusy(btn, false, '', '注 册');
       });
-    })
-      .catch(function (err) {
-        showServerError('注册失败：' + err.message);
-        UI.toast(err.message, 'error');
-      })
-      .then(function () { setBusy(btn, false, '', '注 册'); });
-  }
-
-  /* ---------------------------------------------------- 注册时的人脸采集（V3） */
-
-  var faceCfg = null;          // null = 配置未取回；{enabled:...} = 已知
-  var faceImage = null;        // 采集到的 base64
-  var rowFace = document.getElementById('row-rg-face');
-  var rgVideo = document.getElementById('rg-face-video');
-  var rgPreview = document.getElementById('rg-face-preview');
-  var rgPlaceholder = document.getElementById('rg-face-placeholder');
-  var rgHint = document.getElementById('rg-face-hint');
-  var rgCaptureBtn = document.getElementById('rg-face-capture');
-  var rgRecaptureBtn = document.getElementById('rg-face-recapture');
-
-  function setFaceHint(text, kind) {
-    rgHint.className = 'face-hint' + (kind ? ' is-' + kind : '');
-    rgHint.textContent = text;
-  }
-
-  /** 人脸库按需加载（1.3MB）：只有门禁开着、且用户真去采集时才拉 */
-  function ensureFaceLibs() {
-    if (window.FaceLiveness) { return Promise.resolve(); }
-    function loadScript(src) {
-      return new Promise(function (resolve, reject) {
-        var s = document.createElement('script');
-        s.src = src;
-        s.onload = resolve;
-        s.onerror = function () { reject(new Error('加载失败：' + src)); };
-        document.head.appendChild(s);
-      });
-    }
-    return loadScript('/vendor/face-api/face-api.js').then(function () {
-      return loadScript('/js/face-liveness.js');
-    });
-  }
-
-  var faceCfgPromise = API.get('/api/face/config').then(function (cfg) {
-    faceCfg = cfg || { enabled: false };
-    if (faceCfg.enabled) {
-      rowFace.style.display = '';
-      setFaceHint('本系统要求注册时采集人脸：点「开始采集」后按提示慢慢转头。');
-    }
-    return faceCfg;
-  }).catch(function () {
-    // 配置取不到时按「未启用」处理：不能让一个配置接口故障把注册整个堵死
-    faceCfg = { enabled: false };
-    return faceCfg;
-  });
-
-  rgCaptureBtn.addEventListener('click', function () {
-    if (!window.FaceLiveness && !ensureFaceLibs) { return; }
-    rgCaptureBtn.disabled = true;
-    rgPlaceholder.style.display = 'none';
-    setFaceHint('正在准备摄像头与人脸库…');
-    ensureFaceLibs().then(function () {
-      return FaceLiveness.capture({
-        video: rgVideo,
-        modelPath: '/vendor/face-api/model',
-        onHint: function (t) { setFaceHint(t); },
-        onProgress: function (p) {
-          var bar = document.getElementById('rg-face-bar');
-          if (bar && typeof p.percent === 'number') {
-            bar.style.width = p.percent + '%';
-            bar.parentNode.className = 'face-progress' + (p.percent >= 100 ? ' is-done' : '');
-          }
-        }
-      });
-    }).then(function (result) {
-      faceImage = result.imageBase64;
-      rgPreview.src = faceImage;
-      rgPreview.style.display = 'block';
-      rgVideo.style.display = 'none';
-      rgCaptureBtn.style.display = 'none';
-      rgRecaptureBtn.style.display = '';
-      setFaceHint('采集成功（活体已通过），注册时会一并保存。', 'ok');
     }).catch(function (err) {
-      var map = {
-        PERMISSION_DENIED: '摄像头权限被拒绝：请在浏览器允许摄像头（手机需用 HTTPS 打开本站）',
-        NO_CAMERA: '没有找到可用的摄像头',
-        NO_FACE: '没有检测到人脸，请正对镜头、保证光线后重试',
-        CANCELLED: '已取消采集',
-        NO_BLINK: '没有检测到眨眼，请按提示正常眨一次眼'
-      };
-      setFaceHint(map[err && err.code] || ('采集失败：' + (err && err.message ? err.message : '未知错误')), 'bad');
-      rgPlaceholder.style.display = 'flex';
-      rgCaptureBtn.disabled = false;
+      showServerError('注册失败：' + err.message);
+      UI.toast(err.message, 'error');
+      setBusy(btn, false, '', '注 册');
     });
-  });
-
-  rgRecaptureBtn.addEventListener('click', function () {
-    if (window.FaceLiveness) { FaceLiveness.stop(rgVideo); }
-    faceImage = null;
-    rgPreview.style.display = 'none';
-    rgPreview.removeAttribute('src');
-    rgVideo.style.display = 'block';
-    rgPlaceholder.style.display = 'flex';
-    rgRecaptureBtn.style.display = 'none';
-    rgCaptureBtn.style.display = '';
-    rgCaptureBtn.disabled = false;
-    setFaceHint('已清除，请重新采集。');
   });
 
   // 已在别处登录过就直接进主页

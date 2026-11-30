@@ -1,5 +1,6 @@
 package com.exam.dto;
 
+import java.math.BigDecimal;
 import lombok.Data;
 
 /**
@@ -26,8 +27,8 @@ public class ExamRecordStats {
     private Double avgScore;
 
     /** 最高分 */
-    private Integer maxScore;
+    private BigDecimal maxScore;
 
     /** 最低分 */
-    private Integer minScore;
+    private BigDecimal minScore;
 }

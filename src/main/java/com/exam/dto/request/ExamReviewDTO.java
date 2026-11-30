@@ -1,11 +1,13 @@
 package com.exam.dto.request;
 
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -35,7 +37,8 @@ public class ExamReviewDTO {
          * 要查库才知道，因此由服务层裁剪而不是注解校验。</p>
          */
         @NotNull(message = "分数不能为空")
-        @Min(value = 0, message = "分数不能为负")
-        private Integer score;
+        @DecimalMin(value = "0", message = "分数不能为负")
+        @Digits(integer = 10, fraction = 2, message = "分值最多保留两位小数")
+        private BigDecimal score;
     }
 }

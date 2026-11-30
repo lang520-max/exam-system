@@ -15,6 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -66,17 +67,20 @@ public class GradingTxService {
     private final ExamRecordMapper recordMapper;
     private final ExamMapper examMapper;
     private final ExamRuleService examRuleService;
+    private final AnswerImageService answerImages;
 
     public GradingTxService(StudentAnswerMapper answerMapper,
                             QuestionMapper questionMapper,
                             ExamRecordMapper recordMapper,
                             ExamMapper examMapper,
-                            ExamRuleService examRuleService) {
+                            ExamRuleService examRuleService,
+                            AnswerImageService answerImages) {
         this.answerMapper = answerMapper;
         this.questionMapper = questionMapper;
         this.recordMapper = recordMapper;
         this.examMapper = examMapper;
         this.examRuleService = examRuleService;
+        this.answerImages = answerImages;
     }
 
     /**
@@ -101,16 +105,20 @@ public class GradingTxService {
         }
 
         // 本卷每题分值快照：questionId -> 卷面满分
-        Map<Long, Integer> fullScoreMap = loadSnapshotScores(record.getExamId());
+        Map<Long, BigDecimal> fullScoreMap = loadSnapshotScores(record.getExamId());
 
         List<StudentAnswer> answers = answerMapper.selectList(
                 new LambdaQueryWrapper<StudentAnswer>()
                         .eq(StudentAnswer::getRecordId, recordId));
 
         // 一次批量取题（而不是在循环里逐题 selectById）：一份 50 题的卷子原本要走 50 次往返
-        Map<Long, Question> questions = loadQuestions(answers);
+        Map<Long, Question> questions = examRuleService.questionsById(examMapper.selectById(record.getExamId()),
+                () -> loadQuestions(answers));
+        Set<Long> questionsWithImages = questions.values().stream()
+                .anyMatch(q -> Integer.valueOf(QuestionType.ESSAY).equals(q.getType()))
+                ? answerImages.imagesByQuestion(recordId).keySet() : Set.of();
 
-        int objectiveScore = 0;
+        BigDecimal objectiveScore = BigDecimal.ZERO;
         int correctCount = 0;
         List<StudentAnswer> objectiveUpdates = new ArrayList<>();
         List<PendingSubjective> pending = new ArrayList<>();
@@ -122,26 +130,33 @@ public class GradingTxService {
                 continue;
             }
 
-            int fullScore = resolveFullScore(fullScoreMap, sa.getQuestionId(), question);
+            BigDecimal fullScore = resolveFullScore(fullScoreMap, sa.getQuestionId(), question);
 
             if (QuestionType.isSubjective(question.getType())) {
+                boolean hasImages = questionsWithImages.contains(question.getId());
+                if (sa.getGradedBy() != null) {
+                    continue;
+                }
                 // 主观题只登记、不评分：AI 调用必须发生在事务之外，见类注释
                 pending.add(new PendingSubjective(recordId, sa.getId(), question.getId(), fullScore,
-                        question.getContent(), question.getAnswer(), sa.getAnswer()));
+                        question.getContent(), question.getAnswer(), question.getAnalysis(), sa.getAnswer(), hasImages));
                 continue;
             }
 
+            if ("TEACHER".equals(sa.getGradedBy())) {
+                continue;
+            }
             String correctAnswer = GradingEngine.normalize(question.getType(), question.getAnswer());
             String studentAnswer = GradingEngine.normalize(question.getType(), sa.getAnswer());
             boolean correct = correctAnswer != null && correctAnswer.equals(studentAnswer);
 
             StudentAnswer update = new StudentAnswer();
             update.setId(sa.getId());
-            update.setScore(correct ? fullScore : 0);
+            update.setScore(correct ? fullScore : BigDecimal.ZERO);
             update.setIsCorrect(correct ? CORRECT : WRONG);
             objectiveUpdates.add(update);
 
-            objectiveScore += update.getScore();
+            objectiveScore = objectiveScore.add(update.getScore());
             if (correct) {
                 correctCount++;
             }
@@ -166,16 +181,17 @@ public class GradingTxService {
      * @param aiScores 事务外 AI 评分结果，key 为作答行 id；未启用 AI 或评分失败的题不在其中
      * @return 判分摘要（口径与旧实现完全一致）
      */
-    @Transactional
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public GradingEngine.GradeSummary complete(GradingContext context,
-                                               Map<Long, AiGradingService.AiScore> aiScores) {
+                                               Map<Long, AiGradingService.FormalScore> aiScores) {
+        recordMapper.selectByIdForUpdate(context.recordId());
         List<StudentAnswer> aiUpdates = new ArrayList<>(context.pending().size());
-        int aiScoreTotal = 0;
+        BigDecimal aiScoreTotal = BigDecimal.ZERO;
         int aiGraded = 0;
         int pendingReview = 0;
 
         for (PendingSubjective task : context.pending()) {
-            AiGradingService.AiScore aiScore = aiScores.get(task.answerId());
+            AiGradingService.FormalScore aiScore = aiScores.get(task.answerId());
             if (aiScore == null) {
                 // AI 未启用或本题评分失败：不写任何评分结果。
                 // 0 分是一个「评分结论」，而未评分是「没有结论」，
@@ -191,7 +207,7 @@ public class GradingTxService {
             update.setAiModel(aiScore.model());
             aiUpdates.add(update);
 
-            aiScoreTotal += aiScore.score();
+            aiScoreTotal = aiScoreTotal.add(update.getScore());
             aiGraded++;
         }
 
@@ -200,10 +216,13 @@ public class GradingTxService {
         }
 
         // 总分由已落库的各题得分汇总：客观题自动分 + AI 主观题分
-        int totalScore = answerMapper.sumScoreByRecordId(context.recordId());
+        BigDecimal totalScore = answerMapper.sumScoreByRecordId(context.recordId());
 
         // 还有题没评上（AI 未启用或失败）时才停在「待判分」，
         // 否则直接出分 —— AI 评分是自动的，学生交卷后应立即看到成绩
+        if (pendingReview > 0) {
+            pendingReview = answerMapper.countPendingByRecordId(context.recordId());
+        }
         int targetStatus = pendingReview > 0 ? PENDING_GRADE : GRADED;
         // ★ 用 compareAndSetGradingResult 而不是 compareAndSetSubmit：
         //   后者会把 end_time 置为 NOW()，而这里经常是**重复判分**（补偿任务重判、
@@ -224,11 +243,11 @@ public class GradingTxService {
      */
     @Transactional
     public GradingEngine.GradeSummary regrade(Long recordId) {
-        int totalScore = answerMapper.sumScoreByRecordId(recordId);
+        BigDecimal totalScore = answerMapper.sumScoreByRecordId(recordId);
         // 同 complete()：复核是「教师改分」，也不是学生交卷，不能重写 end_time
         recordMapper.compareAndSetGradingResult(recordId, totalScore, PENDING_GRADE, GRADED);
         log.info("复核后重算总分 recordId={}, totalScore={}", recordId, totalScore);
-        return new GradingEngine.GradeSummary(recordId, totalScore, 0, 0, 0, 0, 0, 0);
+        return new GradingEngine.GradeSummary(recordId, totalScore, BigDecimal.ZERO, BigDecimal.ZERO, 0, 0, 0, 0);
     }
 
     // ---------------------------------------------------------------- 内部
@@ -260,13 +279,13 @@ public class GradingTxService {
     }
 
     /** 读取某场考试的题目分值快照：questionId -> 卷面满分 */
-    private Map<Long, Integer> loadSnapshotScores(Long examId) {
+    private Map<Long, BigDecimal> loadSnapshotScores(Long examId) {
         Exam exam = examMapper.selectById(examId);
         if (exam == null) {
             return Map.of();
         }
         List<QuestionSnapshot> snapshot = examRuleService.parseSnapshot(exam.getQuestionSnapshot());
-        Map<Long, Integer> map = new LinkedHashMap<>();
+        Map<Long, BigDecimal> map = new LinkedHashMap<>();
         for (QuestionSnapshot item : snapshot) {
             if (item.getQuestionId() != null && item.getScore() != null) {
                 map.put(item.getQuestionId(), item.getScore());
@@ -283,29 +302,31 @@ public class GradingTxService {
      * 二者并不总是一样：教师在题库里把某题标成 5 分，组卷时可以按规则定为 10 分，
      * 误用题库分值会让一份全对的卷子拿不到卷面总分。</p>
      */
-    private int resolveFullScore(Map<Long, Integer> snapshotScores, Long questionId, Question question) {
-        Integer snapshotScore = snapshotScores.get(questionId);
+    private BigDecimal resolveFullScore(Map<Long, BigDecimal> snapshotScores, Long questionId, Question question) {
+        BigDecimal snapshotScore = snapshotScores.get(questionId);
         if (snapshotScore != null) {
             return snapshotScore;
         }
         log.warn("试卷快照缺少题目分值，退回题库默认分值 questionId={}", questionId);
-        return question.getScore() == null ? 0 : question.getScore();
+        return question.getScore() == null ? BigDecimal.ZERO : question.getScore();
     }
 
     /** 一道等待 AI 评分的主观题：事务内只登记题面与答案，AI 调用在事务外 */
     public record PendingSubjective(Long recordId,
                                     Long answerId,
                                     Long questionId,
-                                    int fullScore,
+                                    BigDecimal fullScore,
                                     String content,
                                     String referenceAnswer,
-                                    String studentAnswer) {
+                                    String rubric,
+                                    String studentAnswer,
+                                    boolean hasImages) {
     }
 
     /** 事务一的产出：客观题已落库，主观题待事务外评分 */
     public record GradingContext(Long recordId,
                                  int totalCount,
-                                 int objectiveScore,
+                                 BigDecimal objectiveScore,
                                  int correctCount,
                                  List<PendingSubjective> pending) {
     }

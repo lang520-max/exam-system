@@ -3,6 +3,7 @@ package com.exam.entity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -23,7 +24,7 @@ public class StudentAnswer {
     private String answer;
 
     /** 本题得分 */
-    private Integer score;
+    private BigDecimal score;
 
     /** 0-错误 1-正确 2-部分正确（注意：不使用 2 表示「待复核」，那由 gradedBy=null 表达） */
     private Integer isCorrect;

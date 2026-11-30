@@ -1,6 +1,9 @@
 package com.exam;
 
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.exam.dto.request.LoginForm;
+import com.exam.service.AuthService;
 import com.exam.common.exception.BusinessException;
 import com.exam.dto.request.ExamGenerateDTO;
 import com.exam.dto.request.FaceEnrollForm;
@@ -23,7 +26,16 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.math.BigDecimal;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -53,6 +65,7 @@ import static org.assertj.core.api.Assertions.*;
         "app.face.max-retries=3",
         "app.face.pass-window-seconds=300"
 })
+@AutoConfigureMockMvc
 @DisplayName("人脸核验：开考门禁")
 class FaceVerifyGateTest extends BaseIntegrationTest {
 
@@ -88,6 +101,10 @@ class FaceVerifyGateTest extends BaseIntegrationTest {
     }
 
     @Autowired
+    private MockMvc mvc;
+    @Autowired
+    private AuthService authService;
+    @Autowired
     private FaceRecognitionService faceService;
     @Autowired
     private FaceVerifyLogMapper logMapper;
@@ -104,21 +121,29 @@ class FaceVerifyGateTest extends BaseIntegrationTest {
 
     /** 造一份已发布的考试（沿用全流程集成测试的组卷方式） */
     private Exam publishedExam() {
+        return publishedExam(true);
+    }
+
+    private Exam publishedExam(boolean requiresVerification) {
         Question q = createQuestion(bank.getId(), SINGLE, 1, "人脸测试题", "A", 10);
         ExamGenerateDTO form = new ExamGenerateDTO();
         form.setTitle("人脸门禁测试卷_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(6);
+        form.setPassScore(BigDecimal.valueOf(6));
         ExamGenerateDTO.RuleItem rule = new ExamGenerateDTO.RuleItem();
         rule.setType(SINGLE);
         rule.setCount(1);
-        rule.setScore(10);
+        rule.setScore(BigDecimal.TEN);
         form.setRules(List.of(rule));
         Exam exam = examRuleService.generateExam(form, teacher.getId());
         exam.setStatus(1);
         examMapper.updateById(exam);
-        return exam;
+        if (requiresVerification) {
+            examMapper.update(null, Wrappers.lambdaUpdate(Exam.class).eq(Exam::getId, exam.getId())
+                    .set(Exam::getFaceVerificationRequired, true));
+        }
+        return examMapper.selectById(exam.getId());
     }
 
     private void enroll() {
@@ -169,6 +194,51 @@ class FaceVerifyGateTest extends BaseIntegrationTest {
         assertThat(logMapper.countFailedAttempts(student.getId(), exam.getId())).isZero();
         nextStatus = 200;
         nextBody = "{\"Data\":{\"Confidence\":90.0}}";
+    }
+
+    private String bearer(String username) {
+        LoginForm form = new LoginForm();
+        form.setUsername(username);
+        form.setPassword("123456");
+        return "Bearer " + authService.login(form).getAccessToken();
+    }
+
+    @Test
+    @DisplayName("开考默认免核验，只有管理员可以调整试卷设置")
+    void examVerificationIsAnAdminOnlyOptIn() throws Exception {
+        Exam exam = publishedExam(false);
+        long id = exam.getId();
+        String setting = "/api/exams/" + id + "/face-verification";
+        String config = "/api/face/config?examId=" + id;
+        String admin = bearer(createUser("admin_" + unique(), "ADMIN", 0).getUsername());
+
+        assertThat(exam.getFaceVerificationRequired()).isFalse();
+        assertThat(faceService.isEnabled()).isTrue();
+        mvc.perform(get(config)).andExpect(jsonPath("$.data.examVerificationRequired").value(false));
+        for (String token : List.of(bearer(teacher.getUsername()), bearer(student.getUsername()))) {
+            mvc.perform(put(setting).header("Authorization", token).contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"required\":true}")).andExpect(status().isForbidden());
+        }
+        mvc.perform(put(setting).header("Authorization", admin).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"required\":true}"))
+                .andExpect(jsonPath("$.data.faceVerificationRequired").value(true));
+        mvc.perform(get(config)).andExpect(jsonPath("$.data.examVerificationRequired").value(true));
+        assertThatThrownBy(() -> examService.startExam(id, student.getId(), "127.0.0.1"))
+                .isInstanceOf(BusinessException.class).hasMessageContaining("人脸核验");
+
+        // 发布或结束操作持有的旧试卷对象不能覆盖管理员刚保存的设置。
+        examMapper.updateById(exam);
+        assertThat(examMapper.selectById(id).getFaceVerificationRequired()).isTrue();
+
+        mvc.perform(put(setting).header("Authorization", admin).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"required\":false}"))
+                .andExpect(jsonPath("$.data.faceVerificationRequired").value(false));
+        assertThatThrownBy(() -> verify(id, true))
+                .isInstanceOf(BusinessException.class).hasMessageContaining("无需人脸核验");
+        mvc.perform(get(config)).andExpect(jsonPath("$.data.examVerificationRequired").value(false));
+        ExamRecord record = examService.startExam(id, student.getId(), "127.0.0.1");
+        assertThat(record.getFaceVerified()).isZero();
+        assertThat(record.getFaceVerifiedAt()).isNull();
     }
 
     @Test

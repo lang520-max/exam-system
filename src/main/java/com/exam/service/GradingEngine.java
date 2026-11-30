@@ -1,9 +1,20 @@
 package com.exam.service;
 
 import com.exam.common.constant.QuestionType;
+import com.exam.mapper.AnswerImageMapper;
+import com.exam.mapper.StudentAnswerMapper;
+import jakarta.annotation.PreDestroy;
+import java.util.Set;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -44,11 +55,48 @@ public class GradingEngine {
 
     private final GradingTxService gradingTxService;
     private final AiGradingService aiGradingService;
+    @Value("${app.ai.exam-enabled:true}")
+    private boolean examAiEnabled = true;
+
+    @Value("${app.ai.exam-after-record-id:0}")
+    private long examAiAfterRecordId;
+
+    private final AnswerImageMapper imageMapper;
+    private final StudentAnswerMapper answerMapper;
+    private final Set<Long> queued = ConcurrentHashMap.newKeySet();
+    private final ThreadPoolExecutor executor = new ThreadPoolExecutor(1, 1, 30, TimeUnit.SECONDS,
+            new ArrayBlockingQueue<>(64), runnable -> new Thread(runnable, "exam-grading"));
 
     public GradingEngine(GradingTxService gradingTxService,
-                         AiGradingService aiGradingService) {
+                         AiGradingService aiGradingService, AnswerImageMapper imageMapper,
+                         StudentAnswerMapper answerMapper) {
+        this.answerMapper = answerMapper;
+        this.imageMapper = imageMapper;
         this.gradingTxService = gradingTxService;
         this.aiGradingService = aiGradingService;
+    }
+
+    public void enqueue(Long recordId) {
+        if (!queued.add(recordId)) return;
+        try {
+            executor.execute(() -> {
+                try {
+                    grade(recordId);
+                } catch (RuntimeException failure) {
+                    log.error("后台判分失败 recordId={}", recordId, failure);
+                } finally {
+                    queued.remove(recordId);
+                }
+            });
+        } catch (RejectedExecutionException full) {
+            queued.remove(recordId);
+            log.warn("判分队列已满，等待补偿任务 recordId={}", recordId);
+        }
+    }
+
+    @PreDestroy
+    public void stop() {
+        executor.shutdownNow();
     }
 
     /**
@@ -83,7 +131,7 @@ public class GradingEngine {
         }
 
         // ② 事务之外：AI 调用。绝不能把这段包进事务里（见类注释）
-        Map<Long, AiGradingService.AiScore> aiScores = gradeSubjective(context);
+        Map<Long, AiGradingService.FormalScore> aiScores = gradeSubjective(context);
 
         // ③ 短事务：写 AI 分数 + 汇总总分 + 推进状态
         GradeSummary summary = gradingTxService.complete(context, aiScores);
@@ -98,22 +146,39 @@ public class GradingEngine {
      * 判定为「待复核」——返回 null 而不是 0 分很重要：0 分是一个<b>评分结论</b>，
      * 而未评分是<b>没有结论</b>，两者混在一起会让「AI 挂了」表现成「学生全错」。</p>
      */
-    private Map<Long, AiGradingService.AiScore> gradeSubjective(GradingTxService.GradingContext context) {
+    public boolean canGradeWithAi() {
+        return examAiEnabled && aiGradingService.isEnabled();
+    }
+
+    public long aiAfterRecordId() {
+        return examAiAfterRecordId;
+    }
+
+    private Map<Long, AiGradingService.FormalScore> gradeSubjective(GradingTxService.GradingContext context) {
         List<GradingTxService.PendingSubjective> pending = context.pending();
         if (pending.isEmpty()) {
             return Map.of();
         }
         // AI 未启用时一次调用都不发：这些题保持「待复核」，交卷不受影响
-        if (!aiGradingService.isEnabled()) {
+        if (context.recordId() <= examAiAfterRecordId || !canGradeWithAi()) {
             log.info("AI 评分未启用，{} 道主观题保留为待复核: recordId={}",
                     pending.size(), context.recordId());
             return Map.of();
         }
 
-        Map<Long, AiGradingService.AiScore> results = new LinkedHashMap<>();
+        Map<Long, AiGradingService.FormalScore> results = new LinkedHashMap<>();
         for (GradingTxService.PendingSubjective task : pending) {
-            AiGradingService.AiScore aiScore = aiGradingService.grade(
-                    task.content(), task.referenceAnswer(), task.fullScore(), task.studentAnswer());
+            if (task.referenceAnswer() == null || task.referenceAnswer().isBlank()) {
+                continue;
+            }
+            if (answerMapper.reserveAiAttempt(task.answerId()) == 0) {
+                continue;
+            }
+            var images = task.hasImages() ? imageMapper.findForGrading(task.recordId(), task.questionId())
+                    : List.<AnswerImageMapper.Content>of();
+            if (task.hasImages() && images.isEmpty()) { continue; }
+            AiGradingService.FormalScore aiScore = aiGradingService.gradeFormal(task.content(),
+                    task.referenceAnswer(), task.rubric(), task.fullScore(), task.studentAnswer(), images);
             if (aiScore == null) {
                 log.warn("AI 评分未成功，本题保留为待复核: recordId={}, questionId={}",
                         context.recordId(), task.questionId());
@@ -189,9 +254,9 @@ public class GradingEngine {
 
     /** 判分结果摘要 */
     public record GradeSummary(Long recordId,
-                               int totalScore,
-                               int objectiveScore,
-                               int aiScore,
+                               BigDecimal totalScore,
+                               BigDecimal objectiveScore,
+                               BigDecimal aiScore,
                                int correctCount,
                                int totalCount,
                                int pendingReviewCount,

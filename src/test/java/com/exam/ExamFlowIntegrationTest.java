@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -65,7 +66,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         form.setTitle("集成测试试卷_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(60);
-        form.setPassScore(42);
+        form.setPassScore(BigDecimal.valueOf(42));
         form.setRules(List.of(
                 rule(QuestionType.SINGLE, 2, 10),
                 rule(QuestionType.MULTIPLE, 2, 20),
@@ -82,7 +83,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
     @Test
     @DisplayName("组卷后总分由各题分值累加得出")
     void generateExam_scoresSumToTotal() {
-        assertThat(publishedExam.getTotalScore()).isEqualTo(70);
+        assertThat(publishedExam.getTotalScore()).isEqualByComparingTo(BigDecimal.valueOf(70));
     }
 
     @Test
@@ -96,9 +97,9 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
     @DisplayName("快照中每道题都带有卷面分值")
     void generateExam_snapshotScoresMatchRules() {
         List<QuestionSnapshot> snapshot = examRuleService.parseSnapshot(publishedExam.getQuestionSnapshot());
-        int sum = snapshot.stream().mapToInt(QuestionSnapshot::getScore).sum();
-        assertThat(sum).isEqualTo(70);
-        assertThat(snapshot).allMatch(s -> s.getQuestionId() != null && s.getScore() > 0);
+        BigDecimal sum = snapshot.stream().map(QuestionSnapshot::getScore).reduce(BigDecimal.ZERO, BigDecimal::add);
+        assertThat(sum).isEqualByComparingTo("70");
+        assertThat(snapshot).allMatch(s -> s.getQuestionId() != null && s.getScore().signum() > 0);
     }
 
     @Test
@@ -120,7 +121,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         form.setTitle("不合格试卷");
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(999);
+        form.setPassScore(BigDecimal.valueOf(999));
         form.setRules(List.of(rule(QuestionType.SINGLE, 1, 5)));
         assertThatThrownBy(() -> examRuleService.generateExam(form, teacher.getId()))
                 .hasMessageContaining("及格分");
@@ -133,7 +134,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         form.setTitle("重复规则试卷");
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(10);
+        form.setPassScore(BigDecimal.TEN);
         form.setRules(List.of(rule(QuestionType.SINGLE, 1, 5), rule(QuestionType.SINGLE, 1, 5)));
         assertThatThrownBy(() -> examRuleService.generateExam(form, teacher.getId()))
                 .hasMessageContaining("同一题型");
@@ -147,7 +148,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         form.setTitle("缺题试卷");
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(10);
+        form.setPassScore(BigDecimal.TEN);
         form.setRules(List.of(rule(QuestionType.SINGLE, 99, 5)));
         assertThatThrownBy(() -> examRuleService.generateExam(form, teacher.getId()))
                 .hasMessageContaining("数量不足");
@@ -230,7 +231,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         submitAndGrade(record.getId(), answers);
         record = recordMapper.selectById(record.getId());
         assertThat(record.getStatus()).isEqualTo(GRADED);
-        assertThat(record.getScore()).isEqualTo(70);
+        assertThat(record.getScore()).isEqualByComparingTo(BigDecimal.valueOf(70));
     }
 
     @Test
@@ -245,7 +246,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         submitAndGrade(record.getId(), answers);
         record = recordMapper.selectById(record.getId());
         // 扣掉 q3 的 20 分
-        assertThat(record.getScore()).isEqualTo(50);
+        assertThat(record.getScore()).isEqualByComparingTo(BigDecimal.valueOf(50));
     }
 
     @Test
@@ -259,7 +260,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
                 q6.getId(), "错");   // 应该归一化为 B
         submitAndGrade(record.getId(), answers);
         record = recordMapper.selectById(record.getId());
-        assertThat(record.getScore()).isEqualTo(70);
+        assertThat(record.getScore()).isEqualByComparingTo(BigDecimal.valueOf(70));
     }
 
     @Test
@@ -269,7 +270,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         submitAndGrade(record.getId(), Map.of(q1.getId(), "A", q2.getId(), "B",
                 q3.getId(), "ABC", q4.getId(), "AC", q5.getId(), "A", q6.getId(), "B"));
         record = recordMapper.selectById(record.getId());
-        int score1 = record.getScore();
+        BigDecimal score1 = record.getScore();
 
         // 第二次交卷应被拒绝
         ExamSubmitDTO dup = new ExamSubmitDTO();
@@ -279,7 +280,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
                 .hasMessageContaining("已交卷");
 
         record = recordMapper.selectById(record.getId());
-        assertThat(record.getScore()).isEqualTo(score1);
+        assertThat(record.getScore()).isEqualByComparingTo(score1);
     }
 
     @Test
@@ -301,7 +302,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         List<StudentAnswer> details = answerMapper.selectList(
                 new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<StudentAnswer>()
                         .eq(StudentAnswer::getRecordId, record.getId()));
-        assertThat(details).allMatch(a -> a.getScore() != null && a.getScore() == 0);
+        assertThat(details).allMatch(a -> a.getScore() != null && a.getScore().signum() == 0);
     }
     // ---- 成绩 ----
 
@@ -338,8 +339,8 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
 
         var stats = examService.getStats(publishedExam.getId());
         assertThat(stats.getSubmittedCount()).isEqualTo(2);
-        assertThat(stats.getMaxScore()).isEqualTo(20);
-        assertThat(stats.getMinScore()).isEqualTo(10);
+        assertThat(stats.getMaxScore()).isEqualByComparingTo(BigDecimal.valueOf(20));
+        assertThat(stats.getMinScore()).isEqualByComparingTo(BigDecimal.valueOf(10));
     }
 
     @Test
@@ -366,7 +367,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem r = new ExamGenerateDTO.RuleItem();
         r.setType(type);
         r.setCount(count);
-        r.setScore(score);
+        r.setScore(BigDecimal.valueOf(score));
         return r;
     }
 
@@ -376,7 +377,7 @@ class ExamFlowIntegrationTest extends BaseIntegrationTest {
         form.setBankId(bank.getId());
         form.setDuration(30);
         // 1 道题 × 5 分 = 总分 5，及格分不能高于总分
-        form.setPassScore(3);
+        form.setPassScore(BigDecimal.valueOf(3));
         form.setRules(List.of(rule(QuestionType.SINGLE, 1, 5)));
         return examRuleService.generateExam(form, teacher.getId());
     }

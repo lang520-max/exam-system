@@ -184,7 +184,7 @@
         NO_BLINK: '没有检测到眨眼：请按提示正常眨一次眼（不要一直闭眼或过快地闪过）',
         LIB_MISSING: '人脸库未加载成功，请刷新页面后重试'
       };
-      setHint(map[err && err.code] || ('采集失败：' + (err && err.message ? err.message : '未知错误')), 'bad');
+      setHint((err && err.code === 'NO_CAMERA' && err.message) ? err.message : (map[err && err.code] || ('采集失败：' + (err && err.message ? err.message : '未知错误'))), 'bad');
     });
   });
 

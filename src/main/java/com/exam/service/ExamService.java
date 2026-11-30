@@ -1,5 +1,6 @@
 package com.exam.service;
 
+import com.exam.common.constant.QuestionType;
 import com.exam.common.exception.BusinessException;
 import com.exam.common.utils.AfterCommitExecutor;
 import com.exam.dto.request.ExamSubmitDTO;
@@ -19,6 +20,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -84,8 +86,15 @@ public class ExamService {
      */
     private final boolean rabbitEnabled;
 
+    @Value("${app.ai.exam-async:false}")
+    private boolean asyncExamGrading;
+
+    @Autowired
+    private org.springframework.transaction.support.TransactionTemplate timeoutTransaction;
+
     /** 人脸核验门禁（开考前必须通过；app.face.enabled=false 时门禁不生效） */
     private final FaceRecognitionService faceService;
+    private final AnswerImageService answerImages;
 
     public ExamService(ExamMapper examMapper,
                        ExamRecordMapper recordMapper,
@@ -96,7 +105,8 @@ public class ExamService {
                        @Autowired(required = false) RabbitTemplate rabbitTemplate,
                        @Autowired(required = false) StringRedisTemplate redisTemplate,
                        @Value("${app.rabbitmq.enabled:false}") boolean rabbitEnabled,
-                       FaceRecognitionService faceService) {
+                       FaceRecognitionService faceService,
+                       AnswerImageService answerImages) {
         this.examMapper = examMapper;
         this.recordMapper = recordMapper;
         this.questionMapper = questionMapper;
@@ -107,6 +117,7 @@ public class ExamService {
         this.redisTemplate = redisTemplate;
         this.rabbitEnabled = rabbitEnabled;
         this.faceService = faceService;
+        this.answerImages = answerImages;
     }
 
     /**
@@ -153,8 +164,8 @@ public class ExamService {
         // ★ 人脸核验门禁：只拦「新建记录」这一次开考行为。
         //   判据是 face_verify_log 里近期的 PASS/OVERRIDE_PASS（查库不查内存），
         //   因此前端即使绕过界面直接调本接口，也过不去。
-        //   app.face.enabled=false 时 hasValidPass 恒为 true（门禁整体不生效）。
-        if (!faceService.hasValidPass(userId, examId)) {
+        boolean faceRequired = faceService.isRequiredForExam(examId);
+        if (faceRequired && !faceService.hasValidPass(userId, examId)) {
             throw new BusinessException(403, "请先通过人脸核验再开始考试（核验结果有效期 "
                     + faceService.status(userId, examId).getPassWindowSeconds() / 60 + " 分钟）");
         }
@@ -176,7 +187,9 @@ public class ExamService {
         }
 
         // 把核验结论固化到答卷上（成绩单/教师端展示用；人工放行时相似度为 null）
-        faceService.markRecordVerified(record.getId(), faceService.latestPassConfidence(userId, examId));
+        if (faceRequired) {
+            faceService.markRecordVerified(record.getId(), faceService.latestPassConfidence(userId, examId));
+        }
 
         // 设置 Redis 倒计时（Redis 不可用时跳过）
         if (redisTemplate != null) {
@@ -191,14 +204,34 @@ public class ExamService {
     /**
      * 获取考试题目（不含正确答案）
      */
+    public record Countdown(Long examId, long deadlineMillis) {}
+
+    public Countdown openRecordForCountdown(Long recordId, Long userId) {
+        ExamRecord record = validateRecordAccess(recordId, userId);
+        Exam exam = examMapper.selectById(record.getExamId());
+        if (record.getStatus() != ONGOING || exam == null || record.getStartTime() == null || exam.getDuration() == null) {
+            throw new BusinessException(409, "答卷不在考试中");
+        }
+        assertWithinDeadline(record, exam);
+        return new Countdown(exam.getId(), effectiveDeadline(record, exam)
+                .atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli());
+    }
+
     public List<QuestionVO> getExamQuestions(Long recordId, Long userId) {
         ExamRecord record = validateRecordAccess(recordId, userId);
         if (record.getStatus() != ONGOING) {
             throw new BusinessException("该考试已交卷，不能继续答题");
         }
 
-        List<Question> questions = examRuleService.getExamQuestions(record.getExamId());
-        return QuestionVO.from(questions);
+        Exam exam = examMapper.selectById(record.getExamId());
+        if (exam == null) {
+            throw new BusinessException(404, "考试不存在");
+        }
+        List<QuestionVO> questions = QuestionVO.from(examRuleService.getExamQuestions(exam));
+        if (answerImages.supportsImages(exam)) {
+            questions.forEach(q -> q.setImageAnswerEnabled(Integer.valueOf(QuestionType.ESSAY).equals(q.getType())));
+        }
+        return questions;
     }
 
     /**
@@ -220,14 +253,14 @@ public class ExamService {
         }
 
         // 校验记录
-        ExamRecord record = recordMapper.selectById(form.getRecordId());
+        ExamRecord record = recordMapper.selectByIdForUpdate(form.getRecordId());
         if (record == null) {
             throw new BusinessException(404, "考试记录不存在");
         }
         if (!record.getUserId().equals(userId)) {
             throw new BusinessException(403, "只能提交自己的答卷");
         }
-        if (record.getStatus() == TIMEOUT) {
+        if (record.getStatus() == TIMEOUT || Boolean.TRUE.equals(record.getAutoSubmitted())) {
             // 已被定时任务扫成超时，单独给一条准确的提示，
             // 否则会落进下面的「已交卷」分支，让学生以为是自己重复提交了
             throw new BusinessException(409, "考试已超时，无法交卷");
@@ -250,7 +283,7 @@ public class ExamService {
 
         // 条件更新抢占交卷权（防并发重复提交的第二道保险）
         int changed = recordMapper.compareAndSetSubmit(
-                record.getId(), 0, ONGOING, PENDING_GRADE);
+                record.getId(), BigDecimal.ZERO, ONGOING, PENDING_GRADE);
         if (changed == 0) {
             throw new BusinessException(409, "该考试已交卷，请勿重复提交");
         }
@@ -262,40 +295,39 @@ public class ExamService {
 
         Map<Long, String> submitted = form.getAnswers() == null
                 ? Collections.emptyMap() : form.getAnswers();
-        applySubmittedAnswers(record.getId(), questions, submitted);
+        applySubmittedAnswers(record.getId(), questions, submitted, form.isPreserveOmittedAnswers());
 
-        // 发送异步判分任务到 RabbitMQ；MQ 未启用时走同步判分
-        // ★ 判据必须是 app.rabbitmq.enabled，而不是「有没有 RabbitTemplate bean」：
-        //   RabbitAutoConfiguration 总会提供 RabbitTemplate，用它当判据会让降级永不生效
-        //   （详见 rabbitEnabled 字段的注释）。
-        if (rabbitEnabled && rabbitTemplate != null) {
-            Map<String, Object> task = new HashMap<>();
-            task.put("recordId", record.getId());
-            task.put("examId", record.getExamId());
-            task.put("userId", userId);
-            // ★ 必须等**事务提交之后**再发。
-            // 消费者在另一个线程 / 连接 / 事务里读数据：若消息在提交前就投递出去，
-            // 它看到的仍是「考试中(0)」的旧状态，grade() 的幂等判断会直接 return
-            // 跳过，而消费者把「跳过」当成功 ack 掉 —— 这份答卷就永久停在
-            // 「待判分」，学生永远看不到成绩，且没有任何东西会再碰它。
-            // （兜底：sweepStuckPendingGradeRecords）
-            AfterCommitExecutor.afterCommit(() -> sendGradingTask(task));
-        } else {
-            log.info("RabbitMQ 未启用，执行同步判分: recordId={}", record.getId());
-            gradingEngine.grade(record.getId());
-        }
-
-        // 删除 Redis 倒计时
-        if (redisTemplate != null) {
-            String timeoutKey = String.format(EXAM_TIMEOUT_KEY, record.getExamId(), userId);
-            redisTemplate.delete(timeoutKey);
-        }
+        dispatchGrading(record);
+        clearCountdown(record);
 
         Map<String, Object> result = new HashMap<>();
         result.put("recordId", record.getId());
         result.put("status", "PENDING_GRADE");
         result.put("message", "提交成功，客观题自动判分中，主观题待教师复核");
         return result;
+    }
+
+    private void dispatchGrading(ExamRecord record) {
+        if (rabbitEnabled && rabbitTemplate != null) {
+            Map<String, Object> task = Map.of("recordId", record.getId(),
+                    "examId", record.getExamId(), "userId", record.getUserId());
+            AfterCommitExecutor.afterCommit(() -> sendGradingTask(task));
+        } else if (asyncExamGrading) {
+            AfterCommitExecutor.afterCommit(() -> gradingEngine.enqueue(record.getId()));
+        } else {
+            gradingEngine.grade(record.getId());
+        }
+    }
+
+    private void clearCountdown(ExamRecord record) {
+        if (redisTemplate == null) { return; }
+        AfterCommitExecutor.afterCommit(() -> {
+            try {
+                redisTemplate.delete(String.format(EXAM_TIMEOUT_KEY, record.getExamId(), record.getUserId()));
+            } catch (RuntimeException failure) {
+                log.warn("清理考试倒计时失败 recordId={}", record.getId());
+            }
+        });
     }
 
     /**
@@ -310,7 +342,7 @@ public class ExamService {
      * <p>未作答的题也会写一行（{@code answer = null}）：成绩单要按快照逐题展示
      * 「未作答」，而不是缺一行。</p>
      */
-    private void applySubmittedAnswers(Long recordId, List<Question> questions, Map<Long, String> submitted) {
+    private void applySubmittedAnswers(Long recordId, List<Question> questions, Map<Long, String> submitted, boolean preserveOmitted) {
         Map<Long, StudentAnswer> existing = answerMapper.selectList(
                         new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<StudentAnswer>()
                                 .eq(StudentAnswer::getRecordId, recordId)).stream()
@@ -325,10 +357,10 @@ public class ExamService {
                 sa.setRecordId(recordId);
                 sa.setQuestionId(q.getId());
                 sa.setAnswer(value);
-                sa.setScore(0);
+                sa.setScore(BigDecimal.ZERO);
                 sa.setIsCorrect(0);
                 toInsert.add(sa);
-            } else {
+            } else if (!preserveOmitted || submitted.containsKey(q.getId())) {
                 // 只改作答文本；评分结论（score/is_correct/graded_by）留给判分引擎写
                 answerMapper.updateAnswerText(row.getId(), value);
             }
@@ -356,7 +388,7 @@ public class ExamService {
      */
     @Transactional
     public Map<String, Object> saveDraftAnswers(Long recordId, Long userId, Map<Long, String> answers) {
-        ExamRecord record = validateRecordAccess(recordId, userId);
+        ExamRecord record = validateRecordAccess(recordMapper.selectByIdForUpdate(recordId), userId);
         if (!Integer.valueOf(ONGOING).equals(record.getStatus())) {
             throw new BusinessException(409, "该考试已交卷，无法再暂存答案");
         }
@@ -371,6 +403,7 @@ public class ExamService {
         if (exam == null) {
             throw new BusinessException(404, "试卷不存在");
         }
+        assertWithinDeadline(record, exam);
         Set<Long> allowed = examRuleService.parseSnapshot(exam.getQuestionSnapshot()).stream()
                 .map(com.exam.dto.QuestionSnapshot::getQuestionId)
                 .collect(Collectors.toSet());
@@ -394,7 +427,7 @@ public class ExamService {
                 sa.setRecordId(recordId);
                 sa.setQuestionId(questionId);
                 sa.setAnswer(value);
-                sa.setScore(0);
+                sa.setScore(BigDecimal.ZERO);
                 sa.setIsCorrect(0);
                 toInsert.add(sa);
             } else if (!Objects.equals(row.getAnswer(), value)) {
@@ -433,6 +466,7 @@ public class ExamService {
         }
         Map<String, Object> result = new HashMap<>();
         result.put("answers", answers);
+        result.put("images", answerImages.imagesByQuestion(recordId));
         return result;
     }
 
@@ -515,14 +549,19 @@ public class ExamService {
      */
     @Scheduled(fixedDelayString = "${app.exam.pending-grade-sweep-interval-ms:120000}")
     public int sweepStuckPendingGradeRecords() {
-        List<Long> stuck = recordMapper.selectStuckPendingGradeIds(PENDING_GRADE_STUCK_SECONDS);
+        List<Long> stuck = recordMapper.selectStuckPendingGradeIds(PENDING_GRADE_STUCK_SECONDS,
+                gradingEngine.canGradeWithAi(), gradingEngine.aiAfterRecordId());
         if (stuck == null || stuck.isEmpty()) {
             return 0;
         }
         int regraded = 0;
         for (Long id : stuck) {
             try {
-                gradingEngine.grade(id);
+                if (asyncExamGrading) {
+                    gradingEngine.enqueue(id);
+                } else {
+                    gradingEngine.grade(id);
+                }
                 regraded++;
             } catch (Exception e) {
                 // 单条失败不影响其余记录：下一轮扫描还会再试
@@ -553,13 +592,15 @@ public class ExamService {
                         .eq(StudentAnswer::getRecordId, recordId));
 
         // 每题卷面满分取自试卷快照，与判分口径保持一致
-        Map<Long, Integer> fullScoreMap = examRuleService.parseSnapshot(exam.getQuestionSnapshot()).stream()
+        Map<Long, BigDecimal> fullScoreMap = examRuleService.parseSnapshot(exam.getQuestionSnapshot()).stream()
                 .filter(s -> s.getQuestionId() != null && s.getScore() != null)
                 .collect(Collectors.toMap(com.exam.dto.QuestionSnapshot::getQuestionId,
                         com.exam.dto.QuestionSnapshot::getScore, (a, b) -> a));
 
         ExamResultVO vo = new ExamResultVO();
         vo.setRecordId(recordId);
+        vo.setAutoSubmitted(record.getAutoSubmitted());
+        vo.setStatus(record.getStatus());
         vo.setExamId(record.getExamId());
         vo.setExamTitle(exam.getTitle());
         vo.setTotalScore(exam.getTotalScore());
@@ -576,9 +617,10 @@ public class ExamService {
         vo.setTotalCount(answers.size());
         // 只要还有题没评上，总分就只是「已知部分的合计」，此时不能给出及格判定——
         // 否则一份主观题答得很好、只是还没评的卷子会先被判成「未及格」。
-        vo.setPassed(pendingReviewCount == 0
-                && record.getScore() != null && exam.getPassScore() != null
-                && record.getScore() >= exam.getPassScore());
+        if (record.getStatus() == GRADED && pendingReviewCount == 0
+                && record.getScore() != null && exam.getPassScore() != null) {
+            vo.setPassed(record.getScore().compareTo(exam.getPassScore()) >= 0);
+        }
 
         List<ExamResultVO.AnswerItem> items = new ArrayList<>();
         // 一次批量把本卷题目查成 Map 再在内存里取用。
@@ -589,18 +631,26 @@ public class ExamService {
                 .map(StudentAnswer::getQuestionId)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
-        Map<Long, Question> questionMap = questionIds.isEmpty()
+        Map<Long, Question> questionMap = examRuleService.questionsById(exam, () -> questionIds.isEmpty()
                 ? Map.of()
                 // 必须传 List：QuestionMapper 自带的 selectBatchIds(List<Long>) 与 BaseMapper 的
                 // selectBatchIds(Collection) 同名但 statement 的 SQL 只认 @Param("ids")，
                 // 传 Set 会解析到 Collection 重载上并抛 BindingException。
                 : questionMapper.selectBatchIds(new ArrayList<>(questionIds)).stream()
-                        .collect(Collectors.toMap(Question::getId, q -> q, (a, b) -> a));
+                        .collect(Collectors.toMap(Question::getId, q -> q, (a, b) -> a)));
+        Map<Long, List<Long>> images = answerImages.imagesByQuestion(recordId);
         for (StudentAnswer sa : answers) {
             Question q = questionMap.get(sa.getQuestionId());
             if (q != null) {
-                Integer full = fullScoreMap.getOrDefault(sa.getQuestionId(), q.getScore());
-                items.add(ExamResultVO.AnswerItem.from(sa, q, full));
+                BigDecimal full = fullScoreMap.getOrDefault(sa.getQuestionId(), q.getScore());
+                ExamResultVO.AnswerItem item = ExamResultVO.AnswerItem.from(sa, q, full);
+                if (Boolean.TRUE.equals(exam.getClosedExam())) {
+                    item.setCorrectAnswer(null);
+                    item.setAnalysis(null);
+                    item.setAiReason(null);
+                }
+                item.setImageIds(images.getOrDefault(sa.getQuestionId(), List.of()));
+                items.add(item);
             }
         }
         vo.setAnswers(items);
@@ -635,8 +685,8 @@ public class ExamService {
         // 未交卷的人既不算及格也不算不及格，混进分母会让及格率被稀释
         vo.setPassRate(submitted > 0 ? (double) passCount / submitted * 100 : 0);
         vo.setAvgScore(stats.getAvgScore() == null ? 0 : stats.getAvgScore());
-        vo.setMaxScore(nvl(stats.getMaxScore()));
-        vo.setMinScore(nvl(stats.getMinScore()));
+        vo.setMaxScore(stats.getMaxScore() == null ? BigDecimal.ZERO : stats.getMaxScore());
+        vo.setMinScore(stats.getMinScore() == null ? BigDecimal.ZERO : stats.getMinScore());
         vo.setDistribution(buildScoreDistribution(examId, exam.getTotalScore()));
 
         return vo;
@@ -652,8 +702,8 @@ public class ExamService {
      * <b>超时</b>的记录按设计只改状态、不伪造分数（见 {@code sweepTimeoutRecords}），
      * 两者都不该进分布 —— 混进去会让「不及格」凭空多出一截。</p>
      */
-    private List<ExamStatsVO.ScoreBucket> buildScoreDistribution(Long examId, Integer totalScore) {
-        int total = (totalScore == null || totalScore <= 0) ? 100 : totalScore;
+    private List<ExamStatsVO.ScoreBucket> buildScoreDistribution(Long examId, BigDecimal totalScore) {
+        BigDecimal total = totalScore == null || totalScore.signum() <= 0 ? BigDecimal.valueOf(100) : totalScore;
         List<ExamRecord> scored = recordMapper.selectList(
                 new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<ExamRecord>()
                         .select(ExamRecord::getScore)
@@ -662,11 +712,12 @@ public class ExamService {
 
         int[] counts = new int[DISTRIBUTION_BOUNDS.length];
         for (ExamRecord r : scored) {
-            double rate = r.getScore() * 100.0 / total;
+            BigDecimal scaledScore = r.getScore().movePointRight(2);
             int last = DISTRIBUTION_BOUNDS.length - 1;
             int idx = last;
             for (int i = 0; i < last; i++) {
-                if (rate >= DISTRIBUTION_BOUNDS[i] && rate < DISTRIBUTION_BOUNDS[i + 1]) {
+                if (scaledScore.compareTo(total.multiply(BigDecimal.valueOf(DISTRIBUTION_BOUNDS[i]))) >= 0
+                        && scaledScore.compareTo(total.multiply(BigDecimal.valueOf(DISTRIBUTION_BOUNDS[i + 1]))) < 0) {
                     idx = i;
                     break;
                 }
@@ -725,6 +776,7 @@ public class ExamService {
             vo.setStartTime(r.getStartTime());
             vo.setEndTime(r.getEndTime());
             vo.setStatus(r.getStatus());
+            vo.setAutoSubmitted(r.getAutoSubmitted());
             vo.setStatusText(statusText(r.getStatus()));
             if (exam != null) {
                 vo.setTotalScore(exam.getTotalScore());
@@ -733,16 +785,15 @@ public class ExamService {
                 // 截止时刻 = 开考时间 + 时长。转成 epoch 毫秒下发，
                 // 避免前端解析 "yyyy-MM-dd HH:mm:ss" 字符串时的时区歧义。
                 if (r.getStartTime() != null && exam.getDuration() != null) {
-                    vo.setDeadlineMillis(r.getStartTime()
-                            .plusMinutes(exam.getDuration())
+                    vo.setDeadlineMillis(effectiveDeadline(r, exam)
                             .atZone(java.time.ZoneId.systemDefault())
                             .toInstant()
                             .toEpochMilli());
                 }
                 // 未出分（考试中/待判分/超时）时 passed 留 null，前端显示「—」而不是「不及格」
                 if (r.getScore() != null && exam.getPassScore() != null
-                        && r.getStatus() != null && r.getStatus() >= GRADED) {
-                    vo.setPassed(r.getScore() >= exam.getPassScore());
+                        && Integer.valueOf(GRADED).equals(r.getStatus())) {
+                    vo.setPassed(r.getScore().compareTo(exam.getPassScore()) >= 0);
                 }
             }
             list.add(vo);
@@ -775,13 +826,19 @@ public class ExamService {
      * <p>截止时刻 = {@code start_time + duration}，与 {@code getMyRecords}
      * 下发给前端的 {@code deadlineMillis} 用同一口径，两端不会打架。</p>
      */
+    static LocalDateTime effectiveDeadline(ExamRecord record, Exam exam) {
+        LocalDateTime personal = record.getStartTime().plusMinutes(exam.getDuration());
+        LocalDateTime end = exam.getEndTime();
+        return Boolean.TRUE.equals(exam.getClosedExam()) && end != null && end.isBefore(personal) ? end : personal;
+    }
+
     private void assertWithinDeadline(ExamRecord record, Exam exam) {
         if (record.getStartTime() == null || exam.getDuration() == null) {
             // 数据不完整时不拦截：宁可放过，也不要因为脏数据把正常考生挡在门外
             log.warn("考试记录缺少 start_time 或 duration，跳过时限校验 recordId={}", record.getId());
             return;
         }
-        LocalDateTime deadline = record.getStartTime().plusMinutes(exam.getDuration());
+        LocalDateTime deadline = effectiveDeadline(record, exam);
         if (LocalDateTime.now().isAfter(deadline.plusSeconds(SUBMIT_GRACE_SECONDS))) {
             log.warn("拒绝超时交卷 recordId={}, userId={}, deadline={}",
                     record.getId(), record.getUserId(), deadline);
@@ -789,60 +846,42 @@ public class ExamService {
         }
     }
 
-    /**
-     * 定时清理超时未交卷的记录。
-     *
-     * <p><b>没有这个任务，{@code RecordStatus.TIMEOUT} 就是一个永远写不进数据库的死常量</b>，
-     * 而「开了考再也没回来」的记录会永远停在「考试中」：
-     * 学生的成绩列表里一直挂着一场没结束的考试，教师统计也会把它算作未完成。</p>
-     *
-     * <p>只改状态、不计分：学生根本没有交卷，答案从未落库，
-     * 没有东西可判。分数保持 null，前端会显示「—」而不是「0 分」。</p>
-     *
-     * <p>用 CAS（{@code WHERE status = ONGOING}）而不是直接 UPDATE：
-     * 扫到一半时学生恰好交卷，两次写入不能互相覆盖。</p>
-     *
-     * @return 本次标记为超时的记录条数
-     */
+    /** 到时保存已暂存的答卷，逐卷提交以隔离失败。 */
     @Scheduled(fixedDelayString = "${app.exam.timeout-sweep-interval-ms:60000}")
-    @Transactional
     public int sweepTimeoutRecords() {
-        List<Long> expiredIds = recordMapper.selectExpiredOngoingIds(SUBMIT_GRACE_SECONDS);
-        if (expiredIds == null || expiredIds.isEmpty()) {
-            return 0;
-        }
-        int swept = 0;
-        for (Long id : expiredIds) {
-            if (recordMapper.compareAndSetStatus(id, ONGOING, TIMEOUT) > 0) {
-                swept++;
-                // 超时未交卷 → 连同暂存的作答一起删掉。
-                // 「超时」的语义是「学生没有提交」；留下暂存行会让成绩单显示出
-                // 他其实写过的内容、而分数又是空的，自相矛盾。
-                // 这也与「超时只改状态、不伪造交卷时间与分数」的既定口径一致。
-                answerMapper.delete(
-                        new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<StudentAnswer>()
-                                .eq(StudentAnswer::getRecordId, id));
-                // 顺带清掉 Redis 倒计时 key，避免残留到 TTL 自然过期
-                if (redisTemplate != null) {
-                    try {
-                        ExamRecord r = recordMapper.selectById(id);
-                        if (r != null) {
-                            redisTemplate.delete(String.format(EXAM_TIMEOUT_KEY, r.getExamId(), r.getUserId()));
-                        }
-                    } catch (Exception e) {
-                        log.warn("清理超时记录的 Redis 倒计时 key 失败 recordId={}: {}", id, e.getMessage());
-                    }
+        int submitted = 0;
+        for (Long id : recordMapper.selectExpiredOngoingIds(SUBMIT_GRACE_SECONDS)) {
+            try {
+                if (Boolean.TRUE.equals(timeoutTransaction.execute(status -> submitExpiredRecord(id)))) {
+                    submitted++;
                 }
+            } catch (RuntimeException failure) {
+                log.error("自动交卷失败 recordId={}", id, failure);
             }
         }
-        if (swept > 0) {
-            log.info("定时清理：{} 条超时未交卷记录已标记为超时", swept);
-        }
-        return swept;
+        return submitted;
+    }
+
+    private boolean submitExpiredRecord(Long recordId) {
+        ExamRecord record = recordMapper.selectByIdForUpdate(recordId);
+        if (record == null || record.getStatus() != ONGOING) { return false; }
+        Exam exam = examMapper.selectById(record.getExamId());
+        if (exam == null || record.getStartTime() == null || exam.getDuration() == null) { return false; }
+        LocalDateTime deadline = effectiveDeadline(record, exam);
+        if (!LocalDateTime.now().isAfter(deadline.plusSeconds(SUBMIT_GRACE_SECONDS))
+                || recordMapper.submitAtDeadline(recordId, deadline) == 0) { return false; }
+        applySubmittedAnswers(recordId, examRuleService.getExamQuestions(exam), Map.of(), true);
+        dispatchGrading(record);
+        clearCountdown(record);
+        log.info("考试到时自动交卷 recordId={}", recordId);
+        return true;
     }
 
     private ExamRecord validateRecordAccess(Long recordId, Long userId) {
-        ExamRecord record = recordMapper.selectById(recordId);
+        return validateRecordAccess(recordMapper.selectById(recordId), userId);
+    }
+
+    private ExamRecord validateRecordAccess(ExamRecord record, Long userId) {
         if (record == null) {
             throw new BusinessException(404, "考试记录不存在");
         }

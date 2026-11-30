@@ -424,7 +424,18 @@ var DEFAULT_INPUT_SIZE = 160;          // tinyFaceDetector 的输入边长（32 
     try {
       stream = await global.navigator.mediaDevices.getUserMedia(constraints);
     } catch (e) {
-      throw mapCameraError(e);
+      // Some older drivers reject optional camera constraints; retry with the defaults.
+      var name = (e && e.name) ? String(e.name) : '';
+      if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError'
+        || name === 'TypeError') {
+        try {
+          stream = await global.navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+        } catch (fallbackError) {
+          throw mapCameraError(fallbackError);
+        }
+      } else {
+        throw mapCameraError(e);
+      }
     }
 
     // 权限弹窗可能挂很久，期间用户完全可能已经点了「取消」。

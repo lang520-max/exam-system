@@ -1,0 +1,1 @@
+ALTER TABLE exam_record ADD COLUMN auto_submitted BOOLEAN NOT NULL DEFAULT FALSE;

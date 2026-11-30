@@ -1,6 +1,6 @@
 package com.exam.dto;
 
-import lombok.AllArgsConstructor;
+import java.math.BigDecimal;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -12,12 +12,19 @@ import lombok.NoArgsConstructor;
  */
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 public class QuestionSnapshot {
 
     /** 题目 ID */
     private Long questionId;
 
     /** 该题在本卷中的分值 */
-    private Integer score;
+    private BigDecimal score;
+
+    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+    private com.exam.entity.Question question;
+
+    public QuestionSnapshot(Long questionId, BigDecimal score) {
+        this.questionId = questionId;
+        this.score = score;
+    }
 }

@@ -2,6 +2,7 @@ package com.exam.dto.response;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -21,13 +22,14 @@ public class MyRecordVO {
     private String examSubject;
 
     /** 得分；未出分为 null */
-    private Integer score;
+    private BigDecimal score;
     /** 试卷总分 */
-    private Integer totalScore;
+    private BigDecimal totalScore;
     /** 及格分 */
-    private Integer passScore;
+    private BigDecimal passScore;
     /** true 及格 / false 不及格 / null 未出分 */
     private Boolean passed;
+    private Boolean autoSubmitted;
 
     /** 0-考试中 1-待判分 2-已出分 3-超时 */
     private Integer status;

@@ -14,7 +14,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * 省去在每个 Mapper 接口上重复写 {@code @Mapper}。</p>
  */
 @SpringBootApplication
-@MapperScan("com.exam.mapper")
+@MapperScan({"com.exam.mapper", "com.exam.learning.persistence"})
 public class ExamApplication {
 
     public static void main(String[] args) {

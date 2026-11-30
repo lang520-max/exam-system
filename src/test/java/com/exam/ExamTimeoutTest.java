@@ -17,6 +17,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -59,13 +60,13 @@ class ExamTimeoutTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem rule = new ExamGenerateDTO.RuleItem();
         rule.setType(QuestionType.SINGLE);
         rule.setCount(1);
-        rule.setScore(10);
+        rule.setScore(BigDecimal.TEN);
 
         ExamGenerateDTO form = new ExamGenerateDTO();
         form.setTitle("限时测试_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(DURATION_MINUTES);
-        form.setPassScore(6);
+        form.setPassScore(BigDecimal.valueOf(6));
         form.setRules(List.of(rule));
 
         Exam created = examRuleService.generateExam(form, teacher.getId());
@@ -161,10 +162,11 @@ class ExamTimeoutTest extends BaseIntegrationTest {
 
         assertThat(swept).isGreaterThanOrEqualTo(1);
         ExamRecord after = recordMapper.selectById(record.getId());
-        assertThat(after.getStatus()).isEqualTo(TIMEOUT);
+        assertThat(after.getStatus()).isEqualTo(GRADED);
+        assertThat(after.getAutoSubmitted()).isTrue();
         // 学生根本没交卷：不该凭空写出交卷时间或分数
-        assertThat(after.getEndTime()).isNull();
-        assertThat(after.getScore()).isNull();
+        assertThat(after.getEndTime()).isEqualTo(record.getStartTime().plusMinutes(DURATION_MINUTES));
+        assertThat(after.getScore()).isZero();
     }
 
     @Test
@@ -218,7 +220,7 @@ class ExamTimeoutTest extends BaseIntegrationTest {
         int swept = examService.sweepTimeoutRecords();
 
         assertThat(swept).isEqualTo(1);
-        assertThat(recordMapper.selectById(record.getId()).getStatus()).isEqualTo(TIMEOUT);
+        assertThat(recordMapper.selectById(record.getId()).getStatus()).isEqualTo(GRADED);
     }
 
     @Test

@@ -69,15 +69,40 @@
    *
    * @param {string} method  HTTP 方法
    * @param {string} path    形如 /api/exams
-   * @param {object} [body]  请求体（自动 JSON 序列化）
-   * @param {object} [opts]  { headers:{}, raw:true, redirectOn401:false, timeoutMs:number }
+   * @param {object} [body]  请求体（JSON 或 FormData）
+   * @param {object} [opts]  { headers:{}, raw:true, blob:false, redirectOn401:false, timeoutMs:number }
    *   `redirectOn401:false`：401 按业务结果抛给调用方，不清会话、不跳登录页
    *   （登录/注册接口专用 —— 那里的 401 就是「口令不对」）。
    */
+  var refreshing = null;
+  function renewSession(previousToken) {
+    var refresh = Store.getRefresh();
+    if (!refresh) { return Promise.reject(new ApiError(401, '登录已过期，请重新登录')); }
+    var token = Store.getToken();
+    if (token && token !== previousToken) { return Promise.resolve(); }
+    if (refreshing) { return refreshing; }
+    refreshing = request('POST', '/api/auth/refresh', null, {
+      headers: {'X-Refresh-Token': refresh}, redirectOn401: false, timeoutMs: 10000
+    }).then(function (data) {
+      if (Store.getRefresh() !== refresh) {
+        if (Store.getToken() && Store.getToken() !== previousToken) { return; }
+        throw new ApiError(401, '登录状态已变化，请重新登录');
+      }
+      var currentUser = Store.getUser();
+      if (!data || !data.accessToken || !currentUser || data.userId !== currentUser.userId) {
+        throw new ApiError(401, '登录已过期，请重新登录');
+      }
+      Store.save(Object.assign({}, currentUser, data, {realName: data.realName || currentUser.realName}));
+    }).finally(function () { refreshing = null; });
+    return refreshing;
+  }
+
   function request(method, path, body, opts) {
     opts = opts || {};
     var headers = Object.assign({ 'Accept': 'application/json' }, opts.headers || {});
-    if (body !== undefined && body !== null) {
+    var hasBody = body !== undefined && body !== null;
+    var isForm = global.FormData && body instanceof global.FormData;
+    if (hasBody && !isForm) {
       headers['Content-Type'] = 'application/json;charset=UTF-8';
     }
     var token = Store.getToken();
@@ -89,18 +114,28 @@
     var fetchOptions = {
       method: method,
       headers: headers,
-      body: (body === undefined || body === null) ? undefined : JSON.stringify(body)
+      body: !hasBody ? undefined : (isForm ? body : JSON.stringify(body))
     };
     if (controller) { fetchOptions.signal = controller.signal; }
+    if (opts.keepalive) { fetchOptions.keepalive = true; }
 
     var responsePromise = fetch(buildUrl(path), fetchOptions).then(function (res) {
-      // 401：token 缺失/过期 → 清掉本地状态并回登录页
       if (res.status === 401) {
-        // `redirectOn401:false` 的意思是「这个 401 是**业务结果**，不是登录态失效」：
-        // 登录接口对错误口令返回的正是 401，此时既不该清本地会话
-        // （另一个标签页可能还登录着），也不该跳转（会跳向登录页自己，
-        // 把刚要显示的错误提示一起抹掉），交给调用方自己提示。
-        if (opts.redirectOn401 !== false) {
+        if (opts.redirectOn401 !== false && !opts.retried) {
+          return renewSession(token).then(function () {
+            if (controller && controller.signal.aborted) {
+              throw new ApiError('TIMEOUT', '请求超时，请重试');
+            }
+            return request(method, path, body, Object.assign({}, opts, {retried: true}));
+          }, function (err) {
+            if (err.code === 401 && !opts.preservePage && Store.getToken() === token) {
+              Store.clear();
+              goLogin();
+            }
+            throw err;
+          });
+        }
+        if (opts.redirectOn401 !== false && !opts.preservePage && Store.getToken() === token) {
           Store.clear();
           goLogin();
         }
@@ -110,6 +145,9 @@
       }
 
       var contentType = res.headers.get('Content-Type') || '';
+      if (opts.blob && res.ok && contentType.indexOf('image/') === 0) {
+        return res.blob();
+      }
       if (contentType.indexOf('application/json') === -1) {
         // 非 JSON（例如被网关拦下的 HTML 错误页）
         return res.text().then(function (t) {
@@ -351,6 +389,38 @@
    * @param {'teacher'|'student'} role
    * @param {string} active 当前高亮的菜单 key
    */
+  /**
+   * 「个人刷题」入口按后端开关显隐。
+   *
+   * <p>为什么不是直接写死在菜单里：学习模块默认关闭，关闭时 `/api/learning/**`
+   * 全部 404。写死入口会让每个学生都点进一个打不开的页面。
+     * 已确认状态在当前标签页缓存并同步渲染，后台重新探测；首次访问预留位置。
+     * 404 属于正常关闭状态；网络失败不会移除已确认可用的入口。</p>
+   */
+  function revealLearningEntry(nav) {
+    var entry = nav.querySelector('a[href="/student/learning.html"]');
+    if (!entry) { return; }
+    var user = Store.getUser() || {};
+    var key = 'exam.learning.entry.' + String(user.userId || user.username || 'anonymous');
+    var known = null;
+    try { known = sessionStorage.getItem(key); } catch (e) { /* storage may be disabled */ }
+    // Reuse the last authoritative state synchronously across page navigation.
+    // On a first visit reserve the slot while probing so the menu does not jump.
+    entry.style.display = known === 'disabled' ? 'none' : '';
+    entry.style.visibility = known === null ? 'hidden' : '';
+    function remember(enabled) {
+      entry.style.display = enabled ? '' : 'none';
+      entry.style.visibility = '';
+      try { sessionStorage.setItem(key, enabled ? 'enabled' : 'disabled'); } catch (e) { /* optional cache */ }
+    }
+    API.get('/api/learning/config', { timeoutMs: 8000 }).then(function (config) {
+      remember(!!(config && config.enabled));
+    }).catch(function (err) {
+      if (err && err.code === 404) { remember(false); }
+      // A transient network failure must not remove a known usable entry.
+    });
+  }
+
   function renderNav(role, active) {
     // ★ 允许传数字角色（0 管理员 / 1 教师 / 2 学生）。
     //   `/face-enroll.html` 传的就是 `Store.getUser().role` 这个数字，
@@ -371,7 +441,10 @@
       : [['学习中心', [
           ['exams', '我的考试', '/student/exams.html'],
           ['scores', '我的成绩', '/student/scores.html'],
-          ['practice', '自由练习', '/student/practice.html']]]];
+          ['practice', '自由练习', '/student/practice.html'],
+          // 个人刷题是可选模块：后端开关关闭时接口整体 404，
+          // 入口由 renderNav 末尾的探测决定是否显示（见 revealLearningEntry）
+          ['learning', '个人刷题', '/student/learning.html']]]];
 
     // 有页面但不在侧栏菜单里的入口（目前只有顶栏用户菜单里的「人脸录入」）：
     // 只用来给面包屑补一个当前页名。
@@ -413,6 +486,7 @@
     var nav = document.getElementById('nav');
     if (nav) {
       nav.innerHTML = navHtml;
+      if (role === 'student') { revealLearningEntry(nav); }
     }
 
     // ---------- 顶栏（面包屑 + 用户入口）----------
@@ -801,6 +875,8 @@
     get: function (p, o) { return request('GET', p, null, o); },
     post: function (p, b, o) { return request('POST', p, b, o); },
     put: function (p, b, o) { return request('PUT', p, b, o); },
+    // 个人刷题的信心标记用 PATCH（契约里是 PATCH /items/{id}/confidence）
+    patch: function (p, b, o) { return request('PATCH', p, b, o); },
     del: function (p, o) { return request('DELETE', p, null, o); },
     request: request
   };

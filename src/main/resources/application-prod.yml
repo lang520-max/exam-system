@@ -108,6 +108,7 @@ app:
   # 注意这是按量付费的外部调用：每份含主观题的答卷会触发 N 次请求。
   ai:
     enabled: ${AI_ENABLED:false}
+    exam-enabled: ${AI_EXAM_ENABLED:true}
     base-url: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
     api-key: ${AI_API_KEY:}
     model: ${AI_MODEL:qwen-plus}

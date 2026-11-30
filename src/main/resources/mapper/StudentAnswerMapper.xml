@@ -52,7 +52,7 @@
             <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.aiModel,jdbcType=VARCHAR}</foreach>
             END,
             reviewed_at = CURRENT_TIMESTAMP
-        WHERE id IN
+        WHERE graded_by IS NULL AND id IN
         <foreach collection="list" item="item" open="(" separator="," close=")">#{item.id}</foreach>
     </update>
 

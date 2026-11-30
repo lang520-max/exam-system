@@ -5,6 +5,11 @@ spring:
   application:
     name: exam-system
 
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/exam_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
@@ -56,7 +61,10 @@ spring:
     time-zone: Asia/Shanghai
 
 mybatis-plus:
-  mapper-locations: classpath:mapper/*.xml
+  # 学习模块（com.exam.learning）的 XML 放在 mapper/learning/ 下。
+  # 默认只扫 mapper/*.xml，不补这一行，新 mapper 会在启动时抛
+  # 「Invalid bound statement (not found)」—— 而且只在真正调用时才炸，很容易漏。
+  mapper-locations: classpath:mapper/*.xml,classpath:mapper/learning/*.xml
   type-aliases-package: com.exam.entity
   configuration:
     map-underscore-to-camel-case: true
@@ -178,6 +186,60 @@ jwt:
   secret: exam-system-v2-jwt-secret-key-must-be-at-least-256-bits-long-for-hs256
   access-expire: 1800000      # 30分钟
   refresh-expire: 604800000   # 7天
+
+# ============================================================
+#  个人刷题（V1，/api/learning）
+#
+#  【默认关闭】。开关为 false 时学习控制器根本不会注册，请求得到 404 ——
+#  这样生产上不会出现「页面能进、但答完看不到答案」的半成品流程。
+#  只有后端（任务 A）与前端（任务 B）的闭环验收通过后，
+#  才用环境变量 LEARNING_ENABLED=true 打开。
+#
+#  scheduling-enabled 与 enabled 分开：测试档需要「接口开、定时任务关」，
+#  否则刚建好的会话可能被定时任务扫成超时，测试变成跟时钟赛跑。
+# ============================================================
+learning:
+  enabled: ${LEARNING_ENABLED:false}
+  scheduling-enabled: ${LEARNING_SCHEDULING_ENABLED:true}
+  # 模拟练习默认扣分比例：0.5 = 答错扣「题目分值 × 50%」
+  default-penalty-ratio: 0.5000
+  max-random-count: 50
+  max-paper-count: 200
+  expire-sweep-interval-ms: 30000
+  expire-batch-size: 50
+  max-answer-chars: 10000
+  max-question-score: 10000
+  min-duration-seconds: 300
+  max-duration-seconds: 10800
+  default-duration-seconds: 5400
+
+  # ============================================================
+  #  单题 AI 讲解（任务 C）
+  #
+  #  与旧考试的 app.ai.*（自动批卷）完全独立：
+  #  打开讲解不会打开自动批卷，也不会改变正式考试判分。
+  #
+  #  密钥只从环境变量注入，禁止写进配置文件、页面或文档。
+  #  未配置 base-url / model / api-key 时 config.aiEnabled=false，
+  #  前端不会显示讲解按钮；即使被直接调用也只会返回 503。
+  # ============================================================
+  ai:
+    enabled: ${LEARNING_AI_ENABLED:false}
+    base-url: ${LEARNING_AI_BASE_URL:}
+    model: ${LEARNING_AI_MODEL:}
+    api-key: ${LEARNING_AI_API_KEY:}
+    # 费用闸门（可用环境变量覆盖，启动时会校验为正数）
+    daily-call-limit: ${LEARNING_AI_DAILY_CALL_LIMIT:20}
+    minute-call-limit: ${LEARNING_AI_MINUTE_CALL_LIMIT:3}
+    max-unfinished-per-user: ${LEARNING_AI_MAX_UNFINISHED:1}
+    worker-threads: ${LEARNING_AI_WORKERS:2}
+    queue-capacity: ${LEARNING_AI_QUEUE:20}
+    timeout-seconds: ${LEARNING_AI_TIMEOUT:25}
+    max-output-tokens: ${LEARNING_AI_MAX_TOKENS:256}
+    max-input-chars: 8000
+    max-message-chars: 1000
+    max-response-chars: 8000
+    prompt-version: learning-ai-explain-v1
 
 # ============================================================
 #  健康检查端点

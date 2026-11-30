@@ -8,6 +8,7 @@ import com.exam.service.ExamService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -55,12 +56,12 @@ public class DashboardController {
         stats.put("submittedCount", submitted.size());
         stats.put("avgScore", submitted.stream()
                 .filter(r -> r.getScore() != null)
-                .mapToInt(MyRecordVO::getScore)
+                .mapToDouble(r -> r.getScore().doubleValue())
                 .average().orElse(0));
         stats.put("maxScore", submitted.stream()
                 .filter(r -> r.getScore() != null)
-                .mapToInt(MyRecordVO::getScore)
-                .max().orElse(0));
+                .map(MyRecordVO::getScore)
+                .max(BigDecimal::compareTo).orElse(BigDecimal.ZERO));
         // 及格门数也限定在已交卷记录里：passed 只有在出分后才非 null，
         // 但超时记录若将来带上分数，用同一个集合筛选才不会又出现两套口径
         stats.put("passedCount", submitted.stream()

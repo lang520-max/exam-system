@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -182,7 +183,7 @@ class CategoryAndPaperTypeTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem item = new ExamGenerateDTO.RuleItem();
         item.setType(type);
         item.setCount(count);
-        item.setScore(score);
+        item.setScore(BigDecimal.valueOf(score));
         item.setCategory(category);
         return item;
     }

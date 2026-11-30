@@ -20,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -59,19 +60,22 @@ public class ExamReviewService {
     private final QuestionMapper questionMapper;
     private final UserMapper userMapper;
     private final ExamRuleService examRuleService;
+    private final AnswerImageService answerImages;
 
     public ExamReviewService(ExamMapper examMapper,
                              ExamRecordMapper recordMapper,
                              StudentAnswerMapper answerMapper,
                              QuestionMapper questionMapper,
                              UserMapper userMapper,
-                             ExamRuleService examRuleService) {
+                             ExamRuleService examRuleService,
+                             AnswerImageService answerImages) {
         this.examMapper = examMapper;
         this.recordMapper = recordMapper;
         this.answerMapper = answerMapper;
         this.questionMapper = questionMapper;
         this.userMapper = userMapper;
         this.examRuleService = examRuleService;
+        this.answerImages = answerImages;
     }
 
     /**
@@ -81,16 +85,21 @@ public class ExamReviewService {
      * 一场考试几十份卷子一次返回完全够用，加了分页反而让「跨学生找待批改的题」变麻烦。
      * 如果将来要用于全校规模的考试，这里需要改成按考生分页。</p>
      */
-    public ExamReviewVO getReviewSheet(Long examId) {
+    public ExamReviewVO getReviewSheet(Long examId, Long userId, boolean isAdmin) {
         Exam exam = examMapper.selectById(examId);
         if (exam == null) {
             throw new BusinessException(404, "考试不存在");
         }
-        Map<Long, Integer> fullScores = snapshotScores(exam);
+        if (!isAdmin && !Objects.equals(userId, exam.getCreatedBy())) {
+            throw new BusinessException(403, "只能查看自己创建的考试答卷");
+        }
+        Map<Long, BigDecimal> fullScores = snapshotScores(exam);
+        Map<Long, Map<Long, List<Long>>> images = answerImages.submittedImagesByRecord(examId);
 
         List<ExamRecord> records = recordMapper.selectList(
                 new LambdaQueryWrapper<ExamRecord>()
                         .eq(ExamRecord::getExamId, examId)
+                        .in(ExamRecord::getStatus, PENDING_GRADE, GRADED)
                         .orderByAsc(ExamRecord::getId));
 
         Map<Long, String> studentNames = loadStudentNames(records);
@@ -103,10 +112,10 @@ public class ExamReviewService {
         for (StudentAnswer sa : allAnswers) {
             answersByRecord.computeIfAbsent(sa.getRecordId(), id -> new ArrayList<>()).add(sa);
         }
-        Map<Long, Question> questions = loadQuestionsByIds(allAnswers.stream()
+        Map<Long, Question> questions = examRuleService.questionsById(exam, () -> loadQuestionsByIds(allAnswers.stream()
                 .map(StudentAnswer::getQuestionId)
                 .filter(Objects::nonNull)
-                .collect(Collectors.toCollection(LinkedHashSet::new)));
+                .collect(Collectors.toCollection(LinkedHashSet::new))));
 
         ExamReviewVO vo = new ExamReviewVO();
         vo.setExamId(examId);
@@ -119,6 +128,7 @@ public class ExamReviewService {
 
         for (ExamRecord record : records) {
             List<StudentAnswer> answers = answersByRecord.getOrDefault(record.getId(), List.of());
+            Map<Long, List<Long>> recordImages = images.getOrDefault(record.getId(), Map.of());
             int pending = 0;
 
             List<ExamReviewVO.AnswerItem> items = new ArrayList<>(answers.size());
@@ -134,8 +144,9 @@ public class ExamReviewService {
                 item.setQuestionContent(q.getContent());
                 item.setCorrectAnswer(q.getAnswer());
                 item.setStudentAnswer(sa.getAnswer());
+                item.setImageIds(recordImages.getOrDefault(sa.getQuestionId(), List.of()));
                 item.setFullScore(fullScores.getOrDefault(sa.getQuestionId(),
-                        q.getScore() == null ? 0 : q.getScore()));
+                        q.getScore() == null ? BigDecimal.ZERO : q.getScore()));
                 item.setEarnedScore(sa.getScore());
                 item.setGradedBy(sa.getGradedBy());
                 item.setAiReason(sa.getAiReason());
@@ -172,7 +183,7 @@ public class ExamReviewService {
      * <p>保留这个两参重载，既有调用方与测试不受影响；控制器请用带
      * {@code isAdmin} 的那个 —— 只有管理员可以批改其他教师的考试。</p>
      */
-    @Transactional
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public Map<String, Object> reviewAnswers(ExamReviewDTO form, Long teacherId) {
         return reviewAnswers(form, teacherId, false);
     }
@@ -190,7 +201,7 @@ public class ExamReviewService {
         Set<Long> affectedRecords = new LinkedHashSet<>();
         List<String> skipped = new ArrayList<>();
         // 按考试缓存快照分值：否则每道题都要把同一份 snapshot JSON 重新解析一遍
-        Map<Long, Map<Long, Integer>> snapshotCache = new LinkedHashMap<>();
+        Map<Long, Map<Long, BigDecimal>> snapshotCache = new LinkedHashMap<>();
         Map<Long, Exam> examCache = new LinkedHashMap<>();
         int updated = 0;
 
@@ -211,6 +222,8 @@ public class ExamReviewService {
                 .filter(Objects::nonNull)
                 .collect(Collectors.toCollection(LinkedHashSet::new)));
 
+        recordsById.keySet().stream().sorted().forEach(recordMapper::selectByIdForUpdate);
+
         for (ExamReviewDTO.Item item : form.getItems()) {
             Long answerId = item.getAnswerId();
             StudentAnswer answer = answerId == null ? null : answersById.get(answerId);
@@ -223,7 +236,7 @@ public class ExamReviewService {
                 skipped.add("答案 " + item.getAnswerId() + " 对应的考试记录不存在");
                 continue;
             }
-            if (Objects.equals(record.getStatus(), ONGOING)) {
+            if (!Objects.equals(record.getStatus(), PENDING_GRADE) && !Objects.equals(record.getStatus(), GRADED)) {
                 // 学生还在答题，此时改分会把记录提前置为「已出分」，
                 // 反而让学生交不了卷。直接跳过并如实告知。
                 skipped.add("考生 " + record.getUserId() + " 尚未交卷，不能批改");
@@ -247,20 +260,20 @@ public class ExamReviewService {
                 throw new BusinessException(403, "只能批改自己创建的考试");
             }
 
-            Map<Long, Integer> fullScores = snapshotCache.computeIfAbsent(record.getExamId(),
+            Map<Long, BigDecimal> fullScores = snapshotCache.computeIfAbsent(record.getExamId(),
                     id -> snapshotScores(exam));
-            Integer fromSnapshot = fullScores.get(answer.getQuestionId());
-            int fullScore = fromSnapshot != null
+            BigDecimal fromSnapshot = fullScores.get(answer.getQuestionId());
+            BigDecimal fullScore = fromSnapshot != null
                     ? fromSnapshot
-                    : (question.getScore() == null ? 0 : question.getScore());
+                    : (question.getScore() == null ? BigDecimal.ZERO : question.getScore());
 
-            int score = clamp(item.getScore(), fullScore);
-            if (score != item.getScore()) {
+            BigDecimal score = item.getScore().max(BigDecimal.ZERO).min(fullScore.max(BigDecimal.ZERO));
+            if (score.compareTo(item.getScore()) != 0) {
                 log.info("批改分数被裁剪: answerId={}, 提交={}, 实际={}（本题满分 {}）",
                         answer.getId(), item.getScore(), score, fullScore);
             }
-            int correctness = score >= fullScore && fullScore > 0 ? Correctness.CORRECT
-                    : score <= 0 ? Correctness.WRONG
+            int correctness = score.compareTo(fullScore) >= 0 && fullScore.signum() > 0 ? Correctness.CORRECT
+                    : score.signum() <= 0 ? Correctness.WRONG
                     : Correctness.PARTIAL;
 
             answerMapper.updateTeacherScore(answer.getId(), score, correctness, teacherId);
@@ -270,7 +283,7 @@ public class ExamReviewService {
 
         List<Map<String, Object>> recalculated = new ArrayList<>(affectedRecords.size());
         for (Long recordId : affectedRecords) {
-            int total = answerMapper.sumScoreByRecordId(recordId);
+            BigDecimal total = answerMapper.sumScoreByRecordId(recordId);
             int pending = answerMapper.countPendingByRecordId(recordId);
             // 还有题没评就留在「待判分」，全部评完才出分
             int status = pending == 0 ? GRADED : PENDING_GRADE;
@@ -360,7 +373,7 @@ public class ExamReviewService {
     }
 
     /** 试卷快照：questionId -> 卷面满分 */
-    private Map<Long, Integer> snapshotScores(Exam exam) {
+    private Map<Long, BigDecimal> snapshotScores(Exam exam) {
         if (exam == null) {
             return Collections.emptyMap();
         }
@@ -368,11 +381,6 @@ public class ExamReviewService {
                 .filter(s -> s.getQuestionId() != null && s.getScore() != null)
                 .collect(Collectors.toMap(QuestionSnapshot::getQuestionId,
                         QuestionSnapshot::getScore, (a, b) -> a));
-    }
-
-    private static int clamp(Integer raw, int fullScore) {
-        int value = raw == null ? 0 : raw;
-        return Math.max(0, Math.min(fullScore, value));
     }
 
     private static String statusText(Integer status) {

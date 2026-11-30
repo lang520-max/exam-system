@@ -3,6 +3,7 @@ package com.exam.dto.response;
 import com.exam.entity.Exam;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -33,10 +34,10 @@ public class ExamVO {
     private Integer duration;
 
     /** 总分 */
-    private Integer totalScore;
+    private BigDecimal totalScore;
 
     /** 及格分 */
-    private Integer passScore;
+    private BigDecimal passScore;
 
     /**
      * 试卷类型（V4）：模拟卷 / 专项训练。
@@ -45,6 +46,8 @@ public class ExamVO {
      * （专项用来补短板，模拟卷用来掐时间）。它不含任何题目信息，不属于需要剔除的字段。</p>
      */
     private String paperType;
+    private boolean faceVerificationRequired;
+    private boolean closedExam;
 
     private LocalDateTime startTime;
 
@@ -79,6 +82,8 @@ public class ExamVO {
         vo.setTotalScore(exam.getTotalScore());
         vo.setPassScore(exam.getPassScore());
         vo.setPaperType(exam.getPaperType());
+        vo.setClosedExam(Boolean.TRUE.equals(exam.getClosedExam()));
+        vo.setFaceVerificationRequired(Boolean.TRUE.equals(exam.getFaceVerificationRequired()));
         vo.setStartTime(exam.getStartTime());
         vo.setEndTime(exam.getEndTime());
         vo.setStatus(exam.getStatus());

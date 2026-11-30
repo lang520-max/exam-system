@@ -1,11 +1,14 @@
 package com.exam.dto.request;
 
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -32,7 +35,8 @@ public class ExamGenerateDTO {
     @Min(value = 1, message = "考试时长必须大于 0 分钟")
     private Integer duration;
 
-    private Integer passScore;
+    @Digits(integer = 10, fraction = 2, message = "分值最多保留两位小数")
+    private BigDecimal passScore;
 
     /**
      * 试卷类型（V4）：模拟卷 / 专项训练。留空按「模拟卷」处理。
@@ -58,8 +62,9 @@ public class ExamGenerateDTO {
 
         /** 每题分值 */
         @NotNull(message = "每题分值不能为空")
-        @Min(value = 1, message = "每题分值必须大于 0")
-        private Integer score;
+        @DecimalMin(value = "0.01", message = "每题分值必须大于 0")
+        @Digits(integer = 10, fraction = 2, message = "分值最多保留两位小数")
+        private BigDecimal score;
 
         /**
          * 知识点/专题（V4），可选：填了就只从这个专题里抽题。

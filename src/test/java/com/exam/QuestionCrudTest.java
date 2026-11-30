@@ -15,6 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
@@ -167,7 +168,7 @@ class QuestionCrudTest extends BaseIntegrationTest {
         assertThat(saved.getType()).isZero();
         assertThat(saved.getContent()).isEqualTo("1+1=?");
         assertThat(saved.getAnswer()).isEqualTo("B");
-        assertThat(saved.getScore()).isEqualTo(5);
+        assertThat(saved.getScore()).isEqualByComparingTo(BigDecimal.valueOf(5));
         // 选项统一成库里存储的格式，便于判分与前端渲染
         assertThat(saved.getOptions()).isEqualTo(OPTIONS_AB);
         // 归属取当前登录用户，而不是请求体里可能带的值
@@ -528,8 +529,8 @@ class QuestionCrudTest extends BaseIntegrationTest {
         exam.setTitle(title);
         exam.setBankId(bank.getId());
         exam.setDuration(60);
-        exam.setTotalScore(5);
-        exam.setPassScore(3);
+        exam.setTotalScore(BigDecimal.valueOf(5));
+        exam.setPassScore(BigDecimal.valueOf(3));
         exam.setStatus(0);
         exam.setCreatedBy(teacher.getId());
         exam.setQuestionSnapshot(snapshotJson);

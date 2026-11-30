@@ -12,6 +12,18 @@ import java.util.List;
  */
 public interface QuestionMapper extends BaseMapper<Question> {
 
+    String PRACTICE_VISIBLE = " AND NOT EXISTS (SELECT 1 FROM exam_restricted_question restricted " +
+            "WHERE restricted.question_id = question.id)";
+
+    @Select("SELECT COUNT(*) FROM exam_restricted_question WHERE question_id = #{id}")
+    int countRestrictions(Long id);
+
+    @Select("SELECT COUNT(*) FROM learning_session_item WHERE question_id = #{id}")
+    int countPreviouslyPracticed(Long id);
+
+    @org.apache.ibatis.annotations.Insert("INSERT INTO exam_restricted_question(exam_id, question_id) VALUES (#{examId}, #{questionId})")
+    int restrictForExam(@Param("examId") Long examId, @Param("questionId") Long questionId);
+
     /**
      * 抽题计数：题型 + **可选的**难度 + **可选的知识点**（V4）。
      *
@@ -51,7 +63,7 @@ public interface QuestionMapper extends BaseMapper<Question> {
      * 这些参数来自页面上用户的选择，必须保持参数化。</p>
      */
     @Select("<script>" +
-            "SELECT * FROM question WHERE status = 1" +
+            "SELECT * FROM question WHERE status = 1" + PRACTICE_VISIBLE +
             "<if test='bankId != null'> AND bank_id = #{bankId}</if>" +
             "<if test='type != null'> AND type = #{type}</if>" +
             "<if test='difficulty != null'> AND difficulty = #{difficulty}</if>" +
@@ -71,7 +83,7 @@ public interface QuestionMapper extends BaseMapper<Question> {
      * 用 {@code Map} 接会拿到 null（本项目早期踩过这个坑）。</p>
      */
     @Select("SELECT bank_id AS bank_id, COUNT(*) AS total FROM question " +
-            "WHERE status = 1 GROUP BY bank_id")
+            "WHERE status = 1" + PRACTICE_VISIBLE + " GROUP BY bank_id")
     List<com.exam.dto.BankQuestionCount> countByBank();
 
     /**
@@ -81,7 +93,7 @@ public interface QuestionMapper extends BaseMapper<Question> {
      */
     @Select("<script>" +
             "SELECT category, COUNT(*) AS total FROM question" +
-            " WHERE status = 1 AND category IS NOT NULL AND category != ''" +
+            " WHERE status = 1 AND category IS NOT NULL AND category != ''" + PRACTICE_VISIBLE +
             "<if test='bankId != null'> AND bank_id = #{bankId}</if>" +
             " GROUP BY category ORDER BY category" +
             "</script>")

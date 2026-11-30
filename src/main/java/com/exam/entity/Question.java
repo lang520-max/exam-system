@@ -3,6 +3,7 @@ package com.exam.entity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -34,7 +35,7 @@ public class Question {
     private String answer;
 
     /** 分值 */
-    private Integer score;
+    private BigDecimal score;
 
     /** 题目解析 */
     private String analysis;

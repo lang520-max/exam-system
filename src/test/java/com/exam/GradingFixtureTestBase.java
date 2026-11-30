@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -86,8 +87,8 @@ abstract class GradingFixtureTestBase {
         exam.setTitle("判分夹具试卷_" + UUID.randomUUID());
         exam.setBankId(USER_ID);
         exam.setDuration(30);
-        exam.setTotalScore(OBJECTIVE_FULL + OBJECTIVE2_FULL + SUBJECTIVE_FULL * 2);
-        exam.setPassScore(10);
+        exam.setTotalScore(BigDecimal.valueOf(OBJECTIVE_FULL + OBJECTIVE2_FULL + SUBJECTIVE_FULL * 2));
+        exam.setPassScore(BigDecimal.TEN);
         exam.setStatus(1);
         exam.setCreatedBy(USER_ID);
         exam.setRuleConfig("[]");
@@ -142,7 +143,7 @@ abstract class GradingFixtureTestBase {
         question.setDifficulty(1);
         question.setContent(content);
         question.setAnswer(answer);
-        question.setScore(bankScore);
+        question.setScore(BigDecimal.valueOf(bankScore));
         question.setStatus(1);
         question.setCreatedBy(USER_ID);
         questionMapper.insert(question);
@@ -155,7 +156,7 @@ abstract class GradingFixtureTestBase {
         sa.setRecordId(recordId);
         sa.setQuestionId(questionId);
         sa.setAnswer(answer);
-        sa.setScore(0);
+        sa.setScore(BigDecimal.ZERO);
         sa.setIsCorrect(0);
         answerMapper.insert(sa);
     }

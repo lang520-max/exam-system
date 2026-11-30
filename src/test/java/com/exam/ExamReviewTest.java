@@ -24,6 +24,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -78,18 +79,18 @@ class ExamReviewTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem r1 = new ExamGenerateDTO.RuleItem();
         r1.setType(QuestionType.SINGLE);
         r1.setCount(1);
-        r1.setScore(OBJECTIVE_FULL);
+        r1.setScore(BigDecimal.valueOf(OBJECTIVE_FULL));
 
         ExamGenerateDTO.RuleItem r2 = new ExamGenerateDTO.RuleItem();
         r2.setType(QuestionType.FILL);
         r2.setCount(2);
-        r2.setScore(SUBJECTIVE_FULL);
+        r2.setScore(BigDecimal.valueOf(SUBJECTIVE_FULL));
 
         ExamGenerateDTO form = new ExamGenerateDTO();
         form.setTitle("批改测试卷_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(10);
+        form.setPassScore(BigDecimal.TEN);
         form.setRules(List.of(r1, r2));
 
         Exam created = examRuleService.generateExam(form, teacher.getId());
@@ -126,7 +127,7 @@ class ExamReviewTest extends BaseIntegrationTest {
     private Map<String, Object> grade(Long answerId, int score) {
         ExamReviewDTO.Item item = new ExamReviewDTO.Item();
         item.setAnswerId(answerId);
-        item.setScore(score);
+        item.setScore(BigDecimal.valueOf(score));
         ExamReviewDTO form = new ExamReviewDTO();
         form.setItems(List.of(item));
         return reviewService.reviewAnswers(form, teacher.getId());
@@ -136,7 +137,7 @@ class ExamReviewTest extends BaseIntegrationTest {
         List<ExamReviewDTO.Item> items = allSubjectiveAnswerIds().stream().map(id -> {
             ExamReviewDTO.Item item = new ExamReviewDTO.Item();
             item.setAnswerId(id);
-            item.setScore(score);
+            item.setScore(BigDecimal.valueOf(score));
             return item;
         }).toList();
         ExamReviewDTO form = new ExamReviewDTO();
@@ -149,7 +150,7 @@ class ExamReviewTest extends BaseIntegrationTest {
     @Test
     @DisplayName("教师能拿到全班的逐题作答，含待复核题数")
     void reviewSheet_containsAllStudentsAndAnswers() {
-        ExamReviewVO sheet = reviewService.getReviewSheet(exam.getId());
+        ExamReviewVO sheet = reviewService.getReviewSheet(exam.getId(), teacher.getId(), false);
 
         assertThat(sheet.getExamTitle()).isEqualTo(exam.getTitle());
         assertThat(sheet.getRecords()).hasSize(1);
@@ -165,7 +166,7 @@ class ExamReviewTest extends BaseIntegrationTest {
                 .findFirst().orElseThrow();
         assertThat(sub.getPendingReview()).isTrue();
         assertThat(sub.getGradedBy()).isNull();
-        assertThat(sub.getFullScore()).isEqualTo(SUBJECTIVE_FULL);
+        assertThat(sub.getFullScore()).isEqualByComparingTo(BigDecimal.valueOf(SUBJECTIVE_FULL));
         assertThat(sub.getAnswerId()).isNotNull();
 
         ExamReviewVO.AnswerItem obj = row.getAnswers().stream()
@@ -207,7 +208,7 @@ class ExamReviewTest extends BaseIntegrationTest {
         grade(answerId, 7);
 
         StudentAnswer after = answerMapper.selectById(answerId);
-        assertThat(after.getScore()).isEqualTo(7);
+        assertThat(after.getScore()).isEqualByComparingTo(BigDecimal.valueOf(7));
         assertThat(after.getGradedBy()).isEqualTo(GradedBy.TEACHER);
         assertThat(after.getReviewedBy()).isEqualTo(teacher.getId());
         assertThat(after.getReviewedAt()).isNotNull();
@@ -221,7 +222,7 @@ class ExamReviewTest extends BaseIntegrationTest {
         grade(pendingAnswer().getId(), 6);
 
         // 客观题 5 分 + 主观题 6 分
-        assertThat(recordMapper.selectById(recordId).getScore()).isEqualTo(5 + 6);
+        assertThat(recordMapper.selectById(recordId).getScore()).isEqualByComparingTo(BigDecimal.valueOf(5 + 6));
     }
 
     @Test
@@ -241,7 +242,7 @@ class ExamReviewTest extends BaseIntegrationTest {
         ExamRecord record = recordMapper.selectById(recordId);
         assertThat(record.getStatus()).isEqualTo(RecordStatus.GRADED);
         // 客观 5 + 两道主观各 10
-        assertThat(record.getScore()).isEqualTo(OBJECTIVE_FULL + SUBJECTIVE_FULL * 2);
+        assertThat(record.getScore()).isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL + SUBJECTIVE_FULL * 2));
         // 这份卷子现在及格了
         assertThat(record.getScore()).isGreaterThanOrEqualTo(exam.getPassScore());
     }
@@ -265,9 +266,9 @@ class ExamReviewTest extends BaseIntegrationTest {
 
         grade(answerId, 999);
 
-        assertThat(answerMapper.selectById(answerId).getScore()).isEqualTo(SUBJECTIVE_FULL);
+        assertThat(answerMapper.selectById(answerId).getScore()).isEqualByComparingTo(BigDecimal.valueOf(SUBJECTIVE_FULL));
         assertThat(recordMapper.selectById(recordId).getScore())
-                .isEqualTo(OBJECTIVE_FULL + SUBJECTIVE_FULL);
+                .isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL + SUBJECTIVE_FULL));
     }
 
     @Test
@@ -285,13 +286,13 @@ class ExamReviewTest extends BaseIntegrationTest {
     void canOverrideAiScore() {
         Long answerId = pendingAnswer().getId();
         // 模拟 AI 已经打了 8 分（部分正确）
-        answerMapper.updateAiScore(answerId, 8, 2, "AI 认为基本正确", "test-model");
+        answerMapper.updateAiScore(answerId, BigDecimal.valueOf(8), 2, "AI 认为基本正确", "test-model");
         assertThat(answerMapper.selectById(answerId).getGradedBy()).isEqualTo(GradedBy.AI);
 
         grade(answerId, 3);
 
         StudentAnswer after = answerMapper.selectById(answerId);
-        assertThat(after.getScore()).isEqualTo(3);
+        assertThat(after.getScore()).isEqualByComparingTo(BigDecimal.valueOf(3));
         assertThat(after.getGradedBy()).isEqualTo(GradedBy.TEACHER);
     }
 
@@ -306,10 +307,10 @@ class ExamReviewTest extends BaseIntegrationTest {
         // 分改到了答案上，总分却没变 —— 最难查的一类 bug
         grade(answerId, 4);
 
-        assertThat(answerMapper.selectById(answerId).getScore()).isEqualTo(4);
+        assertThat(answerMapper.selectById(answerId).getScore()).isEqualByComparingTo(BigDecimal.valueOf(4));
         // 客观 5 + 改后 4 + 另一道主观 10
         assertThat(recordMapper.selectById(recordId).getScore())
-                .isEqualTo(OBJECTIVE_FULL + 4 + SUBJECTIVE_FULL);
+                .isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL + 4 + SUBJECTIVE_FULL));
         assertThat(recordMapper.selectById(recordId).getStatus()).isEqualTo(RecordStatus.GRADED);
     }
 
@@ -322,7 +323,7 @@ class ExamReviewTest extends BaseIntegrationTest {
         orphan.setRecordId(ongoing.getId());
         orphan.setQuestionId(subjective.getId());
         orphan.setAnswer("还在写");
-        orphan.setScore(0);
+        orphan.setScore(BigDecimal.ZERO);
         orphan.setIsCorrect(0);
         answerMapper.insert(orphan);
 
@@ -339,11 +340,11 @@ class ExamReviewTest extends BaseIntegrationTest {
     void unknownAnswer_isSkippedWithoutFailing() {
         ExamReviewDTO.Item bad = new ExamReviewDTO.Item();
         bad.setAnswerId(99999999L);
-        bad.setScore(5);
+        bad.setScore(BigDecimal.valueOf(5));
 
         ExamReviewDTO.Item good = new ExamReviewDTO.Item();
         good.setAnswerId(pendingAnswer().getId());
-        good.setScore(6);
+        good.setScore(BigDecimal.valueOf(6));
 
         ExamReviewDTO form = new ExamReviewDTO();
         form.setItems(List.of(bad, good));
@@ -352,7 +353,7 @@ class ExamReviewTest extends BaseIntegrationTest {
 
         assertThat(result.get("updatedCount")).isEqualTo(1);
         assertThat((List<?>) result.get("skipped")).hasSize(1);
-        assertThat(answerMapper.selectById(good.getAnswerId()).getScore()).isEqualTo(6);
+        assertThat(answerMapper.selectById(good.getAnswerId()).getScore()).isEqualByComparingTo(BigDecimal.valueOf(6));
     }
 
     @Test
@@ -362,7 +363,7 @@ class ExamReviewTest extends BaseIntegrationTest {
 
         ExamReviewDTO.Item i1 = new ExamReviewDTO.Item();
         i1.setAnswerId(answerId);
-        i1.setScore(9);
+        i1.setScore(BigDecimal.valueOf(9));
         ExamReviewDTO form = new ExamReviewDTO();
         form.setItems(List.of(i1));
 

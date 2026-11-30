@@ -42,6 +42,9 @@ import java.util.concurrent.TimeUnit;
 public class ExamWebSocketHandler {
 
     private static JwtUtil jwtUtil;
+    private static ExamSocketTickets tickets;
+
+    public static void setTickets(ExamSocketTickets service) { tickets = service; }
     private static StringRedisTemplate redisTemplate;
 
     /**
@@ -88,10 +91,12 @@ public class ExamWebSocketHandler {
 
     @OnOpen
     public void onOpen(Session session, @PathParam("examId") Long examId, @PathParam("userId") Long userId) {
-        String token = getTokenFromSession(session);
-        // 必须同时校验「签名有效」和「token 归属于这个 userId」
-        if (!tokenBelongsTo(token, userId)) {
-            closeSession(session, "Token 验证失败");
+        var params = session.getRequestParameterMap();
+        var ids = params == null ? null : params.get("ticket");
+        var ticket = tickets == null || ids == null || ids.size() != 1
+                ? null : tickets.consume(ids.get(0), examId, userId);
+        if (ticket == null) {
+            closeSession(session, "连接票据无效");
             return;
         }
 
@@ -114,7 +119,7 @@ public class ExamWebSocketHandler {
         log.info("WebSocket 连接建立: examId={}, userId={}", examId, userId);
 
         // 启动倒计时推送任务
-        startCountdownTask(examId, userId, session, sessionKey);
+        startCountdownTask(examId, userId, session, sessionKey, ticket.deadlineMillis());
     }
 
     @OnClose
@@ -145,14 +150,8 @@ public class ExamWebSocketHandler {
     /**
      * 启动倒计时推送任务 —— 每秒从 Redis 获取剩余时间并推送
      */
-    private void startCountdownTask(Long examId, Long userId, Session session, String sessionKey) {
+    private void startCountdownTask(Long examId, Long userId, Session session, String sessionKey, long deadline) {
         String timeoutKey = String.format(TIMEOUT_KEY, examId, userId);
-
-        // Redis 不可用时的降级依据：前端把「交卷截止时刻（epoch 毫秒）」带在 query 上。
-        // 这样 dev / 测试档（没有 Redis）也能演示出真正的服务端倒计时，
-        // 而不是让前端自己 setInterval 猜时间。
-        Long deadline = parseDeadline(session);
-
         ScheduledFuture<?> future = SCHEDULER.scheduleAtFixedRate(() -> {
             try {
                 if (!session.isOpen()) {
@@ -236,24 +235,6 @@ public class ExamWebSocketHandler {
         return tokenUserId != null && tokenUserId.equals(userId);
     }
 
-    /** 从 query string 里取 deadline（epoch 毫秒），取不到返回 null */
-    private Long parseDeadline(Session session) {
-        String query = session.getQueryString();
-        if (query == null || query.isEmpty()) {
-            return null;
-        }
-        for (String pair : query.split("&")) {
-            if (pair.startsWith("deadline=")) {
-                try {
-                    return Long.parseLong(pair.substring("deadline=".length()));
-                } catch (NumberFormatException e) {
-                    return null;
-                }
-            }
-        }
-        return null;
-    }
-
     private void stopCountdownTask(String sessionKey) {
         ScheduledFuture<?> future = TASK_MAP.remove(sessionKey);
         if (future != null) {
@@ -319,28 +300,5 @@ public class ExamWebSocketHandler {
      * 连接串现在可能带多个参数（{@code ?token=..&deadline=..}），
      * 参数顺序一旦变化，前缀匹配就会静默失效，表现为「怎么都连不上」。</p>
      */
-    private String getTokenFromSession(Session session) {
-        String query = session.getQueryString();
-        if (query != null && !query.isEmpty()) {
-            for (String pair : query.split("&")) {
-                if (pair.startsWith("token=")) {
-                    String raw = pair.substring("token=".length());
-                    try {
-                        return java.net.URLDecoder.decode(raw, java.nio.charset.StandardCharsets.UTF_8);
-                    } catch (Exception e) {
-                        return raw;
-                    }
-                }
-            }
-        }
-        // 兜底：从请求参数表里取
-        Map<String, List<String>> params = session.getRequestParameterMap();
-        if (params != null && params.containsKey("token")) {
-            List<String> tokens = params.get("token");
-            if (tokens != null && !tokens.isEmpty()) {
-                return tokens.get(0);
-            }
-        }
-        return null;
-    }
+
 }

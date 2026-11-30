@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exam.learning.persistence.LearningAiDailyQuotaMapper">
+
+    <insert id="ensureRow">
+        INSERT INTO learning_ai_daily_quota
+            (user_id, quota_date, reserved_calls, prompt_tokens, completion_tokens, updated_at)
+        VALUES (#{userId}, #{quotaDate}, 0, 0, 0, #{updatedAt})
+        ON DUPLICATE KEY UPDATE reserved_calls = reserved_calls
+    </insert>
+
+    <sql id="columns">
+        id, user_id, quota_date, reserved_calls, prompt_tokens, completion_tokens, updated_at
+    </sql>
+
+    <select id="selectForUpdate" resultType="com.exam.learning.ai.LearningAiDailyQuota">
+        SELECT <include refid="columns"/> FROM learning_ai_daily_quota
+        WHERE user_id = #{userId} AND quota_date = #{quotaDate} FOR UPDATE
+    </select>
+
+    <select id="selectOne" resultType="com.exam.learning.ai.LearningAiDailyQuota">
+        SELECT <include refid="columns"/> FROM learning_ai_daily_quota
+        WHERE user_id = #{userId} AND quota_date = #{quotaDate}
+    </select>
+
+    <update id="reserveOneCall">
+        UPDATE learning_ai_daily_quota
+        SET reserved_calls = reserved_calls + 1, updated_at = #{updatedAt}
+        WHERE user_id = #{userId} AND quota_date = #{quotaDate}
+    </update>
+
+    <update id="addUsage">
+        UPDATE learning_ai_daily_quota
+        SET prompt_tokens = prompt_tokens + #{promptTokens},
+            completion_tokens = completion_tokens + #{completionTokens},
+            updated_at = #{updatedAt}
+        WHERE user_id = #{userId} AND quota_date = #{quotaDate}
+    </update>
+
+</mapper>

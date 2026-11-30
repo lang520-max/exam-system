@@ -1,5 +1,6 @@
 package com.exam.service;
 
+import com.exam.common.constant.ExamScores;
 import com.exam.common.exception.BusinessException;
 import com.exam.dto.QuestionSnapshot;
 import com.exam.dto.request.ExamGenerateDTO;
@@ -15,6 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -90,7 +92,7 @@ public class ExamRuleService {
         // 同一题型只允许一条规则，否则两条规则可能抽到同一道题，也让「每题分值」变得含糊
         Set<Integer> seenTypes = new HashSet<>();
         List<QuestionSnapshot> snapshot = new ArrayList<>();
-        int totalScore = 0;
+        BigDecimal totalScore = BigDecimal.ZERO;
 
         for (ExamGenerateDTO.RuleItem rule : form.getRules()) {
             if (rule.getCount() == null || rule.getCount() <= 0) {
@@ -113,7 +115,7 @@ public class ExamRuleService {
 
             for (Long questionId : pickedIds) {
                 snapshot.add(new QuestionSnapshot(questionId, rule.getScore()));
-                totalScore += rule.getScore();
+                totalScore = totalScore.add(rule.getScore());
             }
         }
 
@@ -124,9 +126,9 @@ public class ExamRuleService {
         // 打乱题号顺序，避免同一题型的题目扎堆出现
         Collections.shuffle(snapshot);
 
-        int passScore = form.getPassScore() != null && form.getPassScore() > 0
-                ? form.getPassScore() : (int) Math.ceil(totalScore * 0.6);
-        if (passScore > totalScore) {
+        BigDecimal passScore = form.getPassScore() != null && form.getPassScore().signum() > 0
+                ? form.getPassScore() : ExamScores.defaultPassScore(totalScore);
+        if (passScore.compareTo(totalScore) > 0) {
             throw new BusinessException("及格分（" + passScore + "）不能高于试卷总分（" + totalScore + "）");
         }
 
@@ -165,13 +167,14 @@ public class ExamRuleService {
             return Collections.emptyList();
         }
 
-        List<Long> ids = snapshot.stream().map(QuestionSnapshot::getQuestionId).toList();
-        Map<Long, Question> byId = questionMapper.selectBatchIds(ids).stream()
+        List<Long> ids = snapshot.stream().filter(item -> item.getQuestion() == null)
+                .map(QuestionSnapshot::getQuestionId).toList();
+        Map<Long, Question> byId = ids.isEmpty() ? Map.of() : questionMapper.selectBatchIds(ids).stream()
                 .collect(Collectors.toMap(Question::getId, Function.identity()));
 
         List<Question> ordered = new ArrayList<>(snapshot.size());
         for (QuestionSnapshot item : snapshot) {
-            Question question = byId.get(item.getQuestionId());
+            Question question = item.getQuestion() == null ? byId.get(item.getQuestionId()) : item.getQuestion();
             if (question == null) {
                 // 题目被删除：跳过而不是抛异常，避免一份卷子因单题缺失而完全无法作答
                 log.warn("试卷快照中的题目已不存在 examId={}, questionId={}",
@@ -183,6 +186,66 @@ public class ExamRuleService {
             ordered.add(question);
         }
         return ordered;
+    }
+
+    public void restrictPaper(Exam exam) {
+        Set<Long> reserved = parseSnapshot(exam.getQuestionSnapshot()).stream()
+                .map(QuestionSnapshot::getQuestionId).collect(Collectors.toSet());
+        for (Exam other : examMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<Exam>()
+                .ne(Exam::getId, exam.getId()).ge(Exam::getStatus, 1).eq(Exam::getClosedExam, false))) {
+            if (parseSnapshot(other.getQuestionSnapshot()).stream().anyMatch(item -> reserved.contains(item.getQuestionId()))) {
+                throw new BusinessException(409, "封闭考试中含已公开试卷的题目，请更换题目");
+            }
+        }
+        for (Long questionId : reserved) {
+            if (questionMapper.countPreviouslyPracticed(questionId) > 0) {
+                throw new BusinessException(409, "封闭考试中含已发放给学生练习的题目，请更换题目");
+            }
+            questionMapper.restrictForExam(exam.getId(), questionId);
+        }
+    }
+
+    public String freezeQuestions(Exam exam) {
+        List<QuestionSnapshot> snapshot = parseSnapshot(exam.getQuestionSnapshot());
+        List<Question> questions = getExamQuestions(exam);
+        if (snapshot.isEmpty() || questions.size() != snapshot.size()) {
+            throw new BusinessException(409, "试卷为空或有题目缺失，无法发布");
+        }
+        for (int index = 0; index < snapshot.size(); index++) {
+            Question question = questions.get(index);
+            if (!Integer.valueOf(1).equals(question.getStatus())) {
+                throw new BusinessException(409, "试卷第 " + (index + 1) + " 题已停用");
+            }
+            if (!Boolean.TRUE.equals(exam.getClosedExam()) && questionMapper.countRestrictions(question.getId()) > 0) {
+                throw new BusinessException(409, "试卷第 " + (index + 1) + " 题已用于封闭考试");
+            }
+            Question frozen = new Question();
+            frozen.setId(question.getId());
+            frozen.setBankId(question.getBankId());
+            frozen.setType(question.getType());
+            frozen.setDifficulty(question.getDifficulty());
+            frozen.setContent(question.getContent());
+            frozen.setOptions(question.getOptions());
+            frozen.setAnswer(question.getAnswer());
+            frozen.setAnalysis(question.getAnalysis());
+            frozen.setCategory(question.getCategory());
+            frozen.setStatus(question.getStatus());
+            snapshot.get(index).setQuestion(frozen);
+        }
+        try {
+            return objectMapper.writeValueAsString(snapshot);
+        } catch (com.fasterxml.jackson.core.JsonProcessingException failure) {
+            throw new BusinessException(500, "试卷快照保存失败");
+        }
+    }
+
+    public Map<Long, Question> questionsById(Exam exam, java.util.function.Supplier<Map<Long, Question>> legacy) {
+        List<QuestionSnapshot> snapshot = exam == null ? List.of() : parseSnapshot(exam.getQuestionSnapshot());
+        if (snapshot.stream().noneMatch(item -> item.getQuestion() != null)) {
+            return legacy.get();
+        }
+        return getExamQuestions(exam).stream()
+                .collect(Collectors.toMap(Question::getId, Function.identity(), (first, second) -> first));
     }
 
     /** 取考试的题目（不含正确答案） */

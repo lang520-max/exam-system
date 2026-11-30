@@ -16,6 +16,7 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.mock.mockito.MockBean;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -70,7 +71,7 @@ class GradingDegradationTest extends BaseIntegrationTest {
         form.setTitle("降级测试卷_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(60);
-        form.setPassScore(12);
+        form.setPassScore(BigDecimal.valueOf(12));
         form.setRules(List.of(rule(QuestionType.SINGLE, 2, 10)));
         Exam exam = examRuleService.generateExam(form, teacher.getId());
         exam.setStatus(1);
@@ -86,7 +87,7 @@ class GradingDegradationTest extends BaseIntegrationTest {
         ExamRecord after = recordMapper.selectById(record.getId());
         // 关键断言：交卷后立刻是「已出分」，而不是「待判分」等补偿任务
         assertThat(after.getStatus()).isEqualTo(GRADED);
-        assertThat(after.getScore()).isEqualTo(20);
+        assertThat(after.getScore()).isEqualByComparingTo(BigDecimal.valueOf(20));
         // 而且压根没有向 MQ 投递过（投了就会像真机那样报「判分消息投递失败」）
         verify(rabbitTemplate, never()).convertAndSend(anyString(), anyString(), any(Object.class));
     }
@@ -95,7 +96,7 @@ class GradingDegradationTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem r = new ExamGenerateDTO.RuleItem();
         r.setType(type);
         r.setCount(count);
-        r.setScore(score);
+        r.setScore(BigDecimal.valueOf(score));
         return r;
     }
 }

@@ -26,8 +26,12 @@ public class WebSocketBeanConfig {
         this.redisTemplate = redisTemplate;
     }
 
+    @Autowired
+    private com.exam.websocket.ExamSocketTickets tickets;
+
     @PostConstruct
     public void init() {
         ExamWebSocketHandler.setStaticBeans(jwtUtil, redisTemplate);
+        ExamWebSocketHandler.setTickets(tickets);
     }
 }

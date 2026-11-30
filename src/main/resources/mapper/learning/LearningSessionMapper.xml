@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exam.learning.persistence.LearningSessionMapper">
+
+    <sql id="columns">
+        id, user_id, bank_id, mode, strategy, status, create_request_id, create_payload_hash,
+        penalty_ratio, score_rule_version, recommendation_rule_version, filter_json,
+        requested_count, actual_count, full_score, known_score, pending_count, score_finalized,
+        duration_seconds, started_at, deadline_at, finished_at, updated_at, version
+    </sql>
+
+    <!-- 所有按 ID 的读取都带 user_id：别人的会话等同于不存在（404），不泄露存在性 -->
+    <select id="selectByIdAndUser" resultType="com.exam.learning.persistence.entity.LearningSession">
+        SELECT <include refid="columns"/> FROM learning_session WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+    <!-- 行锁：锁顺序固定为 session → item，避免「交卷」与「暂存」互相等待成环 -->
+    <select id="selectForUpdate" resultType="com.exam.learning.persistence.entity.LearningSession">
+        SELECT <include refid="columns"/> FROM learning_session
+        WHERE id = #{id} AND user_id = #{userId} FOR UPDATE
+    </select>
+
+    <select id="selectByRequestId" resultType="com.exam.learning.persistence.entity.LearningSession">
+        SELECT <include refid="columns"/> FROM learning_session
+        WHERE user_id = #{userId} AND create_request_id = #{requestId}
+    </select>
+
+    <update id="updateAggregate">
+        UPDATE learning_session
+        SET known_score = #{knownScore},
+            pending_count = #{pendingCount},
+            score_finalized = #{scoreFinalized},
+            updated_at = #{updatedAt},
+            version = version + 1
+        WHERE id = #{id} AND user_id = #{userId}
+    </update>
+
+    <!-- 结束是幂等的：WHERE status='ACTIVE' 保证并发的两次交卷只有一次真正生效 -->
+    <update id="markFinished">
+        UPDATE learning_session
+        SET status = 'FINISHED',
+            finished_at = #{finishedAt},
+            known_score = #{knownScore},
+            pending_count = #{pendingCount},
+            score_finalized = #{scoreFinalized},
+            updated_at = #{updatedAt},
+            version = version + 1
+        WHERE id = #{id} AND user_id = #{userId} AND status = 'ACTIVE'
+    </update>
+
+    <update id="markAbandoned">
+        UPDATE learning_session
+        SET status = 'ABANDONED',
+            updated_at = #{updatedAt},
+            version = version + 1
+        WHERE id = #{id} AND user_id = #{userId} AND status = 'ACTIVE'
+    </update>
+
+    <select id="selectExpiredIds" resultType="java.lang.Long">
+        SELECT id FROM learning_session
+        WHERE status = 'ACTIVE' AND deadline_at IS NOT NULL AND deadline_at &lt;= #{now}
+        ORDER BY deadline_at
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectPage" resultType="com.exam.learning.persistence.entity.LearningSession">
+        SELECT <include refid="columns"/> FROM learning_session
+        WHERE user_id = #{userId}
+        <if test="bankId != null"> AND bank_id = #{bankId}</if>
+        <if test="status != null"> AND status = #{status}</if>
+        ORDER BY started_at DESC, id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countPage" resultType="long">
+        SELECT COUNT(*) FROM learning_session
+        WHERE user_id = #{userId}
+        <if test="bankId != null"> AND bank_id = #{bankId}</if>
+        <if test="status != null"> AND status = #{status}</if>
+    </select>
+
+</mapper>

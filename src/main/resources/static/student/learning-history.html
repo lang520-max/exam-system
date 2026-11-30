@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>练习历史 · 个人刷题</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/learning.css">
+</head>
+<body>
+<nav id="nav"></nav>
+
+<div class="container ln-page">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">练习历史</h1>
+      <p class="page-sub">
+        每一轮练习都保留当时的题目与分值快照，题库后来改动不会改写这里的复盘内容。
+        进行中的练习可以随时继续，已结束的可以复盘查看答案与解析。
+      </p>
+    </div>
+    <div class="ln-row">
+      <a class="btn btn-ghost btn-sm" href="/student/learning.html">返回学习首页</a>
+    </div>
+  </div>
+
+  <div id="unavailable"></div>
+
+  <div id="content" style="display:none">
+    <div class="card">
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="h-bank">题库</label>
+          <select id="h-bank"><option value="">全部题库</option></select>
+        </div>
+        <div class="form-row">
+          <label for="h-status">状态</label>
+          <select id="h-status">
+            <option value="">全部状态</option>
+            <option value="ACTIVE">进行中</option>
+            <option value="FINISHED">已结束</option>
+            <option value="ABANDONED">已放弃</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="h-size">每页</label>
+          <select id="h-size">
+            <option value="10">10 条</option>
+            <option value="20" selected>20 条</option>
+            <option value="50">50 条</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="table-wrap">
+        <table class="ln-history">
+          <thead>
+          <tr>
+            <th style="min-width:130px">开始时间</th>
+            <th style="min-width:150px">类型</th>
+            <th style="min-width:60px">题数</th>
+            <th style="min-width:150px">得分</th>
+            <th style="min-width:90px">状态</th>
+            <th style="min-width:170px">操作</th>
+          </tr>
+          </thead>
+          <tbody id="rows">
+          <tr><td colspan="6" class="empty">正在加载…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ln-pager">
+        <span class="ln-muted" id="page-info"></span>
+        <button class="btn btn-sm btn-ghost" id="btn-prev">上一页</button>
+        <button class="btn btn-sm btn-ghost" id="btn-next">下一页</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/learning/common.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var page = 1;
+  var size = 20;
+  var total = 0;
+  var banks = [];
+
+  var el = {
+    content: document.getElementById('content'),
+    unavailable: document.getElementById('unavailable'),
+    bank: document.getElementById('h-bank'),
+    status: document.getElementById('h-status'),
+    size: document.getElementById('h-size'),
+    rows: document.getElementById('rows'),
+    info: document.getElementById('page-info'),
+    prev: document.getElementById('btn-prev'),
+    next: document.getElementById('btn-next')
+  };
+
+  UI.renderNav('student', 'learning');
+
+  Ln.guard(function () {
+    Ln.showUnavailable(el.unavailable, '个人刷题功能暂未开放。');
+  }).then(function () {
+    el.content.style.display = '';
+    return loadBanks();
+  }).then(load).catch(function () { /* guard 已提示 */ });
+
+  function loadBanks() {
+    return API.get('/api/learning/banks').then(function (list) {
+      banks = list || [];
+      el.bank.innerHTML = '<option value="">全部题库</option>' + banks.map(function (b) {
+        return '<option value="' + b.id + '">' + UI.esc(b.name) + '</option>';
+      }).join('');
+    }).catch(function () { /* 题库列表拉不到不影响历史 */ });
+  }
+
+  function bankName(id) {
+    for (var i = 0; i < banks.length; i++) {
+      if (banks[i].id === id) { return banks[i].name; }
+    }
+    return '题库 #' + id;
+  }
+
+  var loadEpoch = 0;
+  function load() {
+    var epoch = ++loadEpoch;
+    var qs = '?page=' + page + '&size=' + size;
+    if (el.bank.value) { qs += '&bankId=' + el.bank.value; }
+    if (el.status.value) { qs += '&status=' + el.status.value; }
+
+    el.rows.innerHTML = '<tr><td colspan="6" class="empty">正在加载…</td></tr>';
+    return API.get('/api/learning/sessions' + qs).then(function (data) {
+      if (epoch !== loadEpoch) { return; }
+      total = (data && data.total) || 0;
+      var records = (data && data.records) || [];
+      render(records);
+      var pages = Math.max(1, Math.ceil(total / size));
+      el.info.textContent = '共 ' + total + ' 轮 · 第 ' + page + ' / ' + pages + ' 页';
+      el.prev.disabled = page <= 1;
+      el.next.disabled = page >= pages;
+    }).catch(function (err) {
+      if (epoch !== loadEpoch) { return; }
+      el.rows.innerHTML = '<tr><td colspan="6" class="empty">'
+        + UI.esc('加载失败：' + Ln.errorText(err)) + '</td></tr>';
+    });
+  }
+
+  function render(records) {
+    if (!records.length) {
+      el.rows.innerHTML = '<tr><td colspan="6" class="empty">还没有练习记录</td></tr>';
+      return;
+    }
+    el.rows.innerHTML = records.map(function (r) {
+      var active = r.status === 'ACTIVE';
+      var scoreText;
+      if (active && r.mode === 'SIMULATION') {
+        scoreText = '<span class="ln-muted">交卷后可见</span>';
+      } else if (r.pendingCount > 0) {
+        scoreText = '<span class="ln-score">' + Ln.score(r.knownScore) + '</span>'
+          + ' <span class="ln-muted">/ ' + Ln.score(r.fullScore) + '（' + r.pendingCount + ' 题待评）</span>';
+      } else {
+        scoreText = '<span class="ln-score' + (Ln.isNegative(r.knownScore) ? ' is-negative' : '') + '">'
+          + Ln.score(r.knownScore) + '</span>'
+          + ' <span class="ln-muted">/ ' + Ln.score(r.fullScore) + '</span>';
+      }
+
+      var actions = active
+        ? '<a class="btn btn-sm" href="/student/learning-session.html?id=' + r.id + '">继续</a>'
+        + '<button class="btn btn-sm btn-ghost" data-abandon="' + r.id + '">放弃</button>'
+        : '<a class="btn btn-sm btn-ghost" href="/student/learning-session.html?id=' + r.id + '">复盘</a>';
+
+      return '<tr>'
+        + '<td>' + UI.esc(UI.fmtTime(r.startedAt)) + '</td>'
+        + '<td>' + UI.esc(Ln.modeName(r.mode)) + ' · ' + UI.esc(Ln.strategyName(r.strategy))
+        + '<div class="ln-muted">' + UI.esc(bankName(r.bankId)) + '</div></td>'
+        + '<td>' + r.actualCount + '</td>'
+        + '<td>' + scoreText + '</td>'
+        + '<td><span class="badge ' + Ln.statusBadge(r.status) + '">' + Ln.statusName(r.status) + '</span></td>'
+        + '<td class="actions">' + actions + '</td>'
+        + '</tr>';
+    }).join('');
+
+    Array.prototype.forEach.call(el.rows.querySelectorAll('[data-abandon]'), function (btn) {
+      btn.addEventListener('click', function () { abandon(Number(btn.dataset.abandon)); });
+    });
+  }
+
+  function abandon(sessionId) {
+    UI.confirm({
+      title: '放弃这一轮练习？',
+      text: '放弃不是删除：记录仍留在历史里。已提交的自由练题结果保留，模拟练习整轮不计入近期表现。',
+      okText: '放弃',
+      danger: true
+    }).then(function (ok) {
+      if (!ok) { return; }
+      API.post('/api/learning/sessions/' + sessionId + '/abandon').then(function () {
+        UI.toast('已放弃这一轮', 'success');
+        load();
+      }).catch(Ln.toastError);
+    });
+  }
+
+  el.bank.addEventListener('change', function () { page = 1; load(); });
+  el.status.addEventListener('change', function () { page = 1; load(); });
+  el.size.addEventListener('change', function () { size = Number(el.size.value); page = 1; load(); });
+  el.prev.addEventListener('click', function () { if (page > 1) { page--; load(); } });
+  el.next.addEventListener('click', function () { page++; load(); });
+})();
+</script>
+</body>
+</html>

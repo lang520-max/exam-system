@@ -20,6 +20,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
@@ -57,13 +58,13 @@ class GradingCompensationTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem rule = new ExamGenerateDTO.RuleItem();
         rule.setType(QuestionType.SINGLE);
         rule.setCount(1);
-        rule.setScore(10);
+        rule.setScore(BigDecimal.TEN);
 
         ExamGenerateDTO form = new ExamGenerateDTO();
         form.setTitle("补偿测试_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(45);
-        form.setPassScore(6);
+        form.setPassScore(BigDecimal.valueOf(6));
         form.setRules(List.of(rule));
 
         Exam created = examRuleService.generateExam(form, teacher.getId());
@@ -89,7 +90,7 @@ class GradingCompensationTest extends BaseIntegrationTest {
         assertThat(regraded).isEqualTo(1);
         ExamRecord after = recordMapper.selectById(record.getId());
         assertThat(after.getStatus()).isEqualTo(RecordStatus.GRADED);
-        assertThat(after.getScore()).as("答对了那 10 分必须被补回来").isEqualTo(10);
+        assertThat(after.getScore()).as("答对了那 10 分必须被补回来").isEqualByComparingTo(BigDecimal.valueOf(10));
         assertThat(after.getEndTime())
                 .as("补判出分不是学生交卷，交卷时间必须原样保留")
                 .isEqualTo(submitTime);
@@ -107,18 +108,18 @@ class GradingCompensationTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem objective = new ExamGenerateDTO.RuleItem();
         objective.setType(QuestionType.SINGLE);
         objective.setCount(1);
-        objective.setScore(10);
+        objective.setScore(BigDecimal.TEN);
 
         ExamGenerateDTO.RuleItem subjective = new ExamGenerateDTO.RuleItem();
         subjective.setType(QuestionType.ESSAY);
         subjective.setCount(1);
-        subjective.setScore(16);
+        subjective.setScore(BigDecimal.valueOf(16));
 
         ExamGenerateDTO form = new ExamGenerateDTO();
         form.setTitle("补偿用时测试_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(45);
-        form.setPassScore(6);
+        form.setPassScore(BigDecimal.valueOf(6));
         form.setRules(List.of(objective, subjective));
 
         Exam created = examRuleService.generateExam(form, teacher.getId());
@@ -145,16 +146,15 @@ class GradingCompensationTest extends BaseIntegrationTest {
         LocalDateTime submitTime = recordMapper.selectById(record.getId()).getEndTime();
         assertThat(submitTime).as("基准时间确实被回拨了").isBefore(LocalDateTime.now().minusSeconds(170));
 
-        // 连跑两轮：每轮都会重判这份卷子（状态仍是待判分、交卷时间仍是 3 分钟前）
         assertThat(examService.sweepStuckPendingGradeRecords()).isEqualTo(1);
-        assertThat(examService.sweepStuckPendingGradeRecords()).isEqualTo(1);
+        assertThat(examService.sweepStuckPendingGradeRecords()).isZero();
 
         ExamRecord after = recordMapper.selectById(record.getId());
         assertThat(after.getEndTime())
                 .as("重判一次就推后一次交卷时间 —— 用时会被判分悄悄改掉")
                 .isEqualTo(submitTime);
         assertThat(after.getStatus()).isEqualTo(RecordStatus.PENDING_GRADE);
-        assertThat(after.getScore()).as("客观题那 10 分要补回来，主观题仍待复核").isEqualTo(10);
+        assertThat(after.getScore()).as("客观题那 10 分要补回来，主观题仍待复核").isEqualByComparingTo(BigDecimal.valueOf(10));
     }
 
     @Test
@@ -170,11 +170,11 @@ class GradingCompensationTest extends BaseIntegrationTest {
                 .set(ExamRecord::getEndTime, null));
 
         recordMapper.compareAndSetGradingResult(
-                record.getId(), 10, RecordStatus.PENDING_GRADE, RecordStatus.GRADED);
+                record.getId(), BigDecimal.TEN, RecordStatus.PENDING_GRADE, RecordStatus.GRADED);
 
         ExamRecord after = recordMapper.selectById(record.getId());
         assertThat(after.getStatus()).isEqualTo(RecordStatus.GRADED);
-        assertThat(after.getScore()).isEqualTo(10);
+        assertThat(after.getScore()).isEqualByComparingTo(BigDecimal.valueOf(10));
         assertThat(after.getEndTime()).as("缺交卷时间要补上，而不是留空").isNotNull();
     }
 

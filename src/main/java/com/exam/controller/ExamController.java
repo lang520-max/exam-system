@@ -6,6 +6,7 @@ import com.exam.common.constant.ExamStatus;
 import com.exam.common.exception.BusinessException;
 import com.exam.common.result.Result;
 import com.exam.dto.request.AnswerDraftDTO;
+import com.exam.dto.request.ExamFaceVerificationForm;
 import com.exam.dto.request.ExamGenerateDTO;
 import com.exam.dto.request.ExamImportDTO;
 import com.exam.dto.request.ExamReviewDTO;
@@ -23,6 +24,7 @@ import com.exam.service.ExamReviewService;
 import com.exam.service.ExamRuleService;
 import com.exam.service.ExamService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -120,7 +122,8 @@ public class ExamController {
             throw new BusinessException(404, "考试不存在");
         }
         boolean staff = user != null && user.isStaff();
-        if (!staff) {
+        if (!staff || (Boolean.TRUE.equals(exam.getClosedExam())
+                && !user.isAdmin() && !java.util.Objects.equals(user.getId(), exam.getCreatedBy()))) {
             // 未发布试卷对学生等同于「不存在」：返回 404 而不是 403，
             // 避免用状态码泄露「这里确实有一场还没公开的考试」
             if (!exam.isPublished()) {
@@ -132,9 +135,24 @@ public class ExamController {
         return Result.success(exam);
     }
 
+    @PutMapping("/{id}/face-verification")
+    @PreAuthorize("hasRole('ADMIN')")
+    public Result<ExamVO> setFaceVerification(@PathVariable Long id, @Valid @RequestBody ExamFaceVerificationForm form) {
+        examMapper.update(null, Wrappers.lambdaUpdate(Exam.class)
+                .eq(Exam::getId, id)
+                .set(Exam::getFaceVerificationRequired, form.required()));
+        Exam exam = examMapper.selectById(id);
+        if (exam == null) {
+            throw new BusinessException(404, "考试不存在");
+        }
+        return Result.success(ExamVO.from(exam));
+    }
+
     @PutMapping("/{id}/publish")
     @PreAuthorize("hasAnyRole('ADMIN', 'TEACHER')")
-    public Result<Exam> publishExam(@PathVariable Long id, @AuthenticationPrincipal JwtUser user) {
+    @org.springframework.transaction.annotation.Transactional
+    public Result<Exam> publishExam(@PathVariable Long id, @AuthenticationPrincipal JwtUser user,
+                                    @RequestParam(required = false) Boolean closedExam) {
         Exam exam = requireOwnedExam(id, user);
 
         // 状态机：只允许「草稿 → 进行中」。
@@ -146,13 +164,22 @@ public class ExamController {
                     : "该考试已经发布过了");
         }
 
+        exam.setClosedExam(Boolean.TRUE.equals(closedExam));
+        exam.setQuestionSnapshot(examRuleService.freezeQuestions(exam));
         exam.setStatus(ExamStatus.IN_PROGRESS);
         if (exam.getStartTime() == null) {
             // 没有预设开始时间就按「发布即开始」处理：
             // 保持原有的「发布后学生立刻能考」行为，同时让时间窗字段真正有值。
             exam.setStartTime(java.time.LocalDateTime.now());
         }
-        examMapper.updateById(exam);
+        if (Boolean.TRUE.equals(closedExam) && exam.getEndTime() == null) {
+            exam.setEndTime(exam.getStartTime().plusMinutes(exam.getDuration()));
+        }
+        if (examMapper.update(exam, Wrappers.<Exam>lambdaUpdate().eq(Exam::getId, id)
+                .eq(Exam::getStatus, ExamStatus.DRAFT)) != 1) {
+            throw new BusinessException(409, "该考试已经发布过了");
+        }
+        if (Boolean.TRUE.equals(closedExam)) { examRuleService.restrictPaper(exam); }
         return Result.success(examMapper.selectById(id));
     }
 
@@ -208,6 +235,17 @@ public class ExamController {
                                          HttpServletRequest request) {
         String ip = request.getRemoteAddr();
         return Result.success(examService.startExam(examId, user.getId(), ip));
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.exam.websocket.ExamSocketTickets socketTickets;
+
+    @PostMapping("/records/{recordId}/socket-ticket")
+    @PreAuthorize("hasRole('STUDENT')")
+    public Result<Map<String, String>> socketTicket(@PathVariable Long recordId,
+                                                    @AuthenticationPrincipal JwtUser user) {
+        var record = examService.openRecordForCountdown(recordId, user.getId());
+        return Result.success(Map.of("ticket", socketTickets.issue(record.examId(), user.getId(), record.deadlineMillis())));
     }
 
     @GetMapping("/records/{recordId}/questions")
@@ -267,8 +305,8 @@ public class ExamController {
      */
     @GetMapping("/{examId}/review")
     @PreAuthorize("hasAnyRole('ADMIN', 'TEACHER')")
-    public Result<ExamReviewVO> reviewSheet(@PathVariable Long examId) {
-        return Result.success(examReviewService.getReviewSheet(examId));
+    public Result<ExamReviewVO> reviewSheet(@PathVariable Long examId, @AuthenticationPrincipal JwtUser user) {
+        return Result.success(examReviewService.getReviewSheet(examId, user.getId(), user.isAdmin()));
     }
 
     /**

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exam.learning.persistence.LearningDailyMapper">
+    <select id="selectActiveTasks" resultType="com.exam.learning.dto.response.DailyPlanVO$TaskVO">
+        SELECT s.id, s.actual_count, CAST(COUNT(i.submitted_at) AS SIGNED) AS submitted_count
+        FROM learning_session s LEFT JOIN learning_session_item i ON i.session_id=s.id AND i.user_id=s.user_id
+        WHERE s.user_id=#{userId} AND s.bank_id=#{bankId} AND s.strategy='DAILY' AND s.status='ACTIVE'
+        GROUP BY s.id, s.actual_count ORDER BY s.id DESC LIMIT 3
+    </select>
+</mapper>

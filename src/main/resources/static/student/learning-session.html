@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>答题 · 个人刷题</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/learning.css">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+</head>
+<body>
+<nav id="nav"></nav>
+
+<div class="container ln-page">
+  <div id="unavailable"></div>
+
+  <div id="loading" class="card"><div class="empty">正在加载这一轮练习…</div></div>
+
+  <div id="page" style="display:none">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title" id="page-title">答题</h1>
+        <p class="page-sub" id="page-sub"></p>
+      </div>
+      <div class="ln-row">
+        <a class="btn btn-ghost btn-sm" href="/student/learning.html">返回学习首页</a>
+      </div>
+    </div>
+
+    <div id="result-card" class="card" style="display:none">
+      <h3 class="card-title" id="result-title">本轮结果</h3>
+      <div class="ln-result" id="result-body"></div>
+      <div class="ln-muted" id="result-note" style="margin-top:10px"></div>
+      <div class="btn-row" style="margin-top:14px">
+        <a class="btn" href="/student/learning.html#daily-card">查看今日任务与复习安排</a>
+        <a class="btn btn-ghost" href="/student/learning.html">再练一轮</a>
+        <a class="btn btn-ghost" href="/student/learning-history.html">练习历史</a>
+      </div>
+    </div>
+
+    <div class="ln-grid">
+      <div class="ln-stack">
+        <div class="card" id="question-card">
+          <div class="ln-q-head">
+            <span class="ln-q-no" id="q-no">第 1 题</span>
+            <span class="badge badge-info" id="q-type">单选题</span>
+            <span class="badge badge-gray" id="q-diff">中等</span>
+            <span class="badge badge-gray" id="q-category" style="display:none"></span>
+            <span class="ln-spacer"></span>
+            <span class="ln-muted" id="q-score">5.00 分</span>
+          </div>
+          <div class="ln-q-content" id="q-content"></div>
+          <div id="q-body"></div>
+          <div id="q-feedback"></div>
+          <div class="ln-row" style="margin-top:16px">
+            <span class="ln-save" id="save-state"></span>
+            <span class="ln-spacer"></span>
+            <button class="btn btn-ghost" id="btn-prev">上一题</button>
+            <button class="btn btn-ghost" id="btn-next">下一题</button>
+          </div>
+        </div>
+        <div id="ai-slot"></div>
+      </div>
+
+      <div class="ln-side">
+        <div class="card" id="timer-card" style="display:none">
+          <h3 class="card-title">剩余时间</h3>
+          <div class="ln-timer" id="timer">--:--</div>
+          <div class="ln-muted" id="timer-note">以服务器时间为准</div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">答题卡</h3>
+          <div class="ln-sheet" id="sheet"></div>
+          <div class="ln-legend">
+            <span><i style="background:#fff"></i>未答</span>
+            <span><i style="background:#eef2f8"></i>已答</span>
+            <span><i style="background:#eaf6ef"></i>对</span>
+            <span><i style="background:#fdf4e4"></i>待评</span>
+            <span><i style="background:#fdf0ee"></i>错</span>
+          </div>
+          <div class="btn-row" style="margin-top:12px" id="finish-row">
+            <button class="btn btn-block" id="btn-finish">交卷并查看结果</button>
+          </div>
+          <div class="ln-muted" id="finish-note" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/vendor/katex/katex.min.js"></script>
+<script src="/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/math.js"></script>
+<script src="/js/learning/common.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var params = new URLSearchParams(location.search);
+  var SESSION_ID = Number(params.get('id') || 0);
+
+  var config = null;
+  var S = {
+    session: null,
+    index: 0,
+    answers: {},       // itemId -> { letters: [], text: '' }
+    dirty: {},         // itemId -> true 表示本地有未保存改动
+    saving: {},        // itemId -> Promise
+    saveState: {},     // itemId -> dirty|saving|saved|error
+    saveTimers: {},
+    submitIds: {},     // itemId -> requestId（重试必须复用同一个）
+    submitting: false,
+    countdown: null,
+    timerHandle: null,
+    finishRequested: false,
+    token: 0,          // 每次重新加载 +1，用于丢弃迟到的旧响应
+    ai: {}             // itemId -> { id, status, text, failureCode, cached }
+  };
+
+  var el = {
+    loading: document.getElementById('loading'),
+    page: document.getElementById('page'),
+    unavailable: document.getElementById('unavailable'),
+    title: document.getElementById('page-title'),
+    sub: document.getElementById('page-sub'),
+    qNo: document.getElementById('q-no'),
+    qType: document.getElementById('q-type'),
+    qDiff: document.getElementById('q-diff'),
+    qCategory: document.getElementById('q-category'),
+    qScore: document.getElementById('q-score'),
+    qContent: document.getElementById('q-content'),
+    qBody: document.getElementById('q-body'),
+    qFeedback: document.getElementById('q-feedback'),
+    saveState: document.getElementById('save-state'),
+    sheet: document.getElementById('sheet'),
+    timer: document.getElementById('timer'),
+    timerCard: document.getElementById('timer-card'),
+    timerNote: document.getElementById('timer-note'),
+    finishRow: document.getElementById('finish-row'),
+    finishNote: document.getElementById('finish-note'),
+    resultCard: document.getElementById('result-card'),
+    resultTitle: document.getElementById('result-title'),
+    resultBody: document.getElementById('result-body'),
+    resultNote: document.getElementById('result-note'),
+    aiSlot: document.getElementById('ai-slot'),
+    btnPrev: document.getElementById('btn-prev'),
+    btnNext: document.getElementById('btn-next'),
+    btnFinish: document.getElementById('btn-finish')
+  };
+
+  UI.renderNav('student', 'learning');
+
+  if (!SESSION_ID) {
+    el.loading.innerHTML = '<div class="empty">缺少练习编号，请从学习首页进入。</div>';
+    return;
+  }
+
+  Ln.guard(function () {
+    Ln.showUnavailable(el.unavailable, '个人刷题功能暂未开放。');
+    el.loading.style.display = 'none';
+  }).then(function (cfg) {
+    config = cfg;
+    return reload();
+  }).catch(function () { el.loading.style.display = 'none'; });
+
+  /* ================================================================
+   *  加载与状态合并
+   * ================================================================ */
+
+  function reload() {
+    var token = ++S.token;
+    return API.get('/api/learning/sessions/' + SESSION_ID).then(function (session) {
+      if (token !== S.token) { return; }   // 迟到的旧响应丢弃，绝不写进当前页面
+      applySession(session, true);
+    }).catch(function (err) {
+      if (token !== S.token) { return; }
+      el.loading.style.display = '';
+      el.loading.innerHTML = '<div class="empty">'
+        + (err && err.code === 404 ? '这一轮练习不存在，或不属于当前账号。'
+          : '加载失败：' + UI.esc(Ln.errorText(err))) + '</div>';
+    });
+  }
+
+  function applySession(session, resetIndex) {
+    var first = !S.session;
+    S.session = session;
+    el.loading.style.display = 'none';
+    el.page.style.display = '';
+
+    (session.items || []).forEach(function (item) {
+      // 只在本地没有未保存改动时用服务端值覆盖，避免把正在输入的内容冲掉
+      if (item.submitted || session.status !== 'ACTIVE') { S.dirty[item.id] = false; }
+      if (!S.dirty[item.id]) { S.answers[item.id] = answerFromItem(item); }
+      var pending = readPending('submit.' + item.id);
+      if (pending && !item.submitted) {
+        S.answers[item.id] = Ln.isObjective(item.type) ? { letters: Ln.lettersOf(pending.answer) } : { text: pending.answer };
+      }
+      if (item.submitted) { clearPending('submit.' + item.id); }
+    });
+    if (resetIndex || S.index >= (session.items || []).length) { S.index = restoredIndex(session); }
+    startCountdown();
+    renderHead();
+    renderQuestion();
+    renderSheet();
+    updateTimer();
+    if (session.status !== 'ACTIVE') { renderResult(); }
+  }
+
+  function itemById(id) {
+    var items = (S.session && S.session.items) || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === Number(id)) { return items[i]; }
+    }
+    return null;
+  }
+
+  function currentItem() {
+    return ((S.session && S.session.items) || [])[S.index] || null;
+  }
+
+  function restoredIndex(session) {
+    var items = session.items || [];
+    var cursor = readPending('cursor');
+    if (cursor) {
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === cursor.itemId) { return i; }
+      }
+    }
+    if (session.status === 'ACTIVE') {
+      for (var j = 0; j < items.length; j++) {
+        if (!items[j].submitted) { return j; }
+      }
+    }
+    return 0;
+  }
+
+  function answerFromItem(item) {
+    var raw = item.submitted ? item.submittedAnswer : item.draftAnswer;
+    if (Ln.isObjective(item.type)) { return { letters: Ln.lettersOf(raw) }; }
+    return { text: (raw === null || raw === undefined) ? '' : String(raw) };
+  }
+
+  function isActive() { return S.session && S.session.status === 'ACTIVE'; }
+
+  function locked(item) {
+    if (!isActive() || S.submitting || S.finishRequested || readPending('submit.' + item.id)) { return true; }
+    if (S.countdown && S.countdown.expired()) { return true; }
+    // 自由练题提交后本题锁定；模拟练习交卷前都可改
+    return item.submitted && S.session.mode === 'FREE';
+  }
+
+  /* ================================================================
+   *  头部与倒计时
+   * ================================================================ */
+
+  function renderHead() {
+    var s = S.session;
+    var active = s.status === 'ACTIVE';
+    el.title.textContent = Ln.modeName(s.mode) + (active ? ' · 答题' : ' · 复盘');
+
+    var parts = [];
+    parts.push(Ln.strategyName(s.strategy) + ' · ' + s.actualCount + ' 题 · 满分 ' + Ln.score(s.fullScore));
+    if (s.mode === 'SIMULATION') { parts.push('答错扣 ' + Math.round(Number(s.penaltyRatio) * 100) + '%'); }
+    if (s.shortage) {
+      parts.push('符合条件的题只有 ' + s.actualCount + ' 道（比请求少 '
+        + (s.requestedCount - s.actualCount) + ' 道）');
+    }
+    el.sub.textContent = parts.join(' · ');
+
+    // 只有「进行中的模拟练习」才显示倒计时：复盘时显示一个停住的 01:29:57 只会让人困惑
+    el.timerCard.style.display = (s.mode === 'SIMULATION' && s.deadlineAt && active) ? '' : 'none';
+    el.finishRow.style.display = active ? '' : 'none';
+    el.btnFinish.textContent = s.mode === 'SIMULATION' ? '交卷并查看结果' : '结束本轮练习';
+    el.finishNote.textContent = active
+      ? (s.mode === 'SIMULATION'
+        ? '交卷后一次性判分：空题 0 分，答错按比例扣分，总分可以为负。'
+        : '结束后未提交的题记 0 分，但不会被算作「不会」。')
+      : '这一轮已经结束，当前是复盘视图。';
+  }
+
+  function startCountdown() {
+    if (S.timerHandle) { clearInterval(S.timerHandle); S.timerHandle = null; }
+    if (!isActive() || !S.session.deadlineAt) { return; }
+    S.countdown = new Ln.Countdown(S.session.deadlineAt, S.session.serverNow);
+    if (S.timerHandle) { clearInterval(S.timerHandle); }
+    S.timerHandle = setInterval(updateTimer, 1000);
+    updateTimer();
+  }
+
+  function updateTimer() {
+    if (!S.countdown || !S.session || S.session.status !== 'ACTIVE') { return; }
+    var left = S.countdown.remainingSeconds();
+    if (left === null) { return; }
+    el.timer.textContent = UI.fmtDuration(left);
+    el.timer.className = 'ln-timer' + (left <= 60 ? ' is-danger' : (left <= 300 ? ' is-warn' : ''));
+    el.timerNote.textContent = left <= 60 ? '时间快到了，到点会自动交卷' : '以服务器时间为准';
+
+    if (left <= 0 && !S.finishRequested) {
+      el.finishNote.textContent = '已到截止时间，正在提交…';
+      renderQuestion();
+      finish(true);
+    }
+  }
+
+  /* ================================================================
+   *  渲染题目
+   * ================================================================ */
+
+  function renderQuestion() {
+    var item = currentItem();
+    if (!item) { return; }
+    writePending('cursor', { itemId: item.id });
+    var s = S.session;
+
+    el.qNo.textContent = '第 ' + (S.index + 1) + ' / ' + s.items.length + ' 题';
+    el.qType.textContent = Ln.typeName(item.type);
+    el.qDiff.textContent = Ln.diffName(item.difficulty);
+    el.qDiff.className = 'badge ' + Ln.diffBadge(item.difficulty);
+    if (item.category) {
+      el.qCategory.style.display = '';
+      el.qCategory.textContent = item.category;
+    } else {
+      el.qCategory.style.display = 'none';
+    }
+    el.qScore.textContent = Ln.score(item.fullScore) + ' 分';
+
+    // 题干用 textContent 注入，再交给全站的 KaTeX 自动渲染；绝不用 innerHTML
+    Ln.questionText(el.qContent, item.content || '');
+
+    el.qBody.innerHTML = '';
+    if (Ln.isObjective(item.type)) { renderOptions(item); } else { renderTextInput(item); }
+
+    renderFeedback(item);
+    renderSaveState(item);
+    renderAi(item);
+
+    el.btnPrev.disabled = S.index <= 0;
+    el.btnNext.disabled = S.index >= s.items.length - 1;
+  }
+
+  function renderOptions(item) {
+    var answer = S.answers[item.id] || { letters: [] };
+    var lockedNow = locked(item);
+    var revealed = item.submitted && item.correctAnswer !== null && item.correctAnswer !== undefined;
+    var correct = revealed ? Ln.lettersOf(item.correctAnswer) : [];
+    var chosen = Ln.lettersOf(item.submittedAnswer);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'ln-opts';
+
+    (item.options || []).forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ln-opt';
+      btn.setAttribute('data-label', opt.label);
+
+      var isSelected = answer.letters.indexOf(opt.label) >= 0;
+      if (isSelected) { btn.className += ' is-selected'; }
+      if (revealed) {
+        if (correct.indexOf(opt.label) >= 0) { btn.className += ' is-correct'; }
+        else if (chosen.indexOf(opt.label) >= 0) { btn.className += ' is-wrong'; }
+      }
+      if (lockedNow) { btn.className += ' is-locked'; btn.disabled = true; }
+
+      var label = document.createElement('span');
+      label.className = 'ln-opt-label';
+      label.textContent = opt.label;
+      var text = document.createElement('span');
+      text.className = 'ln-opt-text';
+      Ln.questionText(text, opt.content);
+      btn.appendChild(label);
+      btn.appendChild(text);
+
+      btn.addEventListener('click', function () { pickOption(item, opt.label); });
+      wrap.appendChild(btn);
+    });
+
+    el.qBody.appendChild(wrap);
+  }
+
+  function renderTextInput(item) {
+    var answer = S.answers[item.id] || { text: '' };
+    var lockedNow = locked(item);
+    var input;
+    if (item.type === 3) {
+      input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'ln-fill';
+      input.placeholder = '填写答案';
+    } else {
+      input = document.createElement('textarea');
+      input.className = 'ln-textarea';
+      input.placeholder = '写下你的作答；提交后可以对照参考答案自评';
+    }
+    input.value = answer.text || '';
+    input.disabled = lockedNow;
+    input.addEventListener('input', function () {
+      S.answers[item.id] = { text: input.value };
+      scheduleSave(item.id);
+    });
+    el.qBody.appendChild(input);
+  }
+
+  function pickOption(item, label) {
+    if (locked(item)) { return; }
+    var answer = S.answers[item.id] || { letters: [] };
+    var letters = (answer.letters || []).slice();
+
+    if (item.type === 0 || item.type === 2) {
+      // 单选 / 判断：点一下就是唯一答案
+      letters = [label];
+    } else {
+      var at = letters.indexOf(label);
+      if (at >= 0) { letters.splice(at, 1); } else { letters.push(label); }
+    }
+    S.answers[item.id] = { letters: letters };
+    renderQuestion();
+    scheduleSave(item.id);
+  }
+
+  /* ================================================================
+   *  判分反馈（只有已提交的题才给）
+   * ================================================================ */
+
+  function renderFeedback(item) {
+    el.qFeedback.innerHTML = '';
+    if (!item.submitted) {
+      if (isActive() && S.session.mode === 'FREE') { renderSubmitActions(item); }
+      return;
+    }
+
+    var wrap = document.createElement('div');
+    wrap.className = 'ln-feedback';
+
+    var verdict = item.verdict;
+    var cls = 'is-neutral';
+    if (verdict === 'CORRECT') { cls = 'is-correct'; }
+    else if (verdict === 'WRONG' || verdict === 'UNANSWERED') { cls = 'is-wrong'; }
+    else if (verdict === 'PENDING' || verdict === 'PARTIAL') { cls = 'is-pending'; }
+
+    var head = document.createElement('div');
+    head.className = 'ln-verdict ' + cls;
+    head.textContent = verdictText(item);
+    wrap.appendChild(head);
+
+    // 参考答案
+    if (item.correctAnswer !== null && item.correctAnswer !== undefined) {
+      var box = document.createElement('div');
+      box.className = 'ln-answer-box';
+      var h = document.createElement('h4');
+      h.textContent = '参考答案';
+      var p = document.createElement('div');
+      Ln.questionText(p, item.correctAnswer || '（无）');
+      box.appendChild(h);
+      box.appendChild(p);
+      wrap.appendChild(box);
+    }
+
+    if (item.analysis) {
+      var an = document.createElement('div');
+      an.className = 'ln-answer-box';
+      var h2 = document.createElement('h4');
+      h2.textContent = '解析';
+      var p2 = document.createElement('div');
+      Ln.questionText(p2, item.analysis);
+      an.appendChild(h2);
+      an.appendChild(p2);
+      wrap.appendChild(an);
+    }
+
+    // 自由练题：信心标记（提交后才出现；复盘时也能补标「其实是蒙的」）
+    if (S.session.mode === 'FREE') { wrap.appendChild(confidenceRow(item)); }
+
+    // 主观题自评
+    if (Ln.isSubjective(item.type) && (item.verdict === 'PENDING' || item.gradingSource === 'SELF')
+      && (S.session.mode === 'FREE' || S.session.status === 'FINISHED')) {
+      wrap.appendChild(selfGradeRow(item));
+    } else if (Ln.isSubjective(item.type) && item.gradingSource === 'SELF') {
+      var tip = document.createElement('div');
+      tip.className = 'ln-muted';
+      tip.textContent = '本题分数由你自己评定（自评不参与客观题正确率统计）。';
+      wrap.appendChild(tip);
+    }
+
+    el.qFeedback.appendChild(wrap);
+  }
+
+  function verdictText(item) {
+    var v = item.verdict;
+    if (v === 'PENDING') { return '待自评：对照参考答案给自己打分'; }
+    if (v === 'UNANSWERED') {
+      return S.session.mode === 'FREE'
+        ? '未作答（本题记 0 分）'
+        : '未作答（本题记 0 分，不计入近期表现）';
+    }
+    var text = Ln.verdictName(v) || '已判分';
+    if (item.signedScore !== null && item.signedScore !== undefined) {
+      text += ' · 本题得分 ' + Ln.score(item.signedScore);
+    }
+    if (item.gradingSource === 'SELF') { text += '（自评）'; }
+    return text;
+  }
+
+  function renderSubmitActions(item) {
+    var row = document.createElement('div');
+    row.className = 'ln-row';
+    row.style.marginTop = '16px';
+
+    var submit = document.createElement('button');
+    submit.className = 'btn';
+    submit.textContent = readPending('submit.' + item.id) ? '重试提交' : '提交本题';
+    submit.disabled = S.submitting || S.finishRequested;
+    submit.addEventListener('click', function () { submitItem(item, false); });
+
+    var giveUp = document.createElement('button');
+    giveUp.className = 'btn btn-ghost';
+    giveUp.textContent = '不会，直接看答案';
+    giveUp.disabled = S.submitting || S.finishRequested || !!readPending('submit.' + item.id);
+    giveUp.addEventListener('click', function () {
+      UI.confirm({
+        title: '直接查看答案？',
+        text: '这一题会记为未作答（0 分），并作为「主动不会」计入近期表现。',
+        okText: '确认提交空白'
+      }).then(function (ok) { if (ok) { submitItem(item, true); } });
+    });
+
+    row.appendChild(submit);
+    row.appendChild(giveUp);
+    el.qFeedback.appendChild(row);
+  }
+
+  function confidenceRow(item) {
+    var row = document.createElement('div');
+    row.className = 'ln-confidence';
+    var tip = document.createElement('span');
+    tip.className = 'ln-muted';
+    tip.textContent = '这题是猜的吗？';
+    row.appendChild(tip);
+
+    [['NORMAL', '正常'], ['UNSURE', '没把握'], ['GUESSED', '蒙的']].forEach(function (pair) {
+      var b = document.createElement('button');
+      b.className = 'btn btn-sm btn-ghost' + (item.confidence === pair[0] ? ' is-on' : '');
+      b.textContent = pair[1];
+      b.addEventListener('click', function () { setConfidence(item, pair[0]); });
+      row.appendChild(b);
+    });
+    return row;
+  }
+
+  function selfGradeRow(item) {
+    var row = document.createElement('div');
+    row.className = 'ln-selfgrade';
+
+    var label = document.createElement('span');
+    label.className = 'ln-muted';
+    label.textContent = '自评得分（0～' + Ln.score(item.fullScore) + '）：';
+    row.appendChild(label);
+
+    var input = document.createElement('input');
+    input.type = 'number';
+    input.min = '0';
+    input.max = String(Number(item.fullScore));
+    input.step = '0.5';
+    input.value = item.awardedScore !== null && item.awardedScore !== undefined ? item.awardedScore : '';
+    row.appendChild(input);
+
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-sm';
+    btn.textContent = '提交自评';
+    btn.addEventListener('click', function () {
+      var v = input.value.trim();
+      if (v === '') { UI.toast('请填写自评得分', 'warn'); return; }
+      btn.disabled = true;
+      API.put('/api/learning/sessions/' + S.session.id + '/items/' + item.id + '/self-grade', {
+        awardedScore: v,
+        expectedVersion: item.version
+      }).then(function (res) {
+        replaceItem(res.item);
+        S.session.knownScore = res.session.knownScore;
+        S.session.pendingCount = res.session.pendingCount;
+        S.session.scoreFinalized = res.session.scoreFinalized;
+        UI.toast('自评已保存', 'success');
+        renderQuestion();
+        renderSheet();
+        renderResult();
+      }).catch(function (err) {
+        Ln.toastError(err);
+        if (Ln.errorCode(err) === 'VERSION_CONFLICT') { reload(); }
+      }).then(function () { btn.disabled = false; });
+    });
+    row.appendChild(btn);
+    return row;
+  }
+
+  function replaceItem(updated) {
+    var items = S.session.items || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === updated.id) { items[i] = updated; return; }
+    }
+  }
+
+  /* ================================================================
+   *  暂存（防抖 + 串行化 + 失败可见）
+   * ================================================================ */
+
+  function scheduleSave(itemId) {
+    if (!isActive() || S.submitting || S.finishRequested) { return; }
+    var item = itemById(itemId);
+    if (!item || (item.submitted && S.session.mode === 'FREE')) { return; }
+    S.dirty[itemId] = true;
+    S.saveState[itemId] = 'dirty';
+    renderSaveState(itemById(itemId));
+    clearTimeout(S.saveTimers[itemId]);
+    S.saveTimers[itemId] = setTimeout(function () { saveDraft(itemId); }, 700);
+  }
+
+  function readPending(key) {
+    try { return JSON.parse(sessionStorage.getItem('ln.pending.' + SESSION_ID + '.' + key) || 'null'); }
+    catch (e) { return null; }
+  }
+  function writePending(key, body) {
+    try { sessionStorage.setItem('ln.pending.' + SESSION_ID + '.' + key, JSON.stringify(body)); } catch (e) { /* storage unavailable */ }
+  }
+  function clearPending(key) {
+    try { sessionStorage.removeItem('ln.pending.' + SESSION_ID + '.' + key); } catch (e) { /* storage unavailable */ }
+  }
+
+  function discardConflictingLocal() {
+    ++S.token;
+    Object.keys(S.saveTimers).forEach(function (id) { clearTimeout(S.saveTimers[id]); });
+    S.dirty = {};
+    S.saveTimers = {};
+    S.saveState = {};
+    S.answers = {};
+    return reload();
+  }
+
+  function saveDraft(itemId) {
+    // A single queue per item. Re-read the answer AFTER the previous write finishes.
+    // A response only acknowledges its own answer, never edits made while it was in flight.
+    if (S.saving[itemId]) {
+      return S.saving[itemId].then(function (ok) { return ok ? saveDraft(itemId) : false; });
+    }
+    var item = itemById(itemId);
+    if (!item || !S.dirty[itemId] || !isActive() || (item.submitted && S.session.mode === 'FREE')) {
+      return Promise.resolve(true);
+    }
+    var answer = Ln.answerPayload(item, S.answers[itemId]);
+    var token = S.token;
+    S.saveState[itemId] = 'saving';
+    if (currentItem() && currentItem().id === itemId) { renderSaveState(item); }
+    var promise = API.put('/api/learning/sessions/' + SESSION_ID + '/items/' + itemId + '/draft', {
+      answer: answer, expectedVersion: item.version
+    }, { timeoutMs: 15000 }).then(function (res) {
+      if (token !== S.token) { return false; }
+      item.version = res.version;
+      item.draftAnswer = answer;
+      S.dirty[itemId] = Ln.answerPayload(item, S.answers[itemId]) !== answer;
+      S.saveState[itemId] = S.dirty[itemId] ? 'dirty' : 'saved';
+      if (currentItem() && currentItem().id === itemId) { renderSaveState(item); }
+      return true;
+    }).catch(function (err) {
+      if (token !== S.token) { return false; }
+      S.saveState[itemId] = 'error';
+      if (currentItem() && currentItem().id === itemId) { renderSaveState(item); }
+      var code = Ln.errorCode(err);
+      if (code === 'VERSION_CONFLICT' || code === 'SESSION_NOT_ACTIVE' || code === 'SESSION_EXPIRED') {
+        Ln.toastError(err);
+        return discardConflictingLocal().then(function () { return false; });
+      }
+      UI.toast('答案保存失败，请检查网络后点保存状态重试', 'error');
+      return false;
+    }).then(function (ok) {
+      if (S.saving[itemId] === promise) { delete S.saving[itemId]; }
+      return ok;
+    });
+    S.saving[itemId] = promise;
+    return promise.then(function (ok) {
+      return ok && S.dirty[itemId] ? saveDraft(itemId) : ok;
+    });
+  }
+
+  function flushSaves() {
+    Object.keys(S.saveTimers).forEach(function (id) { clearTimeout(S.saveTimers[id]); });
+    return Promise.all(Object.keys(S.answers).map(function (id) { return saveDraft(Number(id)); }))
+      .then(function (results) { return results.every(function (ok) { return ok !== false; }); });
+  }
+
+  function renderSaveState(item) {
+    if (!item) { el.saveState.textContent = ''; return; }
+    var state = S.saveState[item.id];
+    if (!isActive() || (item.submitted && S.session.mode === 'FREE')) {
+      el.saveState.textContent = '';
+      el.saveState.dataset.state = '';
+      return;
+    }
+    var map = {
+      dirty: '有未保存的修改…',
+      saving: '保存中…',
+      saved: '已保存',
+      error: '保存失败，点击此处重试'
+    };
+    el.saveState.textContent = map[state] || '改动会自动保存';
+    el.saveState.dataset.state = state || '';
+  }
+
+  function renderSheet() {
+    var items = (S.session && S.session.items) || [];
+    el.sheet.innerHTML = '';
+    items.forEach(function (item, i) {
+      var cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'ln-sheet-cell';
+      cell.textContent = String(i + 1);
+
+      var answered = item.submitted || hasLocalAnswer(item);
+      if (answered) { cell.className += ' is-answered'; }
+      if (item.submitted) {
+        if (item.verdict === 'CORRECT') { cell.className += ' is-correct'; }
+        else if (item.verdict === 'PENDING' || item.verdict === 'PARTIAL') { cell.className += ' is-pending'; }
+        else { cell.className += ' is-wrong'; }
+      }
+      if (i === S.index) { cell.className += ' is-current'; }
+
+      cell.addEventListener('click', function () {
+        S.index = i;
+        renderQuestion();
+        renderSheet();
+      });
+      el.sheet.appendChild(cell);
+    });
+  }
+
+  function hasLocalAnswer(item) {
+    var a = S.answers[item.id];
+    if (!a) { return false; }
+    if (Ln.isObjective(item.type)) { return (a.letters || []).length > 0; }
+    return !!(a.text && String(a.text).trim());
+  }
+
+  /* ================================================================
+   *  提交 / 信心 / 交卷
+   * ================================================================ */
+
+  function submitItem(item, blank) {
+    if (S.submitting || S.finishRequested) { return; }
+    var pending = readPending('submit.' + item.id);
+    var answer = pending ? pending.answer : (blank ? '' : Ln.answerPayload(item, S.answers[item.id]));
+    if (!pending && !blank && !answer) { UI.toast('还没有作答，可以点「不会，直接看答案」', 'warn'); return; }
+    S.submitting = true;
+    clearTimeout(S.saveTimers[item.id]);
+    renderQuestion();
+    var wait = saveDraft(item.id);
+    wait.then(function (ok) {
+      if (!ok) { throw { message: '暂存未完成，请确认最新答案后再提交' }; }
+      if (!isActive()) { throw { message: '本轮已结束，请查看复盘' }; }
+      var current = itemById(item.id);
+      var body = pending || {
+        requestId: UI.uuid(), answer: answer, confidence: current.confidence || 'NORMAL', expectedVersion: current.version
+      };
+      // Freeze the entire payload, not just its id. Network retries and refresh reuse it.
+      writePending('submit.' + item.id, body);
+      return API.post('/api/learning/sessions/' + SESSION_ID + '/items/' + item.id + '/submit', body, { timeoutMs: 15000 });
+    }).then(function (vo) {
+      replaceItem(vo);
+      S.dirty[item.id] = false;
+      S.answers[item.id] = answerFromItem(vo);
+      delete S.saveState[item.id];
+      clearPending('submit.' + item.id);
+      UI.toast(vo.verdict === 'CORRECT' ? '答对了' : (vo.verdict === 'PENDING' ? '已提交，请对照答案自评' : '已提交'),
+        vo.verdict === 'CORRECT' ? 'success' : 'info');
+      // Keep feedback visible; the student chooses when to move to the next question.
+    }).catch(function (err) {
+      Ln.toastError(err);
+      var code = Ln.errorCode(err);
+      if (err.code === 400 || err.code === 413 || err.code === 409) { clearPending('submit.' + item.id); }
+      if (code === 'ALREADY_SUBMITTED' || code === 'VERSION_CONFLICT' || code === 'SESSION_NOT_ACTIVE' || code === 'SESSION_EXPIRED') {
+        return discardConflictingLocal();
+      }
+    }).then(function () {
+      S.submitting = false;
+      renderQuestion();
+      renderSheet();
+    });
+  }
+
+  function goNextUnanswered() {
+    var items = S.session.items || [];
+    for (var i = S.index + 1; i < items.length; i++) {
+      if (!items[i].submitted) { S.index = i; renderQuestion(); renderSheet(); return; }
+    }
+    renderSheet();
+  }
+
+  function setConfidence(item, level) {
+    API.patch('/api/learning/sessions/' + S.session.id + '/items/' + item.id + '/confidence', {
+      confidence: level,
+      expectedVersion: item.version
+    }).then(function (res) {
+      item.confidence = res.confidence;
+      item.version = res.version;
+      UI.toast(level === 'NORMAL' ? '已标记为正常作答' : '已标记', 'success');
+      renderQuestion();
+    }).catch(function (err) {
+      Ln.toastError(err);
+      if (Ln.errorCode(err) === 'VERSION_CONFLICT') { reload(); }
+    });
+  }
+
+  function finish(auto) {
+    if (S.finishRequested || S.submitting) { return; }
+    S.finishRequested = true;
+    el.btnFinish.disabled = true;
+    el.btnFinish.textContent = '提交中…';
+    renderQuestion();
+    flushSaves().then(function (allOk) {
+      if (!allOk && !auto) {
+        UI.toast('答案尚未全部保存，已暂停交卷。请确认最新答案并重试。', 'warn');
+        return null;
+      }
+      return API.post('/api/learning/sessions/' + SESSION_ID + '/finish', null, { timeoutMs: 15000 })
+        .then(function (session) { applySession(session, false); UI.toast('已交卷', 'success'); });
+    }).catch(function (err) {
+      Ln.toastError(err);
+      if (err.code === 409) { return discardConflictingLocal(); }
+      UI.toast('交卷结果尚未确认，可以重试；服务端不会重复交卷', 'warn');
+    }).then(function () {
+      S.finishRequested = false;
+      el.btnFinish.disabled = false;
+      renderHead(); renderQuestion(); renderSheet();
+    });
+  }
+
+
+
+  /* ================================================================
+   *  结果
+   * ================================================================ */
+
+  function renderResult() {
+    var s = S.session;
+    if (!s || s.status === 'ACTIVE') { el.resultCard.style.display = 'none'; return; }
+    el.resultCard.style.display = '';
+
+    var items = s.items || [];
+    var correct = 0, partial = 0, wrong = 0, unanswered = 0, pending = 0;
+    items.forEach(function (it) {
+      if (it.verdict === 'CORRECT') { correct++; }
+      else if (it.verdict === 'PARTIAL') { partial++; }
+      else if (it.verdict === 'PENDING') { pending++; }
+      else if (it.verdict === 'UNANSWERED') { unanswered++; }
+      else if (it.verdict === 'WRONG') { wrong++; }
+    });
+
+    var finalized = s.scoreFinalized === true;
+    el.resultTitle.textContent = s.status === 'ABANDONED'
+      ? '这一轮已放弃' : (finalized ? '本轮成绩' : '本轮已确定得分');
+
+    var cells = [];
+    cells.push(cell('训练得分', Ln.score(s.knownScore), Ln.isNegative(s.knownScore)));
+    cells.push(cell('满分', Ln.score(s.fullScore), false));
+    cells.push(cell('答对', correct + ' 题', false));
+    cells.push(cell('部分得分', partial + ' 题', false));
+    cells.push(cell('答错', wrong + ' 题', false));
+    cells.push(cell('未作答', unanswered + ' 题', false));
+    cells.push(cell('待评价', pending + ' 题', pending > 0));
+    el.resultBody.innerHTML = cells.join('');
+
+    var notes = [];
+    if (s.mode === 'SIMULATION') {
+      notes.push('模拟练习按「答对得满分、空题 0 分、答错扣 '
+        + Math.round(Number(s.penaltyRatio) * 100) + '%」计分，总分为负是正常结果。');
+    }
+    if (pending > 0) {
+      notes.push('还有 ' + pending + ' 道主观题没有评价，上面的分数只是已确定部分，不是最终成绩。');
+    }
+    if (s.status === 'ABANDONED') {
+      notes.push('已放弃的模拟不计入近期表现；自由练题已提交的结果仍然保留并计入表现。');
+    }
+    notes.push('训练分是练习计分，与正式考试成绩无关。');
+    el.resultNote.textContent = notes.join(' ');
+  }
+
+  function cell(label, value, danger) {
+    return '<div class="ln-result-item' + (danger ? ' is-negative' : '') + '">'
+      + '<span>' + UI.esc(label) + '</span><b>' + UI.esc(value) + '</b></div>';
+  }
+
+  /* ================================================================
+   *  单题 AI 讲解（仅主动请求；失败不影响参考答案与解析）
+   * ================================================================ */
+
+  function aiStorageKey(itemId) { return 'ln.ai.' + SESSION_ID + '.' + itemId; }
+
+  function renderAi(item) {
+    el.aiSlot.innerHTML = '';
+    if (!config || !config.aiEnabled) { return; }
+    if (!item.submitted || item.correctAnswer === null || item.correctAnswer === undefined) { return; }
+    if (!item.submittedAnswer || !String(item.submittedAnswer).trim()) { return; }
+    if (S.session.mode === 'SIMULATION' && S.session.status === 'ACTIVE') { return; }
+
+    var state = S.ai[item.id] || restoreAi(item.id);
+    var card = document.createElement('div');
+    card.className = 'card ln-ai';
+
+    var head = document.createElement('div');
+    head.className = 'ln-ai-head';
+    var title = document.createElement('h3');
+    title.className = 'card-title';
+    title.style.margin = '0';
+    title.textContent = 'AI 讲解（可选）';
+    head.appendChild(title);
+
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-sm';
+    var inProgress = !!(state && (state.status === 'PENDING' || state.status === 'RUNNING'));
+    btn.disabled = !!(state && state.posting);
+    btn.textContent = inProgress ? '查询生成结果' : (btn.disabled ? '请求中…' : (state && state.text ? '查看简短讲解' : '讲解这道题'));
+    btn.addEventListener('click', function () {
+      if (inProgress) { pollAi(item.id, state.id); }
+      else { requestExplanation(item, null, btn); }
+    });
+    head.appendChild(btn);
+
+    var note = document.createElement('span');
+    note.className = 'ln-muted';
+    note.textContent = '按需请求，会计入每日额度';
+    head.appendChild(note);
+    card.appendChild(head);
+
+    if (state && state.text) {
+      var body = document.createElement('div');
+      body.className = 'ln-ai-body';
+      Ln.questionText(body, state.text);
+      card.appendChild(body);
+      card.appendChild(followUpRow(item, state));
+    } else if (state && state.status && state.status !== 'SUCCEEDED') {
+      var box = document.createElement('div');
+      box.className = 'ln-ai-body' + (state.status === 'FAILED' ? ' is-error' : '');
+      box.textContent = aiStatusText(state);
+      card.appendChild(box);
+    }
+
+    var foot = document.createElement('div');
+    foot.className = 'ln-ai-note';
+    foot.textContent = 'AI 讲解只是参考建议，不会改动题库答案，也不会影响训练评分。';
+    card.appendChild(foot);
+
+    el.aiSlot.appendChild(card);
+    if (window.MathTypeset) { MathTypeset(card); }
+  }
+
+  function aiStatusText(state) {
+    if (state.status === 'PENDING' || state.status === 'RUNNING') { return '正在生成讲解…'; }
+    if (state.status === 'FAILED') { return '讲解生成失败' + (state.failureCode ? '（' + state.failureCode + '）' : '') + '，可以稍后再试。'; }
+    if (state.status === 'UNKNOWN') { return '这次请求的结果无法确认（可能已计费），如需可重新发起一次。'; }
+    return '';
+  }
+
+  function restoreAi(itemId) {
+    try {
+      var raw = sessionStorage.getItem(aiStorageKey(itemId));
+      if (!raw) { return null; }
+      var parsed = JSON.parse(raw);
+      S.ai[itemId] = parsed;
+      if (parsed.status === 'PENDING' || parsed.status === 'RUNNING') { pollAi(itemId, parsed.id); }
+      return parsed;
+    } catch (e) { return null; }
+  }
+
+  function rememberAi(itemId, state) {
+    S.ai[itemId] = state;
+    try { sessionStorage.setItem(aiStorageKey(itemId), JSON.stringify(state)); } catch (e) { /* 忽略 */ }
+  }
+
+  function requestExplanation(item, message, btn) {
+    var state = S.ai[item.id] || {};
+    if (state.status === 'PENDING' || state.status === 'RUNNING' || state.posting) { return; }
+    var proceed = state.status === 'UNKNOWN' ? UI.confirm({
+      title: '上次请求结果未知', text: '上次请求可能已经计费。确认发起新的讲解？', okText: '发起新请求'
+    }) : Promise.resolve(true);
+    proceed.then(function (yes) {
+      if (!yes) { return; }
+      var key = 'ai.' + item.id;
+      var body = readPending(key) || { requestId: UI.uuid(), message: message || null,
+        parentRequestId: message && state.id ? state.id : null };
+      writePending(key, body);
+      state.posting = true; S.ai[item.id] = state;
+      if (btn) { btn.disabled = true; btn.textContent = '请求中…'; }
+      return API.post('/api/learning/items/' + item.id + '/explanations', body, { timeoutMs: 15000 })
+        .then(function (job) {
+          clearPending(key);
+          rememberAi(item.id, job);
+          if (currentItem() && currentItem().id === item.id) { renderAi(item); }
+          if (job.status === 'PENDING' || job.status === 'RUNNING') { pollAi(item.id, job.id); }
+        }).catch(function (err) {
+          state.posting = false;
+          if (typeof err.code === 'number' && err.code >= 400 && err.code < 500) { clearPending(key); }
+          Ln.toastError(err);
+          if (btn) { btn.disabled = false; btn.textContent = '重试原请求'; }
+        });
+    });
+  }
+
+  var pollingJobs = {};
+  function stopPolling() {
+    Object.keys(pollingJobs).forEach(function (id) { clearTimeout(pollingJobs[id]); });
+    pollingJobs = {};
+  }
+  function pollAi(itemId, jobId) {
+    if (pollingJobs[jobId]) { return; }
+    var startedAt = Date.now();
+    var token = S.token;
+    function tick() {
+      if (token !== S.token || document.hidden) { delete pollingJobs[jobId]; return; }
+      API.get('/api/learning/explanations/' + jobId, { timeoutMs: 10000 }).then(function (job) {
+        if (token !== S.token) { return; }
+        rememberAi(itemId, job);
+        if (currentItem() && currentItem().id === itemId) { renderAi(itemById(itemId)); }
+        if ((job.status === 'PENDING' || job.status === 'RUNNING') && Date.now() - startedAt < 40000) {
+          pollingJobs[jobId] = setTimeout(tick, 2000);
+        } else { delete pollingJobs[jobId]; }
+      }).catch(function () {
+        if (Date.now() - startedAt < 40000) { pollingJobs[jobId] = setTimeout(tick, 2000); }
+        else { delete pollingJobs[jobId]; }
+      });
+    }
+    pollingJobs[jobId] = setTimeout(tick, 2000);
+  }
+  window.addEventListener('pagehide', stopPolling);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { stopPolling(); return; }
+    var item = currentItem();
+    var job = item && S.ai[item.id];
+    if (job && (job.status === 'PENDING' || job.status === 'RUNNING')) { pollAi(item.id, job.id); }
+  });
+
+  function indexOf(itemId) {
+    var items = (S.session && S.session.items) || [];
+    for (var i = 0; i < items.length; i++) { if (items[i].id === itemId) { return i; } }
+    return -1;
+  }
+
+  function followUpRow(item, state) {
+    var row = document.createElement('div');
+    row.className = 'ln-ai-followup';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = 1000;
+    input.placeholder = '继续追问（可选，最多 1000 字）';
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-sm btn-ghost';
+    btn.textContent = '追问';
+    btn.addEventListener('click', function () {
+      var text = input.value.trim();
+      if (!text) { UI.toast('请先写下想问的问题', 'warn'); return; }
+      requestExplanation(item, text, btn);
+    });
+    row.appendChild(input);
+    row.appendChild(btn);
+    return row;
+  }
+
+  /* ================================================================
+   *  事件
+   * ================================================================ */
+
+  el.btnPrev.addEventListener('click', function () {
+    if (S.index > 0) { S.index--; renderQuestion(); renderSheet(); }
+  });
+  el.btnNext.addEventListener('click', function () {
+    if (S.index < S.session.items.length - 1) { S.index++; renderQuestion(); renderSheet(); }
+  });
+  el.btnFinish.addEventListener('click', function () {
+    if (S.session.mode === 'FREE') {
+      UI.confirm({
+        title: '结束这一轮练习？',
+        text: '未提交的题会记 0 分，但不会被算作「不会」。',
+        okText: '结束'
+      }).then(function (ok) { if (ok) { finish(false); } });
+    } else {
+      UI.confirm({
+        title: '交卷？',
+        text: '交卷后不能再修改作答，将按当前已保存的答案判分。',
+        okText: '交卷',
+        danger: true
+      }).then(function (ok) { if (ok) { finish(false); } });
+    }
+  });
+
+  el.saveState.addEventListener('click', function () { if (currentItem()) { saveDraft(currentItem().id); } });
+  window.addEventListener('online', function () { if (isActive()) { flushSaves(); } });
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href]');
+    if (!link || !isActive() || !Object.keys(S.dirty).some(function (id) { return S.dirty[id]; })) { return; }
+    e.preventDefault();
+    flushSaves().then(function (ok) { if (ok) { location.href = link.href; } });
+  });
+
+  // 离开页面前尽量把答案写完（浏览器不保证等待，但能发出去就发）
+  window.addEventListener('beforeunload', function (e) {
+    if (!isActive()) { return; }
+    var unsaved = Object.keys(S.dirty).some(function (k) { return S.dirty[k]; });
+    if (!unsaved) { return; }
+    Object.keys(S.dirty).forEach(function (k) { if (S.dirty[k]) { saveDraft(Number(k)); } });
+    e.preventDefault();
+    e.returnValue = '';
+  });
+})();
+</script>
+</body>
+</html>

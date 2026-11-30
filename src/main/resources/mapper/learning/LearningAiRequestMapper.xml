@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exam.learning.persistence.LearningAiRequestMapper">
+
+    <select id="selectBoundRequest" resultType="com.exam.learning.ai.LearningAiRequest">
+        SELECT r.* FROM learning_ai_request r
+        JOIN learning_ai_request_key k ON k.job_id = r.id AND k.user_id = r.user_id
+        WHERE k.user_id = #{userId} AND k.request_id = #{requestId} FOR UPDATE
+    </select>
+
+    <insert id="bindRequest">
+        INSERT INTO learning_ai_request_key (user_id, request_id, job_id)
+        VALUES (#{userId}, #{requestId}, #{jobId})
+    </insert>
+
+    <sql id="columns">
+        id, user_id, item_id, parent_request_id, request_id, user_message, input_hash,
+        model, prompt_version, status, response_json, failure_code,
+        prompt_tokens, completion_tokens, created_at, updated_at
+    </sql>
+
+    <select id="selectByIdAndUser" resultType="com.exam.learning.ai.LearningAiRequest">
+        SELECT <include refid="columns"/> FROM learning_ai_request WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+    <select id="selectByRequestId" resultType="com.exam.learning.ai.LearningAiRequest">
+        SELECT <include refid="columns"/> FROM learning_ai_request
+        WHERE user_id = #{userId} AND request_id = #{requestId}
+    </select>
+
+    <!-- 缓存只认同用户、同指纹、已成功的结果：别人的讲解不能拿来复用 -->
+    <select id="selectCached" resultType="com.exam.learning.ai.LearningAiRequest">
+        SELECT <include refid="columns"/> FROM learning_ai_request
+        WHERE user_id = #{userId} AND input_hash = #{inputHash} AND status = 'SUCCEEDED'
+        ORDER BY id DESC LIMIT 1 FOR UPDATE
+    </select>
+
+    <select id="selectUnfinishedByHash" resultType="com.exam.learning.ai.LearningAiRequest">
+        SELECT <include refid="columns"/> FROM learning_ai_request
+        WHERE user_id = #{userId} AND input_hash = #{inputHash} AND status IN ('PENDING', 'RUNNING')
+        ORDER BY id DESC LIMIT 1 FOR UPDATE
+    </select>
+
+    <select id="countUnfinished" resultType="int">
+        SELECT COUNT(*) FROM learning_ai_request
+        WHERE user_id = #{userId} AND status IN ('PENDING', 'RUNNING')
+    </select>
+
+    <!-- 分钟限额：统计最近 60 秒内新建的任务（含失败），失败也算一次 -->
+    <select id="countCreatedSince" resultType="int">
+        SELECT COUNT(*) FROM learning_ai_request
+        WHERE user_id = #{userId} AND created_at &gt;= #{since}
+    </select>
+
+    <update id="markRunning">
+        UPDATE learning_ai_request
+        SET status = 'RUNNING', updated_at = #{updatedAt}
+        WHERE id = #{id} AND status = 'PENDING'
+    </update>
+
+    <update id="markSucceeded">
+        UPDATE learning_ai_request
+        SET status = 'SUCCEEDED',
+            response_json = #{text},
+            prompt_tokens = #{promptTokens},
+            completion_tokens = #{completionTokens},
+            updated_at = #{updatedAt}
+        WHERE id = #{id} AND status = 'RUNNING'
+    </update>
+
+    <update id="markFailed">
+        UPDATE learning_ai_request
+        SET status = #{status}, failure_code = #{failureCode}, updated_at = #{updatedAt}
+        WHERE id = #{id} AND status IN ('PENDING', 'RUNNING')
+    </update>
+
+    <update id="markStalePending">
+        UPDATE learning_ai_request
+        SET status = #{status}, failure_code = #{failureCode}, updated_at = #{updatedAt}
+        WHERE status = 'PENDING' AND created_at &lt; #{before}
+    </update>
+
+    <update id="markRunningAsUnknown">
+        UPDATE learning_ai_request
+        SET status = 'UNKNOWN', failure_code = 'PROCESS_RESTART', updated_at = #{updatedAt}
+        WHERE status = 'RUNNING'
+    </update>
+
+    <update id="addUsage">
+        UPDATE learning_ai_request
+        SET prompt_tokens = COALESCE(prompt_tokens, 0) + #{promptTokens},
+            completion_tokens = COALESCE(completion_tokens, 0) + #{completionTokens},
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

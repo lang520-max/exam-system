@@ -1,6 +1,7 @@
 package com.exam.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.exam.common.constant.ExamScores;
 import com.exam.common.exception.BusinessException;
 import com.exam.dto.QuestionSnapshot;
 import com.exam.dto.request.ExamImportDTO;
@@ -16,6 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -217,7 +219,7 @@ public class ExamImportService {
 
         List<QuestionSnapshot> snapshot = new ArrayList<>();
         Set<Long> usedQuestionIds = new LinkedHashSet<>();
-        int totalScore = 0;
+        BigDecimal totalScore = BigDecimal.ZERO;
         int createdQuestions = 0;
         int errorsBefore = errors.size();
 
@@ -245,13 +247,13 @@ public class ExamImportService {
                     errors.add(tag + "：题目 " + existing.getId() + " 在本卷中重复出现");
                     continue;
                 }
-                Integer score = item.getScore() != null ? item.getScore() : existing.getScore();
-                if (score == null || score <= 0) {
-                    errors.add(tag + "：分值必须是大于 0 的整数");
+                BigDecimal score = item.getScore() != null ? item.getScore() : existing.getScore();
+                if (!ExamScores.isValidInput(score) || score.signum() <= 0) {
+                    errors.add(tag + "：分值必须是大于 0 且最多两位小数的数值");
                     continue;
                 }
                 snapshot.add(new QuestionSnapshot(existing.getId(), score));
-                totalScore += score;
+                totalScore = totalScore.add(score);
             } else {
                 // 新题：连同试卷一起入库
                 Question built = buildQuestion(item, bank, userId, tag, errors);
@@ -259,7 +261,7 @@ public class ExamImportService {
                     continue;
                 }
                 snapshot.add(new QuestionSnapshot(built.getId(), built.getScore()));
-                totalScore += built.getScore();
+                totalScore = totalScore.add(built.getScore());
                 createdQuestions++;
             }
         }
@@ -273,9 +275,14 @@ public class ExamImportService {
             return null;
         }
 
-        int passScore = paper.getPassScore() != null && paper.getPassScore() > 0
-                ? paper.getPassScore() : (int) Math.ceil(totalScore * 0.6);
-        if (passScore > totalScore) {
+        BigDecimal requestedPassScore = paper.getPassScore();
+        if (requestedPassScore != null && !ExamScores.isValidInput(requestedPassScore)) {
+            errors.add(where + "「" + title + "」：及格分最多保留两位小数");
+            return null;
+        }
+        BigDecimal passScore = requestedPassScore != null && requestedPassScore.signum() > 0
+                ? requestedPassScore : ExamScores.defaultPassScore(totalScore);
+        if (passScore.compareTo(totalScore) > 0) {
             errors.add(where + "「" + title + "」：及格分（" + passScore
                     + "）不能高于试卷总分（" + totalScore + "）");
             return null;
@@ -345,9 +352,10 @@ public class ExamImportService {
             return null;
         }
 
-        Integer score = item.getScore() != null ? item.getScore() : DEFAULT_SCORE_BY_TYPE.get(type);
-        if (score == null || score <= 0) {
-            errors.add(tag + "：score 必须是大于 0 的整数");
+        BigDecimal score = item.getScore() != null ? item.getScore()
+                : BigDecimal.valueOf(DEFAULT_SCORE_BY_TYPE.get(type));
+        if (!ExamScores.isValidInput(score) || score.signum() <= 0) {
+            errors.add(tag + "：score 必须是大于 0 且最多两位小数的数值");
             return null;
         }
 

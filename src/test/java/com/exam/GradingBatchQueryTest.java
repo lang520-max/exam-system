@@ -1,5 +1,6 @@
 package com.exam;
 
+import java.math.BigDecimal;
 import com.exam.common.constant.GradedBy;
 import com.exam.common.constant.RecordStatus;
 import com.exam.dto.response.ExamResultVO;
@@ -42,10 +43,10 @@ class GradingBatchQueryTest extends GradingFixtureTestBase {
         verify(questionMapper, never()).selectById(any());
 
         // 批量查询不改变结果口径：客观题按试卷快照（8/6 分）判，主观题待复核
-        assertThat(answerOf(objectiveQuestionId).getScore()).isEqualTo(OBJECTIVE_FULL);
+        assertThat(answerOf(objectiveQuestionId).getScore()).isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL));
         assertThat(answerOf(objectiveQuestionId).getGradedBy()).isEqualTo(GradedBy.AUTO);
         ExamRecord record = recordMapper.selectById(recordId);
-        assertThat(record.getScore()).isEqualTo(OBJECTIVE_FULL);
+        assertThat(record.getScore()).isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL));
         assertThat(record.getStatus()).isEqualTo(RecordStatus.PENDING_GRADE);
     }
 
@@ -70,7 +71,7 @@ class GradingBatchQueryTest extends GradingFixtureTestBase {
                 .filter(a -> objectiveQuestionId.equals(a.getQuestionId()))
                 .findFirst().orElseThrow().getScore())
                 .as("展示满分必须取试卷快照的 8 分，而不是题库默认的 3 分")
-                .isEqualTo(OBJECTIVE_FULL);
+                .isEqualByComparingTo(BigDecimal.valueOf(OBJECTIVE_FULL));
         assertThat(result.getAnswers().stream()
                 .filter(a -> subjectiveQuestionId.equals(a.getQuestionId()))
                 .findFirst().orElseThrow().getPendingReview())

@@ -2,6 +2,7 @@ package com.exam.dto.request;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -39,7 +40,7 @@ public class ExamImportDTO {
     private Integer duration;
 
     /** 单卷导入时的及格分；留空按总分 60% 自动计算 */
-    private Integer passScore;
+    private BigDecimal passScore;
 
     /** 单卷导入时的试卷类型（V4）：模拟卷 / 专项训练；留空按「模拟卷」 */
     private String paperType;
@@ -64,7 +65,7 @@ public class ExamImportDTO {
         private String title;
         private String description;
         private Integer duration;
-        private Integer passScore;
+        private BigDecimal passScore;
         /** 试卷类型（V4）：模拟卷 / 专项训练；留空按「模拟卷」 */
         private String paperType;
         private List<ImportQuestion> questions;
@@ -89,7 +90,7 @@ public class ExamImportDTO {
         private Integer difficulty;
 
         /** 本卷卷面分值；留空时新建题按题型默认分值、引用题按题库分值 */
-        private Integer score;
+        private BigDecimal score;
 
         private String content;
 

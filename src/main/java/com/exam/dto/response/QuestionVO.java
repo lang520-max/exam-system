@@ -3,6 +3,7 @@ package com.exam.dto.response;
 import com.exam.entity.Question;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -15,7 +16,8 @@ public class QuestionVO {
     private Integer type;
     private String content;
     private String options;
-    private Integer score;
+    private BigDecimal score;
+    private boolean imageAnswerEnabled;
 
     /**
      * 知识点/专题（V4）。

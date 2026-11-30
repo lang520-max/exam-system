@@ -3,6 +3,7 @@ package com.exam.entity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -26,10 +27,11 @@ public class ExamRecord {
     private LocalDateTime endTime;
 
     /** 最终得分 */
-    private Integer score;
+    private BigDecimal score;
 
     /** 0-考试中 1-待判分 2-已出分 3-超时 */
     private Integer status;
+    private Boolean autoSubmitted;
 
     private String ipAddress;
 

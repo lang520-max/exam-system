@@ -3,6 +3,7 @@ package com.exam.entity;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -26,10 +27,10 @@ public class Exam {
     private Integer duration;
 
     /** 总分 */
-    private Integer totalScore;
+    private BigDecimal totalScore;
 
     /** 及格分 */
-    private Integer passScore;
+    private BigDecimal passScore;
 
     /**
      * 试卷类型（V4）：模拟卷 / 专项训练。
@@ -38,6 +39,11 @@ public class Exam {
      * 类型承载「这是哪一类卷子」。默认「模拟卷」，老数据与不带该字段的导入不受影响。</p>
      */
     private String paperType;
+
+    /** 管理员按卷开启开考人脸核验。 */
+    @TableField(updateStrategy = FieldStrategy.NEVER)
+    private Boolean faceVerificationRequired;
+    private Boolean closedExam;
 
     /** 组卷规则 JSON */
     private String ruleConfig;

@@ -1,5 +1,6 @@
 package com.exam;
 
+import java.math.BigDecimal;
 import com.exam.entity.Question;
 import com.exam.entity.QuestionBank;
 import com.exam.entity.User;
@@ -99,7 +100,7 @@ public abstract class BaseIntegrationTest {
         q.setOptions("[{\"label\":\"A\",\"content\":\"选项A\"},{\"label\":\"B\",\"content\":\"选项B\"},"
                 + "{\"label\":\"C\",\"content\":\"选项C\"},{\"label\":\"D\",\"content\":\"选项D\"}]");
         q.setAnswer(answer);
-        q.setScore(score);
+        q.setScore(BigDecimal.valueOf(score));
         q.setStatus(1);
         q.setCreatedBy(teacher.getId());
         questionMapper.insert(q);

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>我的考试 · 在线考试系统</title>
   <link rel="stylesheet" href="/css/style.css">
+  <style>
+    #english-paper-links .btn { white-space: normal; text-align: center; }
+  </style>
 </head>
 <body>
 <div id="nav"></div>
@@ -19,6 +22,11 @@
   </div>
 
   <div class="stat-grid" id="stats" style="margin-bottom:18px"></div>
+
+  <section class="card" id="english-papers" aria-labelledby="english-papers-title" hidden>
+    <h3 class="card-title" id="english-papers-title">大学英语模拟卷</h3>
+    <div class="btn-row" id="english-paper-links"></div>
+  </section>
 
   <div class="card">
     <div class="table-wrap">
@@ -66,6 +74,38 @@
 
   var exams = [];
   var myRecords = {};   // examId -> MyRecordVO
+
+  var englishPapersRequest;
+
+  function loadEnglishPapers() {
+    if (englishPapersRequest) return;
+
+    var card = document.getElementById('english-papers');
+    var links = document.getElementById('english-paper-links');
+    var options = { timeoutMs: 8000, redirectOn401: false };
+    var bank;
+    englishPapersRequest = API.get('/api/learning/banks', options).then(function (banks) {
+      bank = (banks || []).find(function (item) {
+        return item.name === '四川专升本 · 大学英语统考模拟卷（答错扣分设为 0%）';
+      });
+      return bank ? API.get('/api/learning/papers?bankId=' + encodeURIComponent(bank.id), options) : [];
+    }).then(function (papers) {
+      links.textContent = '';
+      (papers || []).slice().sort(function (a, b) { return a.id - b.id; }).forEach(function (paper) {
+        var link = document.createElement('a');
+        var query = new URLSearchParams({ bankId: bank.id, paperId: paper.id, penalty: '0' });
+        link.className = 'btn btn-ghost';
+        link.href = '/student/learning.html?' + query.toString() + '#paper-setup';
+        link.textContent = paper.title;
+        links.appendChild(link);
+      });
+      card.hidden = !links.childElementCount;
+    }).catch(function () {
+      card.hidden = true;
+    }).finally(function () {
+      englishPapersRequest = null;
+    });
+  }
 
   function loadStats() {
     return API.get('/api/dashboard/my-stats').then(function (s) {
@@ -213,8 +253,8 @@
    * 否则本机 dev 环境下所有人都考不了试。
    */
   function startWithFaceCheck(examId, btn) {
-    API.get('/api/face/config').then(function (cfg) {
-      if (!cfg || !cfg.enabled) { return doStart(examId, btn); }
+    API.get('/api/face/config?examId=' + encodeURIComponent(examId)).then(function (cfg) {
+      if (!cfg || !cfg.enabled || cfg.examVerificationRequired === false) { return doStart(examId, btn); }
       return openFaceVerify(examId, btn, cfg);
     }).catch(function () {
       // 配置接口都拿不到时按「不拦」处理：服务端仍会拦，不能因为前端小故障挡住考试
@@ -365,7 +405,7 @@
             CANCELLED: '已取消采集',
         NO_BLINK: '没有检测到眨眼，请按提示正常眨一次眼'
           };
-          setHint(map[err && err.code] || ('核验失败：' + (err && err.message ? err.message : '未知错误')), 'bad');
+          setHint((err && err.code === 'NO_CAMERA' && err.message) ? err.message : (map[err && err.code] || ('核验失败：' + (err && err.message ? err.message : '未知错误'))), 'bad');
           startBtn.disabled = false;
           video.style.display = 'block';
           preview.style.display = 'none';
@@ -375,9 +415,13 @@
     });
   }
 
-  document.getElementById('btn-refresh').addEventListener('click', load);
+  document.getElementById('btn-refresh').addEventListener('click', function () {
+    load();
+    loadEnglishPapers();
+  });
 
   load();
+  loadEnglishPapers();
 })();
 </script>
 </body>

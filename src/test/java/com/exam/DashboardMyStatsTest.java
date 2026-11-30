@@ -16,6 +16,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 
@@ -125,8 +126,8 @@ class DashboardMyStatsTest extends BaseIntegrationTest {
         e.setTitle("概览测试卷_" + unique());
         e.setBankId(bank.getId());
         e.setDuration(60);
-        e.setTotalScore(totalScore);
-        e.setPassScore(passScore);
+        e.setTotalScore(BigDecimal.valueOf(totalScore));
+        e.setPassScore(BigDecimal.valueOf(passScore));
         e.setStatus(0);
         e.setCreatedBy(teacher.getId());
         examMapper.insert(e);
@@ -140,7 +141,7 @@ class DashboardMyStatsTest extends BaseIntegrationTest {
         r.setUserId(who.getId());
         r.setStartTime(LocalDateTime.now().minusMinutes(30));
         r.setEndTime(score == null ? null : LocalDateTime.now());
-        r.setScore(score);
+        r.setScore(score == null ? null : BigDecimal.valueOf(score));
         r.setStatus(status);
         recordMapper.insert(r);
     }

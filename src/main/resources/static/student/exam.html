@@ -7,6 +7,13 @@
   <link rel="stylesheet" href="/css/style.css">
   <!-- 数学公式渲染（本地 KaTeX，离线可用） -->
   <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <style>
+    .answer-image-drop-active {
+      outline: 2px dashed var(--brand, #2563eb);
+      outline-offset: 5px;
+      border-radius: 6px;
+    }
+  </style>
 </head>
 <body>
 <div id="nav"></div>
@@ -66,6 +73,7 @@
 <script src="/vendor/katex/katex.min.js"></script>
 <script src="/vendor/katex/contrib/auto-render.min.js"></script>
 <script src="/js/api.js"></script>
+<script src="/js/answer-images.js"></script>
 <script src="/js/math.js"></script>
 <script>
 (function () {
@@ -85,6 +93,12 @@
   var record = null;      // MyRecordVO
   var questions = [];     // QuestionVO[]
   var answers = {};       // questionId -> string
+  var answerImages = {};  // questionId -> 已保存的图片 ID
+  var imageUpdates = {};
+  var imageDraftReady = false;
+  var waitingForImages = false;
+  var editedAnswers = {};
+  var imageDropTarget = null;
   var submitted = false;
   var deadline = null;    // epoch ms
   var ws = null;
@@ -115,7 +129,11 @@
       renderSheet();
       startCountdown();
       // 回填上次暂存的作答（刷新 / 断线重连后不该白答）
-      return restoreDraft();
+      return restoreDraft().then(function (restored) {
+        if (!restored) { return; }
+        imageDraftReady = true;
+        refreshImageControls();
+      });
     }).catch(function (err) {
       document.getElementById('loading').innerHTML =
         '<span class="text-danger">加载失败：' + UI.esc(err.message) + '</span>';
@@ -150,6 +168,14 @@
       if (q.type === TYPE_FILL || q.type === TYPE_ESSAY) {
         body = '<textarea data-input="' + q.id + '" rows="' + (q.type === TYPE_ESSAY ? 4 : 2) + '"'
           + ' placeholder="请作答">' + '</textarea>';
+        if (q.imageAnswerEnabled) {
+          body = '<div data-image-drop>' + body
+            + '<div class="answer-image-upload" data-image-question="' + q.id + '">'
+            + '<label>上传作答图片<input type="file" data-upload-image multiple disabled'
+            + ' accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-describedby="image-help-' + q.id + '"></label>'
+            + '<small class="muted" id="image-help-' + q.id + '">可拖入答题区或点击上传。每题最多 3 张 JPG 或 PNG，每张不超过 5 MB。交卷后，AI 会对照参考答案初评，教师可复核。</small>'
+            + '<div data-image-list></div><p class="muted" role="status"></p></div></div>';
+        }
       } else {
         var opts = parseOptions(q.options);
         var inputType = (q.type === TYPE_MULTIPLE) ? 'checkbox' : 'radio';
@@ -176,12 +202,18 @@
 
     host.addEventListener('change', onInputChange);
     host.addEventListener('input', onInputChange);
+    host.addEventListener('change', selectImages);
+    host.addEventListener('click', removeImage);
+    document.addEventListener('dragover', dragAnswerImages);
+    document.addEventListener('dragleave', leaveImageDrop);
+    document.addEventListener('drop', dropAnswerImages);
   }
 
   function onInputChange(ev) {
     var el = ev.target;
     var qid = el.getAttribute && el.getAttribute('data-input');
     if (!qid) { return; }
+    editedAnswers[qid] = true;
     collectOne(qid);
     renderSheet();
     markDraftDirty(qid);
@@ -205,6 +237,132 @@
     if (!answers[qid]) { delete answers[qid]; }
   }
 
+  function hasAnswer(question) {
+    return Boolean(answers[question.id] || (answerImages[question.id] || []).length);
+  }
+
+  function refreshImageControls() {
+    document.querySelectorAll('[data-image-question]').forEach(function (host) {
+      var qid = host.dataset.imageQuestion;
+      var ids = answerImages[qid] || [];
+      var locked = submitted || waitingForImages || Boolean(imageUpdates[qid]);
+      host.querySelector('[data-upload-image]').disabled = !imageDraftReady || locked || ids.length >= 3;
+      var list = host.querySelector('[data-image-list]');
+      list.innerHTML = AnswerImages.render(recordId, ids, true);
+      list.querySelectorAll('[data-remove-image]').forEach(function (button) { button.disabled = locked; });
+    });
+  }
+
+  function imageApiPath(qid) {
+    return '/api/exams/records/' + recordId + '/questions/' + qid + '/images';
+  }
+
+  function trackImageUpdate(host, message, success, operation) {
+    var qid = host.dataset.imageQuestion;
+    var status = host.querySelector('[role="status"]');
+    status.textContent = message;
+    status.classList.remove('text-danger');
+    imageUpdates[qid] = operation.then(function () {
+      status.textContent = success;
+      return true;
+    }).catch(function (err) {
+      status.textContent = '图片操作失败：' + err.message;
+      status.classList.add('text-danger');
+      return false;
+    }).then(function (ok) {
+      delete imageUpdates[qid];
+      refreshImageControls();
+      renderSheet();
+      return ok;
+    });
+    refreshImageControls();
+  }
+
+  function setImageDropTarget(target) {
+    if (imageDropTarget === target) { return; }
+    if (imageDropTarget) { imageDropTarget.classList.remove('answer-image-drop-active'); }
+    imageDropTarget = target;
+    if (target) { target.classList.add('answer-image-drop-active'); }
+  }
+
+  function isFileDrag(event) {
+    return event.dataTransfer && Array.from(event.dataTransfer.types).includes('Files');
+  }
+
+  function dragAnswerImages(event) {
+    if (!isFileDrag(event)) { return; }
+    event.preventDefault(); // 避免松手时浏览器打开文件并离开试卷
+    var target = event.target.closest('[data-image-drop]');
+    if (target && (autoSubmitting || target.querySelector('[data-upload-image]').disabled)) {
+      target = null;
+    }
+    event.dataTransfer.dropEffect = target ? 'copy' : 'none';
+    setImageDropTarget(target);
+  }
+
+  function leaveImageDrop(event) {
+    if (imageDropTarget && !imageDropTarget.contains(event.relatedTarget)) {
+      setImageDropTarget(null);
+    }
+  }
+
+  function dropAnswerImages(event) {
+    setImageDropTarget(null);
+    if (!isFileDrag(event)) { return; }
+    event.preventDefault();
+    var target = event.target.closest('[data-image-drop]');
+    if (target) { uploadImages(target.querySelector('[data-image-question]'), Array.from(event.dataTransfer.files)); }
+  }
+
+  function selectImages(event) {
+    var input = event.target.closest('[data-upload-image]');
+    if (!input || !input.files.length) { return; }
+    var files = Array.from(input.files);
+    input.value = '';
+    uploadImages(input.closest('[data-image-question]'), files);
+  }
+
+  function uploadImages(host, files) {
+    var qid = host.dataset.imageQuestion;
+    if (!files.length || !imageDraftReady || submitted || autoSubmitting || waitingForImages || imageUpdates[qid]) { return; }
+    var status = host.querySelector('[role="status"]');
+    if (files.length + (answerImages[qid] || []).length > 3) {
+      status.textContent = '每题最多上传 3 张图片';
+      status.classList.add('text-danger');
+      return;
+    }
+    if (files.some(function (file) {
+      return !file.size || file.size > 5 * 1024 * 1024 || !/\.(jpe?g|png)$/i.test(file.name);
+    })) {
+      status.textContent = '请选择不超过 5 MB 的 JPG 或 PNG 图片';
+      status.classList.add('text-danger');
+      return;
+    }
+    var uploads = files.reduce(function (previous, file) {
+      return previous.then(function () {
+        if (autoSubmitting) { throw new Error('考试已到截止时间'); }
+        var form = new FormData();
+        form.append('image', file);
+        return API.post(imageApiPath(qid), form, { timeoutMs: 20000, preservePage: true }).then(function (ids) {
+          answerImages[qid] = ids;
+        });
+      });
+    }, Promise.resolve());
+    trackImageUpdate(host, '正在上传图片…', '图片已保存', uploads);
+  }
+
+  function removeImage(event) {
+    var button = event.target.closest('[data-remove-image]');
+    if (!button || submitted || waitingForImages) { return; }
+    var host = button.closest('[data-image-question]');
+    var qid = host.dataset.imageQuestion;
+    if (imageUpdates[qid]) { return; }
+    var path = imageApiPath(qid) + '/' + button.dataset.removeImage;
+    trackImageUpdate(host, '正在删除图片…', '图片已删除', API.del(path, { timeoutMs: 15000, preservePage: true }).then(function (ids) {
+      answerImages[qid] = ids;
+    }));
+  }
+
   /**
    * 答题卡：按题型分组渲染成「题号方格」，每行 5 格，不足一行补空格子。
    *
@@ -216,7 +374,7 @@
     var order = [];
     var byType = {};
     questions.forEach(function (q, i) {
-      var has = answers[q.id] !== undefined && answers[q.id] !== '';
+      var has = hasAnswer(q);
       if (has) { answered++; }
       if (!byType[q.type]) { byType[q.type] = []; order.push(q.type); }
       byType[q.type].push({ q: q, no: i + 1, has: has });
@@ -277,11 +435,18 @@
 
   function connectWebSocket() {
     if (!window.WebSocket || deadline === null) { return; }
-    var proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
-    var url = proto + location.host + '/ws/exam/' + record.examId + '/' + user.userId
-      + '?token=' + encodeURIComponent(Store.getToken())
-      + '&deadline=' + deadline;
+    API.post('/api/exams/records/' + recordId + '/socket-ticket', null, {
+      preservePage: true, timeoutMs: 5000
+    }).then(function (data) {
+      if (submitted || autoSubmitting) { return; }
+      var proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+      var url = proto + location.host + '/ws/exam/' + record.examId + '/' + user.userId
+        + '?ticket=' + encodeURIComponent(data.ticket);
+      openCountdownSocket(url);
+    }).catch(function () {});
+  }
 
+  function openCountdownSocket(url) {
     try { ws = new WebSocket(url); } catch (e) { return; }
 
     ws.onopen = function () {
@@ -326,9 +491,24 @@
   }
 
   function doSubmit(isAuto) {
-    if (submitted) { return; }
+    if (submitted || (waitingForImages && !isAuto)) { return; }
+    var pending = Object.values(imageUpdates);
+    if (pending.length) {
+      waitingForImages = true;
+      setButtonsDisabled(true);
+      refreshImageControls();
+      Promise.all(pending).then(function (saved) {
+        if (!isAuto && autoSubmitting) { return; }
+        waitingForImages = false;
+        setButtonsDisabled(false);
+        refreshImageControls();
+        if (isAuto || saved.every(Boolean)) { doSubmit(isAuto); }
+        else { UI.toast('部分图片操作失败，请检查后再交卷', 'warn'); }
+      });
+      return;
+    }
     if (!isAuto) {
-      var unanswered = questions.length - Object.keys(answers).length;
+      var unanswered = questions.filter(function (q) { return !hasAnswer(q); }).length;
       if (unanswered > 0) {
         // 交卷不可逆 —— 用应用内的确认弹窗（原生 confirm 不在 DOM 里，
         // 自动化探测/读屏都看不到，会被误判成「没有确认就直接交卷」）
@@ -337,7 +517,7 @@
           text: '还有 ' + unanswered + ' 道题未作答，交卷后不能再修改，确定交卷吗？',
           okText: '交卷',
           danger: true
-        }).then(function (ok) { if (ok) { reallySubmit(); } });
+        }).then(function (ok) { if (ok && !autoSubmitting) { reallySubmit(); } });
         return;
       }
     }
@@ -348,11 +528,19 @@
     if (submitted) { return; }
     submitted = true;
     setButtonsDisabled(true);
+    refreshImageControls();
 
     // 把所有题（含未作答）都收集一遍，保证漏改的输入框也被采集
     questions.forEach(function (q) { collectOne(q.id); });
 
-    API.post('/api/exams/submit', { recordId: Number(recordId), answers: answers }, {
+    var submittedAnswers = Object.assign({}, answers);
+    Object.keys(editedAnswers).forEach(function (qid) {
+      if (!Object.hasOwn(submittedAnswers, qid)) { submittedAnswers[qid] = ''; }
+    });
+    API.post('/api/exams/submit', {
+      recordId: Number(recordId), answers: submittedAnswers, preserveOmittedAnswers: true
+    }, {
+      preservePage: true,
       headers: { 'X-Request-Id': UI.uuid() }
     }).then(function () {
       UI.toast('交卷成功，正在打开成绩单…', 'success');
@@ -360,9 +548,15 @@
         location.replace('/student/scores.html?recordId=' + recordId);
       }, 600);
     }).catch(function (err) {
+      if (err.code === 409) {
+        API.get('/api/exams/records/' + recordId + '/result', {preservePage: true})
+          .then(function () { location.replace('/student/scores.html?recordId=' + recordId); })
+          .catch(function () {});
+      }
       UI.toast('交卷失败：' + err.message, 'error');
       submitted = false;
       setButtonsDisabled(false);
+      refreshImageControls();
     });
   }
 
@@ -387,7 +581,7 @@
   window.addEventListener('beforeunload', function (ev) {
     // 作答会实时暂存，这里更多是防「误关标签页」而非防丢数据
     flushDraft(true);
-    if (!submitted && Object.keys(answers).length > 0) {
+    if (!submitted && (questions.some(hasAnswer) || Object.keys(imageUpdates).length > 0)) {
       ev.preventDefault();
       ev.returnValue = '';
       return '';
@@ -407,6 +601,7 @@
 
   var draftDirty = {};    // qid -> true，只提交有变化的题
   var draftTimer = null;
+  var draftInFlight = false;
 
   function markDraftDirty(qid) {
     draftDirty[qid] = true;
@@ -429,7 +624,7 @@
   }
 
   function flushDraft(useKeepalive) {
-    if (submitted) { return; }
+    if (submitted || draftInFlight) { return; }
 
     var sent = {};
     Object.keys(draftDirty).forEach(function (qid) {
@@ -442,31 +637,24 @@
     draftDirty = {};
     setDraftStatus('暂存中…');
 
-    var headers = { 'Content-Type': 'application/json;charset=UTF-8' };
-    var token = Store.getToken();
-    if (token) { headers.Authorization = 'Bearer ' + token; }
-
-    fetch('/api/exams/records/' + recordId + '/draft', {
-      method: 'POST',
-      headers: headers,
-      body: JSON.stringify({ answers: sent }),
-      keepalive: !!useKeepalive
-    }).then(function (res) {
-      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+    draftInFlight = true;
+    API.post('/api/exams/records/' + recordId + '/draft', {answers: sent}, {
+      keepalive: useKeepalive, preservePage: true, timeoutMs: 15000
+    }).then(function () {
       setDraftStatus('已暂存 ' + clockNow());
     }).catch(function () {
-      // 存失败就把这批重新标脏，等下一次（去抖 / 定时 / 卸载）再试
       ids.forEach(function (qid) { draftDirty[qid] = true; });
       setDraftStatus('暂存失败，稍后重试', 'var(--danger)');
-    });
+    }).finally(function () { draftInFlight = false; });
   }
 
   /** 读回暂存并回填到答题卡（失败不影响正常答题） */
   function restoreDraft() {
-    return API.get('/api/exams/records/' + recordId + '/draft').then(function (res) {
+    return API.get('/api/exams/records/' + recordId + '/draft', { timeoutMs: 10000, preservePage: true }).then(function (res) {
       var saved = (res && res.answers) || {};
-      var restored = 0;
+      answerImages = (res && res.images) || {};
       Object.keys(saved).forEach(function (qid) {
+        if (editedAnswers[qid]) { return; }
         var q = questions.filter(function (x) { return String(x.id) === String(qid); })[0];
         if (!q) { return; }
         var value = saved[qid];
@@ -484,14 +672,25 @@
             function (inp) { inp.checked = (inp.value === value); });
         }
         answers[qid] = value;
-        restored++;
       });
+      var restored = questions.filter(hasAnswer).length;
       if (restored > 0) {
         renderSheet();
         setDraftStatus('已恢复 ' + restored + ' 道题的暂存作答');
       }
+      return true;
     }).catch(function () {
-      // 读不到暂存（例如刚开考，或服务端暂时不可用）不影响作答
+      setDraftStatus('暂存读取失败，将自动重试', 'var(--danger)');
+      if (!submitted) {
+        setTimeout(function () {
+          if (!submitted) {
+            restoreDraft().then(function (restored) {
+              if (restored) { imageDraftReady = true; refreshImageControls(); }
+            });
+          }
+        }, 5000);
+      }
+      return false;
     });
   }
 

@@ -54,6 +54,7 @@
 <script src="/vendor/katex/katex.min.js"></script>
 <script src="/vendor/katex/contrib/auto-render.min.js"></script>
 <script src="/js/api.js"></script>
+<script src="/js/answer-images.js"></script>
 <script src="/js/charts.js"></script>
 <script src="/js/math.js"></script>
 <script>
@@ -62,6 +63,8 @@
   UI.renderNav('teacher', 'exams');
 
   var exams = [];
+  var currentUser = Store.getUser();
+  var canSetFaceVerification = currentUser && currentUser.role === 0;
 
   function statusBadge(s) {
     if (s === 0) { return '<span class="badge badge-gray">草稿</span>'; }
@@ -78,7 +81,8 @@
     tb.innerHTML = exams.map(function (e, i) {
       var btns = '';
       if (e.status === 0) {
-        btns += '<button class="btn btn-sm" data-act="publish" data-id="' + e.id + '">发布</button> ';
+        btns += '<button class="btn btn-sm" data-act="publish" data-id="' + e.id + '">发布为公开练习</button> ';
+        btns += '<button class="btn btn-sm btn-ghost" data-act="publish-closed" data-id="' + e.id + '">发布为封闭考试</button> ';
       }
       if (e.status === 1) {
         btns += '<button class="btn btn-sm btn-ghost" data-act="end" data-id="' + e.id + '">结束</button> ';
@@ -89,6 +93,11 @@
         btns += '<button class="btn btn-sm btn-ghost" data-act="stats" data-id="' + e.id + '">统计</button>';
         // 人脸核验流水 + 人工放行：学生连续失败或人脸服务不可用时，教师在这里放人
         btns += ' <button class="btn btn-sm btn-ghost" data-act="face" data-id="' + e.id + '">人脸</button>';
+      }
+      if (canSetFaceVerification) {
+        btns += ' <button class="btn btn-sm btn-ghost" data-act="face-setting" data-id="' + e.id
+          + '" aria-pressed="' + e.faceVerificationRequired + '">人脸核验 · '
+          + (e.faceVerificationRequired ? '开' : '关') + '</button>';
       }
       return '<tr>'
         + '<td class="muted">' + (i + 1) + '</td>'
@@ -152,18 +161,15 @@
     function render(cfg, logs) {
       var body = document.getElementById('face-body');
       if (!body) { return; }
-      if (!cfg || !cfg.enabled) {
-        body.innerHTML = '<div class="empty">当前环境未启用人脸识别（app.face.enabled=false），'
-          + '开考不做核验，无需放行。</div>';
-        return;
-      }
+      var required = cfg && cfg.examVerificationRequired === true;
+      var policy = required ? '开考时要求人脸核验。' : '这场考试开考时无需人脸核验。';
       if (!logs || !logs.length) {
-        body.innerHTML = '<div class="empty">这场考试还没有人脸核验记录。</div>';
+        body.innerHTML = '<p class="page-sub">' + policy + '</p><div class="empty">这场考试还没有人脸核验记录。</div>';
         return;
       }
       body.innerHTML = '<p class="page-sub" style="margin:0 0 12px">'
-        + '共 ' + logs.length + ' 条记录。学生连续失败 ' + (cfg.maxRetries || 3)
-        + ' 次、或核验服务不可用时，点该行的「放行」允许其开考。</p>'
+        + policy + ' 共 ' + logs.length + ' 条记录。'
+        + (required ? '核验失败或服务不可用时，可在记录里人工放行。' : '') + '</p>'
         + '<div class="table-wrap"><table><thead><tr>'
         + '<th>时间</th><th>考生</th><th>场景</th><th>结果</th><th>相似度</th><th>说明</th><th>操作</th>'
         + '</tr></thead><tbody>'
@@ -177,7 +183,7 @@
             + '<td><span class="' + cls + '">' + UI.esc(resultText[l.result] || l.result) + '</span></td>'
             + '<td>' + (l.confidence == null ? '—' : UI.esc(String(l.confidence))) + '</td>'
             + '<td>' + UI.esc(l.detail || '') + (l.operatorId ? '（操作人 #' + l.operatorId + '）' : '') + '</td>'
-            + '<td>' + (canOverride(l)
+            + '<td>' + (required && canOverride(l)
               ? '<button class="btn btn-sm" data-face-override="' + l.userId + '">放行</button>'
               : '—') + '</td>'
             + '</tr>';
@@ -206,7 +212,7 @@
 
     function loadPanel() {
       return Promise.all([
-        API.get('/api/face/config'),
+        API.get('/api/face/config?examId=' + encodeURIComponent(id)),
         API.get('/api/face/logs?examId=' + id + '&limit=100')
       ]).then(function (res) {
         render(res[0], res[1]);
@@ -291,19 +297,31 @@
     if (act === 'stats') { openStats(id); btn.disabled = false; return; }
     if (act === 'review') { openReview(id); btn.disabled = false; return; }
     if (act === 'face') { openFacePanel(id); btn.disabled = false; return; }
+    if (act === 'face-setting') {
+      API.put('/api/exams/' + id + '/face-verification', { required: btn.getAttribute('aria-pressed') !== 'true' })
+        .then(function (exam) {
+          btn.setAttribute('aria-pressed', String(exam.faceVerificationRequired));
+          btn.textContent = '人脸核验 · ' + (exam.faceVerificationRequired ? '开' : '关');
+          UI.toast('开考人脸核验已' + (exam.faceVerificationRequired ? '开启' : '关闭'), 'success');
+        })
+        .catch(function (err) { UI.toast(err.message, 'error'); })
+        .finally(function () { btn.disabled = false; });
+      return;
+    }
 
-    var isPublish = (act === 'publish');
+    var closedExam = act === 'publish-closed';
+    var isPublish = act === 'publish' || closedExam;
     // 发布与结束都是**不可逆**的状态流转（草稿→进行中→已结束），必须二次确认。
     // 用应用自己的弹窗而不是原生 confirm()：前者的存在对自动化探测与读屏都可见，
     // 后者是浏览器画的一块、不在 DOM 里（第二轮报告 Bug 16/17 把它误判成「无确认」）。
     UI.confirm({
-      title: isPublish ? '发布考试' : '结束考试',
-      text: isPublish ? '发布后学生就能看到并开考，确定发布？' : '结束后学生不能再开考，确定结束？',
+      title: closedExam ? '发布为封闭考试' : (isPublish ? '发布为公开练习' : '结束考试'),
+      text: closedExam ? '发布后仅在考试中提供本卷作答，建议使用未公开的新题。' : isPublish ? '发布后学生可以开考，并使用试卷练习。' : '结束后学生不能再开考，确定结束？',
       okText: isPublish ? '发布' : '结束',
       danger: !isPublish
     }).then(function (ok) {
       if (!ok) { btn.disabled = false; return; }
-      API.put('/api/exams/' + id + '/' + (isPublish ? 'publish' : 'end'))
+      API.put('/api/exams/' + id + '/' + (isPublish ? 'publish?closedExam=' + closedExam : 'end'))
         .then(function () {
           UI.toast(isPublish ? '考试已发布' : '考试已结束', 'success');
           load();
@@ -374,16 +392,18 @@
 
         var rowsHtml = '';
         (r.answers || []).forEach(function (a) {
-          var cur = (a.earnedScore === null || a.earnedScore === undefined) ? 0 : a.earnedScore;
+          var cur = a.pendingReview || a.earnedScore == null ? null : a.earnedScore;
           reviewCtx.original[a.answerId] = cur;
           reviewCtx.answers[a.answerId] = cur;
+          var images = AnswerImages.render(r.recordId, a.imageIds, false);
 
           rowsHtml += '<tr>'
             + '<td><span class="badge badge-gray">' + typeName(a.type) + '</span></td>'
             + '<td>'
             + '<div class="pre-wrap">' + UI.esc(a.questionContent) + '</div>'
             + '<div style="margin-top:6px;font-size:12px">学生：'
-            + (a.studentAnswer ? UI.esc(a.studentAnswer) : '<span class="muted">未作答</span>')
+            + (a.studentAnswer ? UI.esc(a.studentAnswer) : (images ? '' : '<span class="muted">未作答</span>'))
+            + images
             + '</div>'
             + '<div class="muted" style="font-size:12px">参考：' + UI.esc(a.correctAnswer) + '</div>'
             + (a.aiReason
@@ -392,8 +412,8 @@
             + '</td>'
             + '<td>' + UI.esc(a.fullScore) + '</td>'
             + '<td>' + gradedByLabel(a) + '</td>'
-            + '<td><input type="number" class="rv-input" data-answer="' + a.answerId + '" min="0" max="'
-            + UI.esc(a.fullScore) + '" value="' + UI.esc(cur) + '"></td>'
+            + '<td><input type="number" class="rv-input" data-answer="' + a.answerId + '" min="0" step="0.01" max="'
+            + UI.esc(a.fullScore) + '" value="' + UI.esc(cur === null ? '' : cur) + '"></td>'
             + '</tr>';
         });
         // 开考了但没交卷的考生不会有作答记录（答案是交卷时才落库的），
@@ -407,7 +427,7 @@
       document.getElementById('review-body').innerHTML = html;
       Array.prototype.forEach.call(document.querySelectorAll('.rv-input'), function (inp) {
         inp.addEventListener('input', function () {
-          reviewCtx.answers[inp.getAttribute('data-answer')] = Number(inp.value);
+          reviewCtx.answers[inp.getAttribute('data-answer')] = inp.value === '' ? null : inp.valueAsNumber;
         });
       });
     }).catch(function (err) {
@@ -420,7 +440,7 @@
     var items = [];
     Object.keys(reviewCtx.answers).forEach(function (answerId) {
       var now = reviewCtx.answers[answerId];
-      if (now !== reviewCtx.original[answerId]) {
+      if (now !== null && now !== reviewCtx.original[answerId]) {
         items.push({ answerId: Number(answerId), score: now });
       }
     });

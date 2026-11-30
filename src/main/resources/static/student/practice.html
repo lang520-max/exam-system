@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>自由练习 · 在线考试系统</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
 </head>
 <body>
 <nav id="nav"></nav>
@@ -321,7 +322,7 @@
     btn.disabled = true;
     btn.textContent = '判分中…';
     round.pendingChecks++;
-    API.post('/api/practice/check', { questionId: q.id, answer: answer }, { timeoutMs: 30000 }).then(function (res) {
+    API.post('/api/practice/check', { questionId: q.id, answer: answer }, { timeoutMs: 45000 }).then(function (res) {
       if (activeRound !== round || round.finished) { return; }
       results[questionIndex] = res;
       if (idx === questionIndex) {
@@ -354,8 +355,10 @@
       head = '<span class="badge badge-success">答对了</span>';
     } else if (res.judged && res.correct === false) {
       head = '<span class="badge badge-danger">答错了</span>';
+    } else if (res.aiScore != null) {
+      head = '<span class="badge badge-info">AI 建议 ' + UI.esc(String(res.aiScore)) + ' / ' + UI.esc(String(res.aiMaxScore)) + ' 分</span>';
     } else {
-      head = '<span class="badge badge-warn">填空/简答无自动判分，请自行对照参考答案</span>';
+      head = '<span class="badge badge-warn">请自行对照参考答案</span>';
     }
     var mine = res.studentAnswer
       ? '<div class="pre-wrap" style="margin-top:6px">' + UI.esc(res.studentAnswer) + '</div>'
@@ -372,9 +375,35 @@
       + '<div><div class="muted" style="font-size:12px">正确答案</div>'
       + '<div class="ans-tag ok pre-wrap" style="margin-top:6px">' + UI.esc(res.correctAnswer || '—') + '</div></div>'
       + '</div>'
+      + (res.aiReason ? '<div class="q-analysis"><span class="ai-tag">AI 评分理由</span>' + UI.esc(res.aiReason) + '</div>' : '')
       + analysis
+      + (!res.judged && res.studentAnswer && res.aiScore == null ? '<button class="btn btn-sm btn-ghost" id="btn-ai-feedback" type="button">AI 评价</button>' : '')
       + '</div>';
     document.getElementById('feedback').style.display = '';
+    var aiButton = document.getElementById('btn-ai-feedback');
+    if (aiButton) {
+      aiButton.addEventListener('click', function () {
+        var round = activeRound, questionIndex = idx;
+        aiButton.disabled = true;
+        aiButton.textContent = 'AI 评价中…';
+        API.post('/api/practice/check', { questionId: res.questionId, answer: res.studentAnswer, requestAi: true }, { timeoutMs: 45000 })
+          .then(function (aiResult) {
+            if (activeRound !== round || round.finished || idx !== questionIndex) { return; }
+            if (aiResult.aiScore == null) {
+              aiButton.disabled = false;
+              aiButton.textContent = 'AI 评价';
+              UI.toast('AI 评价暂不可用，请自行对照答案', 'warn');
+              return;
+            }
+            renderFeedback(aiResult);
+          }).catch(function () {
+            if (activeRound !== round || round.finished || idx !== questionIndex) { return; }
+            aiButton.disabled = false;
+            aiButton.textContent = 'AI 评价';
+            UI.toast('AI 评价失败，请稍后重试', 'warn');
+          });
+      });
+    }
     // KaTeX：math.js 的 MutationObserver 会自动渲染新插入的 $...$
   }
 
@@ -409,7 +438,7 @@
       + '</div>'
       + (judged.length < answeredCount
           ? '<p class="muted" style="font-size:12.5px;margin-top:10px">有 '
-            + (answeredCount - judged.length) + ' 道填空/简答题没有自动判分，已计入「已作答」但不计入正确率。</p>'
+            + (answeredCount - judged.length) + ' 道填空/简答题不计入客观题正确率；如有 AI 建议分，请参考逐题反馈。</p>'
           : '')
       + '<p class="muted" style="font-size:12.5px;margin-top:10px">练习不计成绩，也不会出现在「我的成绩」里。</p>';
     document.getElementById('summary-card').style.display = '';

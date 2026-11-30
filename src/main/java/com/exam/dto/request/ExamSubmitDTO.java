@@ -16,4 +16,5 @@ public class ExamSubmitDTO {
 
     /** 题目ID -> 学生答案 */
     private Map<Long, String> answers;
+    private boolean preserveOmittedAnswers;
 }

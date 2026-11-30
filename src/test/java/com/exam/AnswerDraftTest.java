@@ -26,6 +26,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -77,13 +78,13 @@ class AnswerDraftTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem rule = new ExamGenerateDTO.RuleItem();
         rule.setType(QuestionType.SINGLE);
         rule.setCount(2);
-        rule.setScore(10);
+        rule.setScore(BigDecimal.TEN);
 
         ExamGenerateDTO form = new ExamGenerateDTO();
         form.setTitle("暂存测试_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(12);
+        form.setPassScore(BigDecimal.valueOf(12));
         form.setRules(List.of(rule));
 
         Exam created = examRuleService.generateExam(form, teacher.getId());
@@ -144,7 +145,7 @@ class AnswerDraftTest extends BaseIntegrationTest {
 
         ExamRecord after = recordMapper.selectById(record.getId());
         assertThat(after.getStatus()).isEqualTo(RecordStatus.GRADED);
-        assertThat(after.getScore()).as("最终答案覆盖了暂存：两题都对 = 20 分").isEqualTo(20);
+        assertThat(after.getScore()).as("最终答案覆盖了暂存：两题都对 = 20 分").isEqualByComparingTo(BigDecimal.valueOf(20));
         assertThat(rowsOf(record.getId())).hasSize(2);   // 没有因重复插入多出行
     }
 
@@ -193,7 +194,7 @@ class AnswerDraftTest extends BaseIntegrationTest {
 
     @Test
     @DisplayName("超时未交卷时，暂存的作答会被一起清掉")
-    void timeoutSweep_removesDrafts() {
+    void timeoutSweep_submitsDrafts() {
         ExamRecord record = start();
         examService.saveDraftAnswers(record.getId(), student.getId(),
                 Map.of(paper.get(0).getId(), "A"));
@@ -205,10 +206,9 @@ class AnswerDraftTest extends BaseIntegrationTest {
                 .set(ExamRecord::getStartTime, LocalDateTime.now().minusMinutes(120)));
         examService.sweepTimeoutRecords();
 
-        assertThat(recordMapper.selectById(record.getId()).getStatus()).isEqualTo(RecordStatus.TIMEOUT);
-        assertThat(rowsOf(record.getId()))
-                .as("「超时」= 学生没提交；留下暂存行会让成绩单显示他写过的内容而分数是空的")
-                .isEmpty();
+        assertThat(recordMapper.selectById(record.getId()).getAutoSubmitted()).isTrue();
+        assertThat(rowsOf(record.getId())).anyMatch(answer ->
+                answer.getQuestionId().equals(paper.get(0).getId()) && "A".equals(answer.getAnswer()));
     }
 
     @Test

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.exam.learning.persistence.LearningCatalogMapper">
+
+    <!-- 只返回「当前有启用题」的题库：空库点进去只会是空白页，不如不展示 -->
+    <select id="selectBanks" resultType="com.exam.learning.persistence.row.BankRow">
+        SELECT b.id AS id,
+               b.name AS name,
+               b.subject AS subject,
+               COUNT(q.id) AS total
+        FROM question_bank b
+        JOIN question q ON q.bank_id = b.id AND q.status = 1 AND NOT EXISTS (SELECT 1 FROM exam_restricted_question restricted WHERE restricted.question_id = q.id)
+        GROUP BY b.id, b.name, b.subject
+        HAVING COUNT(q.id) &gt; 0
+        ORDER BY b.id
+    </select>
+
+    <!--
+      知识点题量：包含 category 为空的行。
+      未分类的题可以练、也会被记录，只是不提供「空分类自评」。
+    -->
+    <select id="selectCategoryCounts" resultType="com.exam.learning.persistence.row.CategoryCountRow">
+        SELECT q.category AS category, COUNT(*) AS total
+        FROM question q
+        WHERE q.bank_id = #{bankId} AND q.status = 1 AND NOT EXISTS (SELECT 1 FROM exam_restricted_question restricted WHERE restricted.question_id = q.id)
+        GROUP BY q.category
+    </select>
+
+    <select id="selectEnabledQuestions" resultType="com.exam.learning.persistence.row.QuestionRow">
+        SELECT q.id AS id, q.bank_id AS bank_id, q.category AS category,
+               q.type AS type, q.difficulty AS difficulty
+        FROM question q
+        WHERE q.bank_id = #{bankId} AND q.status = 1 AND NOT EXISTS (SELECT 1 FROM exam_restricted_question restricted WHERE restricted.question_id = q.id)
+        ORDER BY q.id
+    </select>
+
+</mapper>

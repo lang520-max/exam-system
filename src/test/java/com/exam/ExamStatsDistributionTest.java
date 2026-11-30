@@ -11,6 +11,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -98,8 +99,8 @@ class ExamStatsDistributionTest extends BaseIntegrationTest {
         e.setTitle("统计测试卷_" + unique());
         e.setBankId(bank.getId());
         e.setDuration(60);
-        e.setTotalScore(totalScore);
-        e.setPassScore(passScore);
+        e.setTotalScore(BigDecimal.valueOf(totalScore));
+        e.setPassScore(BigDecimal.valueOf(passScore));
         e.setStatus(0);
         e.setCreatedBy(teacher.getId());
         examMapper.insert(e);
@@ -113,7 +114,7 @@ class ExamStatsDistributionTest extends BaseIntegrationTest {
         r.setUserId(who.getId());
         r.setStartTime(LocalDateTime.now().minusMinutes(30));
         r.setEndTime(score == null ? null : LocalDateTime.now());
-        r.setScore(score);
+        r.setScore(score == null ? null : BigDecimal.valueOf(score));
         r.setStatus(status);
         recordMapper.insert(r);
     }

@@ -6,6 +6,7 @@ import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -51,7 +52,7 @@ public interface StudentAnswerMapper extends BaseMapper<StudentAnswer> {
     @Update("UPDATE student_answer SET score = #{score}, is_correct = #{isCorrect}, " +
             "graded_by = #{gradedBy}, reviewed_at = CURRENT_TIMESTAMP WHERE id = #{id}")
     int updateScore(@Param("id") Long id,
-                    @Param("score") Integer score,
+                    @Param("score") BigDecimal score,
                     @Param("isCorrect") Integer isCorrect,
                     @Param("gradedBy") String gradedBy);
 
@@ -65,7 +66,7 @@ public interface StudentAnswerMapper extends BaseMapper<StudentAnswer> {
             "graded_by = 'AI', ai_reason = #{reason}, ai_model = #{model}, " +
             "reviewed_at = CURRENT_TIMESTAMP WHERE id = #{id}")
     int updateAiScore(@Param("id") Long id,
-                      @Param("score") Integer score,
+                      @Param("score") BigDecimal score,
                       @Param("isCorrect") Integer isCorrect,
                       @Param("reason") String reason,
                       @Param("model") String model);
@@ -80,7 +81,7 @@ public interface StudentAnswerMapper extends BaseMapper<StudentAnswer> {
             "graded_by = 'TEACHER', reviewed_by = #{reviewedBy}, reviewed_at = CURRENT_TIMESTAMP " +
             "WHERE id = #{id}")
     int updateTeacherScore(@Param("id") Long id,
-                           @Param("score") Integer score,
+                           @Param("score") BigDecimal score,
                            @Param("isCorrect") Integer isCorrect,
                            @Param("reviewedBy") Long reviewedBy);
 
@@ -109,9 +110,12 @@ public interface StudentAnswerMapper extends BaseMapper<StudentAnswer> {
     @Select("SELECT COUNT(*) FROM student_answer WHERE record_id = #{recordId} AND graded_by IS NULL")
     int countPendingByRecordId(@Param("recordId") Long recordId);
 
+    @Update("UPDATE student_answer SET ai_attempts = ai_attempts + 1 WHERE id = #{id} AND graded_by IS NULL AND ai_attempts < 3")
+    int reserveAiAttempt(@Param("id") Long id);
+
     /**
      * 汇总得分
      */
     @Select("SELECT COALESCE(SUM(score), 0) FROM student_answer WHERE record_id = #{recordId}")
-    int sumScoreByRecordId(@Param("recordId") Long recordId);
+    BigDecimal sumScoreByRecordId(@Param("recordId") Long recordId);
 }

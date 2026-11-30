@@ -25,6 +25,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -70,13 +71,13 @@ class ExamWindowAndStateMachineTest extends BaseIntegrationTest {
         ExamGenerateDTO.RuleItem rule = new ExamGenerateDTO.RuleItem();
         rule.setType(QuestionType.SINGLE);
         rule.setCount(1);
-        rule.setScore(10);
+        rule.setScore(BigDecimal.TEN);
 
         ExamGenerateDTO form = new ExamGenerateDTO();
         form.setTitle("窗测试_" + unique());
         form.setBankId(bank.getId());
         form.setDuration(30);
-        form.setPassScore(6);
+        form.setPassScore(BigDecimal.valueOf(6));
         form.setRules(List.of(rule));
 
         return examRuleService.generateExam(form, teacher.getId());   // 草稿
@@ -198,7 +199,7 @@ class ExamWindowAndStateMachineTest extends BaseIntegrationTest {
 
         ExamReviewDTO.Item item = new ExamReviewDTO.Item();
         item.setAnswerId(answerId);
-        item.setScore(0);
+        item.setScore(BigDecimal.ZERO);
         ExamReviewDTO form = new ExamReviewDTO();
         form.setItems(List.of(item));
 
