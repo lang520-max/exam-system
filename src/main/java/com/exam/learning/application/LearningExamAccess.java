@@ -73,7 +73,7 @@ public class LearningExamAccess {
     }
 
     private boolean readable(JwtUser user, Exam exam) {
-        if (user == null || Boolean.TRUE.equals(exam.getClosedExam())) {
+        if (user == null || Boolean.TRUE.equals(exam.getClosedExam()) || hasRetiredQuestion(exam)) {
             return false;
         }
         if (user.isAdmin()) {
@@ -85,6 +85,21 @@ public class LearningExamAccess {
         // 草稿：只有创建者本人（教师）能看到
         return user.isTeacher() && exam.getCreatedBy() != null
                 && exam.getCreatedBy().equals(user.getId());
+    }
+
+    private boolean hasRetiredQuestion(Exam exam) {
+        if (!Integer.valueOf(2).equals(exam.getStatus()) || exam.getQuestionSnapshot() == null) {
+            return false;
+        }
+        try {
+            for (JsonNode item : objectMapper.readTree(exam.getQuestionSnapshot())) {
+                if (item.path("question").path("status").asInt(-1) == 0) { return true; }
+            }
+        } catch (com.fasterxml.jackson.core.JsonProcessingException failure) {
+            log.warn("已结束试卷快照无法读取 examId={}", exam.getId());
+            return true;
+        }
+        return false;
     }
 
     private int questionCount(String snapshotJson) {

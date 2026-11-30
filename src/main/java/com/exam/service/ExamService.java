@@ -639,6 +639,17 @@ public class ExamService {
                 : questionMapper.selectBatchIds(new ArrayList<>(questionIds)).stream()
                         .collect(Collectors.toMap(Question::getId, q -> q, (a, b) -> a)));
         Map<Long, List<Long>> images = answerImages.imagesByQuestion(recordId);
+        boolean canUseAi = recordId > gradingEngine.aiAfterRecordId() && gradingEngine.canGradeWithAi();
+        boolean waitingForGrading = answers.stream().anyMatch(answer -> {
+            Question question = questionMap.get(answer.getQuestionId());
+            return answer.getGradedBy() == null && question != null
+                    && (QuestionType.isObjective(question.getType()) ||
+                        (canUseAi && (answer.getAiAttempts() == null || answer.getAiAttempts() < 3)
+                         && question.getAnswer() != null && !question.getAnswer().isBlank()));
+        });
+        vo.setGradingState(record.getStatus() == GRADED ? "GRADED"
+                : record.getStatus() == TIMEOUT ? "TIMEOUT"
+                : waitingForGrading ? "GRADING" : "REVIEW");
         for (StudentAnswer sa : answers) {
             Question q = questionMap.get(sa.getQuestionId());
             if (q != null) {

@@ -42,6 +42,7 @@ public class StudentAnswer {
 
     /** AI 评分所用模型 */
     private String aiModel;
+    private Integer aiAttempts;
 
     /** 人工复核人（仅 TEACHER 评分时写入） */
     private Long reviewedBy;

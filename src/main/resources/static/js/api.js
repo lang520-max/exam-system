@@ -75,7 +75,11 @@
    *   （登录/注册接口专用 —— 那里的 401 就是「口令不对」）。
    */
   var refreshing = null;
-  function renewSession(previousToken) {
+  function renewSession(previousToken, requestUser) {
+    var user = Store.getUser();
+    if (!user || user.userId !== requestUser) {
+      return Promise.reject(new ApiError(401, '登录账号已变化，请重新打开页面'));
+    }
     var refresh = Store.getRefresh();
     if (!refresh) { return Promise.reject(new ApiError(401, '登录已过期，请重新登录')); }
     var token = Store.getToken();
@@ -107,6 +111,7 @@
     }
     var token = Store.getToken();
     if (token) { headers['Authorization'] = 'Bearer ' + token; }
+    var requestUser = (Store.getUser() || {}).userId;
 
     var timeoutMs = Number(opts.timeoutMs);
     var controller = (timeoutMs > 0 && global.AbortController)
@@ -122,7 +127,10 @@
     var responsePromise = fetch(buildUrl(path), fetchOptions).then(function (res) {
       if (res.status === 401) {
         if (opts.redirectOn401 !== false && !opts.retried) {
-          return renewSession(token).then(function () {
+          return renewSession(token, requestUser).then(function () {
+            if ((Store.getUser() || {}).userId !== requestUser) {
+              throw new ApiError(401, '登录账号已变化，请重新打开页面');
+            }
             if (controller && controller.signal.aborted) {
               throw new ApiError('TIMEOUT', '请求超时，请重试');
             }

@@ -199,7 +199,8 @@
   var detailVersion = 0;
 
   function followGrade(recordId, version, attempts) {
-    if (!currentResult || !currentResult.pendingReviewCount || attempts <= 0) { return; }
+    if (!currentResult || currentResult.gradingState === 'REVIEW' ||
+        !currentResult.pendingReviewCount || attempts <= 0) { return; }
     setTimeout(function () {
       if (version !== detailVersion) { return; }
       API.get('/api/exams/records/' + recordId + '/result').then(function (res) {
@@ -307,6 +308,7 @@
       + (finalGrade && res.passed === true ? '<span class="text-ok">及格</span>'
         : finalGrade && res.passed === false ? '<span class="text-danger">未及格</span>'
         : res.status === 3 ? '<span class="text-warn">超时未交卷</span>'
+        : res.gradingState === 'REVIEW' ? '<span class="text-warn">待教师复核</span>'
         : '<span class="text-warn">成绩待定</span>')
       + '</div>'
       + (res.autoSubmitted ? '<div class="muted">系统到时自动交卷</div>' : '')

@@ -24,6 +24,7 @@ public class ExamResultVO {
     private Integer totalCount;
     /** 尚未评分的题数（主观题且 AI 未启用或调用失败） */
     private Integer pendingReviewCount;
+    private String gradingState;
     private Boolean passed;
     private Boolean autoSubmitted;
     private Integer status;
