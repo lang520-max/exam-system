@@ -1,0 +1,420 @@
+{
+  "bank": {
+    "name": "四川专升本新编专项题库｜大学英语",
+    "subject": "大学英语",
+    "description": "原创专项练习题库。"
+  },
+  "exams": [
+    {
+      "title": "四川专升本｜第 5 批｜大学英语｜阅读与语言运用混合验收",
+      "duration": 55,
+      "paperType": "专项训练",
+      "description": "题号 E261–E290，供专项训练。",
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E261] The book on the shelf belongs to my sister. The one on the desk is _____.",
+          "answer": "D",
+          "analysis": "mine 独立作表语，相当于 my book。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "myself",
+            "B": "me",
+            "C": "my",
+            "D": "mine"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E262] We reached the top of the hill _____ sunset and watched the sky turn red.",
+          "answer": "A",
+          "analysis": "before sunset 表示日落之前。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "before",
+            "B": "between",
+            "C": "among",
+            "D": "into"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E263] Sarah asked me where _____ the day before.",
+          "answer": "A",
+          "analysis": "宾语从句用陈述语序，购买早于过去的询问。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "I had bought the pen",
+            "B": "had I bought the pen",
+            "C": "I will buy the pen",
+            "D": "do I buy the pen"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E264] The program _____ on this computer, so you can use it now.",
+          "answer": "D",
+          "analysis": "program 是安装的承受者，且安装结果与现在有关。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "has installed itself yesterday",
+            "B": "was installing this computer",
+            "C": "will install tomorrow",
+            "D": "has been installed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E265] I remember _____ the email, but I cannot find a copy of it now.",
+          "answer": "A",
+          "analysis": "remember doing 意为记得做过某事。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "sending",
+            "B": "to sending",
+            "C": "send",
+            "D": "to sent"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E266] There are several people here, none of _____ have used this tool before.",
+          "answer": "D",
+          "analysis": "none of whom 引导非限制性定语从句，指人。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "which",
+            "B": "who",
+            "C": "whose tools",
+            "D": "whom"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E267] The news was so _____ that we asked the speaker to say it again.",
+          "answer": "A",
+          "analysis": "消息本身令人惊讶，用 surprising 作表语。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "surprising",
+            "B": "surprisingly",
+            "C": "surprise",
+            "D": "surprised"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E268] Could you _____ an eye on my bag while I buy a ticket?",
+          "answer": "A",
+          "analysis": "keep an eye on 意为照看或留意。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "keep",
+            "B": "make",
+            "C": "turn",
+            "D": "give"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · Fresh Fruit at Closing Time\n\nA fruit shop used to throw away produce that still tasted good but was too soft to sell the following morning. A nearby cooking group offered to collect it, but the shop often had little left on the days when the group met. To make the arrangement work, the shop began posting a short message forty-five minutes before closing, saying what was available. The cooking group replied only if a member could pick it up. On other days the shop sold mixed bags at a lower price during its final half hour. Now more fruit is used, although the owner still checks each piece to make sure it is safe.\n\n[E269] What problem did the shop first have with the cooking group?",
+          "answer": "B",
+          "analysis": "原方案受开会日期与剩余量不匹配影响。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The group would only buy fruit at full price.",
+            "B": "There was often little fruit left on the group's meeting days.",
+            "C": "The shop had to close before noon.",
+            "D": "The group had no interest in fruit."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 1 · Fresh Fruit at Closing Time\n\nA fruit shop used to throw away produce that still tasted good but was too soft to sell the following morning. A nearby cooking group offered to collect it, but the shop often had little left on the days when the group met. To make the arrangement work, the shop began posting a short message forty-five minutes before closing, saying what was available. The cooking group replied only if a member could pick it up. On other days the shop sold mixed bags at a lower price during its final half hour. Now more fruit is used, although the owner still checks each piece to make sure it is safe.\n\n[E270] What does the shop do before closing now?",
+          "answer": "D",
+          "analysis": "店铺提前发消息，组员有空才回复领取。",
+          "category": "阅读理解",
+          "options": {
+            "A": "It closes without telling anyone how much fruit remains.",
+            "B": "It buys new fruit to fill the mixed bags.",
+            "C": "It brings all the fruit to the group's meeting room.",
+            "D": "It announces what is available so the group can decide whether to collect it."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 1 · Fresh Fruit at Closing Time\n\nA fruit shop used to throw away produce that still tasted good but was too soft to sell the following morning. A nearby cooking group offered to collect it, but the shop often had little left on the days when the group met. To make the arrangement work, the shop began posting a short message forty-five minutes before closing, saying what was available. The cooking group replied only if a member could pick it up. On other days the shop sold mixed bags at a lower price during its final half hour. Now more fruit is used, although the owner still checks each piece to make sure it is safe.\n\n[E271] What can be inferred about the mixed bags?",
+          "answer": "B",
+          "analysis": "On other days 引出用打折混合袋处理剩余水果。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They are made before the shop checks whether fruit is safe.",
+            "B": "They provide an alternative way to use fruit when nobody from the group can collect it.",
+            "C": "They are available only to group members who paid full price.",
+            "D": "They have replaced every sale at the shop."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 2 · The First Day on the Job\n\nWhen Amir started work at a small company, he received a list of passwords, opening hours and phone numbers. He still did not know whom to ask when a customer needed to change an order. His manager introduced a different welcome plan for the next new worker. The worker spent the first hour watching a colleague handle a real order. After lunch the worker was given a sample order and asked to practise a change with a colleague nearby. The manager kept the written list for later reference, but moved most of the detailed rules into short notes the worker could read when needed.\n\n[E272] What information did the original list include?",
+          "answer": "A",
+          "analysis": "原文列出 passwords, opening hours and phone numbers。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Opening hours and phone numbers.",
+            "B": "A video of a colleague at work.",
+            "C": "Details about every customer.",
+            "D": "Sample orders and their changes."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · The First Day on the Job\n\nWhen Amir started work at a small company, he received a list of passwords, opening hours and phone numbers. He still did not know whom to ask when a customer needed to change an order. His manager introduced a different welcome plan for the next new worker. The worker spent the first hour watching a colleague handle a real order. After lunch the worker was given a sample order and asked to practise a change with a colleague nearby. The manager kept the written list for later reference, but moved most of the detailed rules into short notes the worker could read when needed.\n\n[E273] What did the new worker do after lunch?",
+          "answer": "D",
+          "analysis": "文中 after lunch 直接引出模拟改订单。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Handled all customer complaints without any support.",
+            "B": "Watched an hour-long video alone.",
+            "C": "Started writing passwords for everyone.",
+            "D": "Practised changing a sample order."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · The First Day on the Job\n\nWhen Amir started work at a small company, he received a list of passwords, opening hours and phone numbers. He still did not know whom to ask when a customer needed to change an order. His manager introduced a different welcome plan for the next new worker. The worker spent the first hour watching a colleague handle a real order. After lunch the worker was given a sample order and asked to practise a change with a colleague nearby. The manager kept the written list for later reference, but moved most of the detailed rules into short notes the worker could read when needed.\n\n[E274] What changed about the written information?",
+          "answer": "D",
+          "analysis": "最后一句说保留原清单，将多数细则转为按需查阅短注。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The list was given only to customers.",
+            "B": "Phone numbers were added for the first time.",
+            "C": "All written information was removed.",
+            "D": "Most detailed rules became short notes for use when needed."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze A · A Shared Umbrella\n\nIt started raining just as Tina left the library. She had no umbrella and was about to run when a classmate [1] to share his. They walked to the bus stop [2] and talked about their exams. At the stop, Tina learned that he took a different bus and would need his umbrella for the rest of the [3]. She thanked him and boarded her bus. A week later, she saw another student waiting outside in the rain. This time, she had brought an umbrella and could [4] the same help.\n\n[E275] Choose the word for [1].",
+          "answer": "D",
+          "analysis": "offer to do 表示主动提出做某事。",
+          "category": "完形填空",
+          "options": {
+            "A": "forgot",
+            "B": "waited",
+            "C": "stopped",
+            "D": "offered"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze A · A Shared Umbrella\n\nIt started raining just as Tina left the library. She had no umbrella and was about to run when a classmate [1] to share his. They walked to the bus stop [2] and talked about their exams. At the stop, Tina learned that he took a different bus and would need his umbrella for the rest of the [3]. She thanked him and boarded her bus. A week later, she saw another student waiting outside in the rain. This time, she had brought an umbrella and could [4] the same help.\n\n[E276] Choose the word for [2].",
+          "answer": "D",
+          "analysis": "两人共用一把伞走到车站，用 together。",
+          "category": "完形填空",
+          "options": {
+            "A": "later than",
+            "B": "again alone",
+            "C": "apart",
+            "D": "together"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze A · A Shared Umbrella\n\nIt started raining just as Tina left the library. She had no umbrella and was about to run when a classmate [1] to share his. They walked to the bus stop [2] and talked about their exams. At the stop, Tina learned that he took a different bus and would need his umbrella for the rest of the [3]. She thanked him and boarded her bus. A week later, she saw another student waiting outside in the rain. This time, she had brought an umbrella and could [4] the same help.\n\n[E277] Choose the word for [3].",
+          "answer": "A",
+          "analysis": "还要继续不同的行程，因此需要带伞。",
+          "category": "完形填空",
+          "options": {
+            "A": "journey",
+            "B": "subject",
+            "C": "lesson",
+            "D": "raincoat"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze A · A Shared Umbrella\n\nIt started raining just as Tina left the library. She had no umbrella and was about to run when a classmate [1] to share his. They walked to the bus stop [2] and talked about their exams. At the stop, Tina learned that he took a different bus and would need his umbrella for the rest of the [3]. She thanked him and boarded her bus. A week later, she saw another student waiting outside in the rain. This time, she had brought an umbrella and could [4] the same help.\n\n[E278] Choose the word for [4].",
+          "answer": "D",
+          "analysis": "她带了伞，可以给别人提供同样的帮助。",
+          "category": "完形填空",
+          "options": {
+            "A": "refuse",
+            "B": "avoid",
+            "C": "change",
+            "D": "provide"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze B · A Shorter Guide\n\nOur science club used to hand out a long guide before each activity. Many visitors [1] it in their bags and started before reading it. After a few people missed an important step, we made a shorter version. We put the three most important instructions [2] the top and drew a simple picture beside each one. We also asked a first-time visitor to [3] the new guide while a club member watched. She showed us one sentence that was still [4], so we changed it before printing more copies.\n\n[E279] Choose the word for [1].",
+          "answer": "B",
+          "analysis": "put it in their bags 表示把指南装进包里。",
+          "category": "完形填空",
+          "options": {
+            "A": "built",
+            "B": "put",
+            "C": "sang",
+            "D": "drew"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze B · A Shorter Guide\n\nOur science club used to hand out a long guide before each activity. Many visitors [1] it in their bags and started before reading it. After a few people missed an important step, we made a shorter version. We put the three most important instructions [2] the top and drew a simple picture beside each one. We also asked a first-time visitor to [3] the new guide while a club member watched. She showed us one sentence that was still [4], so we changed it before printing more copies.\n\n[E280] Choose the word for [2].",
+          "answer": "A",
+          "analysis": "at the top 表示在顶部。",
+          "category": "完形填空",
+          "options": {
+            "A": "at",
+            "B": "against",
+            "C": "between",
+            "D": "through"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze B · A Shorter Guide\n\nOur science club used to hand out a long guide before each activity. Many visitors [1] it in their bags and started before reading it. After a few people missed an important step, we made a shorter version. We put the three most important instructions [2] the top and drew a simple picture beside each one. We also asked a first-time visitor to [3] the new guide while a club member watched. She showed us one sentence that was still [4], so we changed it before printing more copies.\n\n[E281] Choose the word for [3].",
+          "answer": "D",
+          "analysis": "俱乐部请新访客实际试用手册，以看看是否读得懂。",
+          "category": "完形填空",
+          "options": {
+            "A": "sell",
+            "B": "replace",
+            "C": "throw",
+            "D": "try"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze B · A Shorter Guide\n\nOur science club used to hand out a long guide before each activity. Many visitors [1] it in their bags and started before reading it. After a few people missed an important step, we made a shorter version. We put the three most important instructions [2] the top and drew a simple picture beside each one. We also asked a first-time visitor to [3] the new guide while a club member watched. She showed us one sentence that was still [4], so we changed it before printing more copies.\n\n[E282] Choose the word for [4].",
+          "answer": "B",
+          "analysis": "试用者指出有一句仍不清楚，随后改写。",
+          "category": "完形填空",
+          "options": {
+            "A": "awake",
+            "B": "unclear",
+            "C": "finished",
+            "D": "friendly"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "Error correction · A Visit to the Farm\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Our teacher took we to a farm last Tuesday.\n[2] The farmer showed us how growing vegetables in winter.\n[3] We were surprised because the fruits looked so freshly.\n\n[E283] Correct sentence [1].",
+          "answer": "Our teacher took us to a farm last Tuesday.",
+          "analysis": "代词作 took 的宾语，用宾格 us。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "Error correction · A Visit to the Farm\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Our teacher took we to a farm last Tuesday.\n[2] The farmer showed us how growing vegetables in winter.\n[3] We were surprised because the fruits looked so freshly.\n\n[E284] Correct sentence [2].",
+          "answer": "The farmer showed us how to grow vegetables in winter.",
+          "analysis": "结构为 how to do sth.。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "Error correction · A Visit to the Farm\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Our teacher took we to a farm last Tuesday.\n[2] The farmer showed us how growing vegetables in winter.\n[3] We were surprised because the fruits looked so freshly.\n\n[E285] Correct sentence [3].",
+          "answer": "We were surprised because the fruits looked so fresh.",
+          "analysis": "look 作系动词，fresh 作表语，so 修饰形容词。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E286] Translate into Chinese: The report includes several suggestions that could save both time and money.",
+          "answer": "这份报告包含几条可以节省时间和金钱的建议。",
+          "analysis": "that 引导修饰 suggestions 的定语从句；both... and... 表示两者都。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E287] Translate into Chinese: You will have more choices if you book a seat at least two days in advance.",
+          "answer": "如果你至少提前两天订座，就会有更多选择。",
+          "analysis": "at least 表示至少，in advance 表示提前。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E288] 译成英语：这个箱子太重了，我一个人搬不动。",
+          "answer": "This box is too heavy for me to carry on my own.",
+          "analysis": "可使用 too...for sb. to...；on my own 表独自。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E289] 译成英语：等我们核对完名单，就给每位参与者发一封邮件。",
+          "answer": "When we finish checking the list, we will send an email to each participant.",
+          "analysis": "时间状语从句用一般现在时表将来；finish doing 与 send ... to ...。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 15,
+          "content": "[E290] Write at least 100 words about a change that would improve one place on your campus. Describe the current problem, propose a practical change and explain how you would check whether it helped.",
+          "answer": "The waiting area outside our computer rooms needs a simple improvement. Between classes many students stand near the stairs because there are few seats and no clear line for entering the rooms. This can cause delays for people who are leaving. I suggest adding a bench against one wall and marking a short waiting line on the floor. The signs should remind students to let others out before going in. To see whether the change helps, staff could compare how long it takes one class to leave and another to enter during the week before and after the change. They could also ask students whether the entrance feels less crowded.",
+          "analysis": "具体说明现状、改进方法和可核验的指标或反馈；正文至少 100 词。 参考范文正文 110 词。",
+          "category": "短文写作"
+        }
+      ],
+      "passScore": 57
+    }
+  ]
+}

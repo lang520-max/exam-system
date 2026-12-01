@@ -1,0 +1,444 @@
+{
+  "bank": {
+    "name": "四川专升本新编专项题库｜大学英语",
+    "subject": "大学英语",
+    "description": "原创专项练习题库。"
+  },
+  "exams": [
+    {
+      "title": "四川专升本｜第 3 批｜大学英语｜动词类型与搭配",
+      "duration": 35,
+      "paperType": "专项训练",
+      "description": "题号 E201–E230，供专项训练。",
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E201] After two hours on the bus, the children felt _____.",
+          "answer": "A",
+          "analysis": "feel 在此为系动词，tired 作表语。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "tired",
+            "B": "tiredly",
+            "C": "tire",
+            "D": "tiring the bus"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E202] The music sounds _____ from the back of the hall.",
+          "answer": "A",
+          "analysis": "sound 作系动词，形容词 clear 描述声音听起来怎样。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "clear",
+            "B": "clarity",
+            "C": "clearness",
+            "D": "clearly"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E203] The boy listened _____ to the instructions before touching the machine.",
+          "answer": "A",
+          "analysis": "listen 是行为动词，用副词修饰动作。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "carefully",
+            "B": "care",
+            "C": "careful",
+            "D": "carefulness"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E204] Leaves often turn _____ in autumn.",
+          "answer": "C",
+          "analysis": "turn 表示变成某种状态，后接形容词。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "more yellowly",
+            "B": "yellowness",
+            "C": "yellow",
+            "D": "yellowly"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E205] Please stay _____ until the bus comes to a stop.",
+          "answer": "A",
+          "analysis": "stay 可表示保持某状态，seated 作表语。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "seated",
+            "B": "seating yourself twice",
+            "C": "seat",
+            "D": "seat belt"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E206] The room _____ warmer after we shut the window.",
+          "answer": "A",
+          "analysis": "become 在此表示变得，接形容词比较级。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "became",
+            "B": "believed",
+            "C": "arrived",
+            "D": "listened"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E207] A safe route may _____ longer on the map, but it can save time in heavy rain.",
+          "answer": "B",
+          "analysis": "look 在此作系动词，意为看起来；后三项是不同的动词搭配。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "look for",
+            "B": "look",
+            "C": "look at",
+            "D": "look up"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E208] At first the plan _____ practical, although a later test showed several problems.",
+          "answer": "C",
+          "analysis": "seem 可直接接形容词作表语。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "looked at",
+            "B": "listened",
+            "C": "seemed",
+            "D": "seemed to"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E209] Excuse me, _____ this bus stop near the sports center?",
+          "answer": "C",
+          "analysis": "实义动词 stop 的一般现在时第三人称疑问句用 does＋原形。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "will be",
+            "B": "has",
+            "C": "does",
+            "D": "is"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E210] _____ you receive a message from the school yesterday?",
+          "answer": "A",
+          "analysis": "yesterday 与一般过去时助动词 did 搭配。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "Did",
+            "B": "Are",
+            "C": "Have",
+            "D": "Do"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E211] The members _____ not seen the latest version yet.",
+          "answer": "C",
+          "analysis": "seen 为过去分词，yet 在此与现在完成时搭配。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "do",
+            "B": "are",
+            "C": "have",
+            "D": "were"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E212] _____ the students working in the hall now?",
+          "answer": "D",
+          "analysis": "现在进行时须用 be＋现在分词，疑问句将 are 前置。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "Will be",
+            "B": "Do",
+            "C": "Have",
+            "D": "Are"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E213] Why _____ the meeting cancelled yesterday?",
+          "answer": "C",
+          "analysis": "会议是取消动作的承受者，yesterday 提示一般过去时被动。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "did",
+            "B": "does",
+            "C": "was",
+            "D": "has"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E214] Mia does not _____ any special software to open the file.",
+          "answer": "B",
+          "analysis": "助动词 does 后的实义动词用原形。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "needs",
+            "B": "need",
+            "C": "needed",
+            "D": "needing"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E215] Visitors _____ touch the photographs. The notice says this is forbidden.",
+          "answer": "B",
+          "analysis": "forbidden 表示严格禁止，must not 表示禁止做某事。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "didn't need to",
+            "B": "must not",
+            "C": "might not",
+            "D": "don't have to"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E216] You _____ bring your own pen. We have enough for everyone.",
+          "answer": "A",
+          "analysis": "会提供足够的笔，因此是没有必要自带。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "don't have to",
+            "B": "couldn't have",
+            "C": "must not",
+            "D": "wouldn't"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E217] _____ you please speak a little more slowly?",
+          "answer": "C",
+          "analysis": "Could you please...? 用于礼貌请求。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "Must",
+            "B": "Needn't",
+            "C": "Could",
+            "D": "Shall I"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E218] The shop _____ be closed now. The opening hours on the door say it closes at six, and it is already seven.",
+          "answer": "B",
+          "analysis": "should 表示根据时间表的合理推测。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "would better",
+            "B": "should",
+            "C": "used to",
+            "D": "needn't"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E219] I can't find Mei. She _____ be in the computer room, but I am not certain.",
+          "answer": "C",
+          "analysis": "not certain 表明可能性的推测，用 might。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "must",
+            "B": "ought",
+            "C": "might",
+            "D": "needn't"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E220] This room is for staff only. Students _____ use it without permission.",
+          "answer": "C",
+          "analysis": "staff only 和 without permission 说明未获许可禁止使用。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "may always",
+            "B": "could have",
+            "C": "mustn't",
+            "D": "needn't"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E221] You should _____ the form before sending it to the office.",
+          "answer": "D",
+          "analysis": "情态动词 should 后用动词原形。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "checked",
+            "B": "checking",
+            "C": "checks",
+            "D": "check"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E222] The two volunteers _____ lift the table by themselves yesterday, so another person helped them.",
+          "answer": "B",
+          "analysis": "过去的特定场景中表示两人无法完成，用 couldn't。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "mustn't",
+            "B": "couldn't",
+            "C": "don't have to",
+            "D": "needn't"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E223] The office door is locked. You _____ have left your bag inside if you last saw it before coming here, but we should also check the hall.",
+          "answer": "A",
+          "analysis": "might have done 表示对过去情况不确定的推测。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "might",
+            "B": "mustn't",
+            "C": "should always",
+            "D": "needn't"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E224] The instruction is to call us when you _____ the station.",
+          "answer": "B",
+          "analysis": "reach 是及物动词，直接接地点，不加 to。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "get the station",
+            "B": "reach",
+            "C": "reach to",
+            "D": "arrive to"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E225] We _____ the new plan at our meeting this morning.",
+          "answer": "A",
+          "analysis": "discuss 是及物动词，直接接讨论对象。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "discussed",
+            "B": "listened the new plan",
+            "C": "discussed about",
+            "D": "looked the new plan"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E226] The tutor _____ a useful tip with the students after class.",
+          "answer": "B",
+          "analysis": "share sth. with sb. 是“与某人分享某物”。",
+          "category": "动词类型与搭配",
+          "options": {
+            "A": "explained about",
+            "B": "shared",
+            "C": "said to",
+            "D": "provided to"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "[E227] 把下列句子改成一般疑问句，保留原时态：Tom checks the records every Friday.",
+          "answer": "Does Tom check the records every Friday?",
+          "analysis": "用 does 前置，checks 恢复为原形 check。",
+          "category": "动词类型与搭配"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E228] 只改一个词：The bread tastes wonderfully after we warm it up.",
+          "answer": "The bread tastes wonderful after we warm it up.",
+          "analysis": "taste 为系动词，wonderful 作表语。",
+          "category": "动词类型与搭配"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E229] 译成英语：你不必现在回复，但必须最迟周四确认。",
+          "answer": "You don't have to reply now, but you must confirm by Thursday.",
+          "analysis": "不必用 don't have to；必须用 must；by Thursday 表示最迟周四。",
+          "category": "动词类型与搭配"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E230] 译成英语：她现在可能正在检查设备。",
+          "answer": "She may be checking the equipment now.",
+          "analysis": "may 或 might 表可能，be checking 表示正在做；equipment 不可数。",
+          "category": "动词类型与搭配"
+        }
+      ],
+      "passScore": 44
+    }
+  ]
+}

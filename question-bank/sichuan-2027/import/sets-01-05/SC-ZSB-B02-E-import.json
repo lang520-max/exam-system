@@ -1,0 +1,1494 @@
+{
+  "bank": {
+    "name": "四川专升本新编专项题库｜大学英语",
+    "subject": "大学英语",
+    "description": "原创专项练习题库。"
+  },
+  "exams": [
+    {
+      "title": "四川专升本｜第 2 批｜大学英语｜补全对话与词汇语法",
+      "description": "专项练习 E101–E144，共 44 道，计分和时长可按训练需要调整。",
+      "duration": 45,
+      "passScore": 53,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue A\n\nA: Good morning. I'd like to sign up for the weekend photography walk.\nB: [1] The morning group is full, but there are places in the afternoon.\nA: The afternoon is fine. [2]\nB: At the south gate, a little before two.\nA: [3]\nB: A phone is enough. We will practise choosing the right angle, rather than using special equipment.\nA: [4]\nB: No, we'll meet again next Saturday if it rains heavily.\n\n[E101] Choose the line for [1].",
+          "answer": "C",
+          "analysis": "后面分别说明上午组和下午组的空位情况。",
+          "category": "补全对话",
+          "options": {
+            "A": "The walk ended yesterday.",
+            "B": "The south gate is closed all week.",
+            "C": "There are two groups that day.",
+            "D": "Here's the camera you left."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue A\n\nA: Good morning. I'd like to sign up for the weekend photography walk.\nB: [1] The morning group is full, but there are places in the afternoon.\nA: The afternoon is fine. [2]\nB: At the south gate, a little before two.\nA: [3]\nB: A phone is enough. We will practise choosing the right angle, rather than using special equipment.\nA: [4]\nB: No, we'll meet again next Saturday if it rains heavily.\n\n[E102] Choose the line for [2].",
+          "answer": "D",
+          "analysis": "回答同时给出地点和时间。",
+          "category": "补全对话",
+          "options": {
+            "A": "Which photo won first prize?",
+            "B": "How did the first group do last week?",
+            "C": "When can I see the photos online?",
+            "D": "Where and when should I meet the group?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue A\n\nA: Good morning. I'd like to sign up for the weekend photography walk.\nB: [1] The morning group is full, but there are places in the afternoon.\nA: The afternoon is fine. [2]\nB: At the south gate, a little before two.\nA: [3]\nB: A phone is enough. We will practise choosing the right angle, rather than using special equipment.\nA: [4]\nB: No, we'll meet again next Saturday if it rains heavily.\n\n[E103] Choose the line for [3].",
+          "answer": "A",
+          "analysis": "A phone is enough 回应是否必须带相机。",
+          "category": "补全对话",
+          "options": {
+            "A": "Do I need to bring a camera?",
+            "B": "Will you be giving out the photos today?",
+            "C": "Is the south gate near a river?",
+            "D": "Could you send me your address again?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Dialogue A\n\nA: Good morning. I'd like to sign up for the weekend photography walk.\nB: [1] The morning group is full, but there are places in the afternoon.\nA: The afternoon is fine. [2]\nB: At the south gate, a little before two.\nA: [3]\nB: A phone is enough. We will practise choosing the right angle, rather than using special equipment.\nA: [4]\nB: No, we'll meet again next Saturday if it rains heavily.\n\n[E104] Choose the line for [4].",
+          "answer": "D",
+          "analysis": "答句说遇大雨改到下个周六，回应是否照常。",
+          "category": "补全对话",
+          "options": {
+            "A": "Could I borrow a phone at the gate?",
+            "B": "Will there be a short break during the walk?",
+            "C": "Could I ask someone to show me the best angle?",
+            "D": "Will you still go out if there is heavy rain?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue B\n\nA: Hello, this is Lee from Room 302. [1]\nB: I'll make a note of it. When did the noise start?\nA: [2]\nB: I see. May our staff enter the room while you are out?\nA: [3]\nB: Certainly. I'll ask them to come after five.\nA: That works. [4]\nB: No, you can leave the key with me when you get back.\n\n[E105] Choose the line for [1].",
+          "answer": "B",
+          "analysis": "对方明确追问异响开始的时间。",
+          "category": "补全对话",
+          "options": {
+            "A": "I have already returned the room key.",
+            "B": "The fan in my room is making a strange noise.",
+            "C": "I just found an umbrella outside.",
+            "D": "I want to move to a quieter building next year."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue B\n\nA: Hello, this is Lee from Room 302. [1]\nB: I'll make a note of it. When did the noise start?\nA: [2]\nB: I see. May our staff enter the room while you are out?\nA: [3]\nB: Certainly. I'll ask them to come after five.\nA: That works. [4]\nB: No, you can leave the key with me when you get back.\n\n[E106] Choose the line for [2].",
+          "answer": "C",
+          "analysis": "When 询问时间。",
+          "category": "补全对话",
+          "options": {
+            "A": "It sounds like the fan in the hall.",
+            "B": "It usually costs about ten pounds.",
+            "C": "It started shortly after lunch today.",
+            "D": "It was installed near the door."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Dialogue B\n\nA: Hello, this is Lee from Room 302. [1]\nB: I'll make a note of it. When did the noise start?\nA: [2]\nB: I see. May our staff enter the room while you are out?\nA: [3]\nB: Certainly. I'll ask them to come after five.\nA: That works. [4]\nB: No, you can leave the key with me when you get back.\n\n[E107] Choose the line for [3].",
+          "answer": "B",
+          "analysis": "后句接受请求并安排五点后上门。",
+          "category": "补全对话",
+          "options": {
+            "A": "The fan is already at the repair shop.",
+            "B": "I'd prefer to be there. Could they come after five?",
+            "C": "Yes, but please take the fan away before lunch.",
+            "D": "I'll be out until seven, but I'm free now."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue B\n\nA: Hello, this is Lee from Room 302. [1]\nB: I'll make a note of it. When did the noise start?\nA: [2]\nB: I see. May our staff enter the room while you are out?\nA: [3]\nB: Certainly. I'll ask them to come after five.\nA: That works. [4]\nB: No, you can leave the key with me when you get back.\n\n[E108] Choose the line for [4].",
+          "answer": "B",
+          "analysis": "答句说明回来后再留下钥匙即可。",
+          "category": "补全对话",
+          "options": {
+            "A": "Is this the only room with a fan?",
+            "B": "Do I have to leave the key now?",
+            "C": "Do I need to pay for a new fan today?",
+            "D": "Can they bring a new chair as well?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E109] There is very _____ milk left. Could you buy some on your way home?",
+          "answer": "B",
+          "analysis": "milk 是不可数名词，very little 表示剩得很少。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "many",
+            "B": "little",
+            "C": "several",
+            "D": "few"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E110] The tickets aren't ours. Are they _____, Eva?",
+          "answer": "A",
+          "analysis": "空格要独立指代 your tickets，用名词性物主代词。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "yours",
+            "B": "yourself",
+            "C": "your",
+            "D": "you"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E111] Apart from the two volunteers at the entrance, _____ were helping at the information desk.",
+          "answer": "B",
+          "analysis": "此处指既定群体中其余的人，谓语为复数。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "the other",
+            "B": "the others",
+            "C": "each",
+            "D": "another"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E112] More than _____ copies of the guide were sent out last month.",
+          "answer": "A",
+          "analysis": "确数后 thousand 用原形。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "one thousand",
+            "B": "one thousands",
+            "C": "a thousands",
+            "D": "one thousand of"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E113] The application period runs _____ Monday to Thursday.",
+          "answer": "D",
+          "analysis": "from...to... 标出时段起点和终点。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "by",
+            "B": "since",
+            "C": "until",
+            "D": "from"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E114] Please send the completed form _____ email.",
+          "answer": "A",
+          "analysis": "by email 表示以邮件方式。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "by",
+            "B": "into",
+            "C": "on",
+            "D": "at"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E115] My uncle is _____ engineer at a local factory.",
+          "answer": "D",
+          "analysis": "单数可数名词泛指职业，engineer 以元音音素开头。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "some",
+            "B": "a",
+            "C": "不填",
+            "D": "an"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E116] I don't know the answer, _____ I'll try to find it for you.",
+          "answer": "A",
+          "analysis": "前后有转折：不知道答案，但愿意查找。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "but",
+            "B": "as soon as",
+            "C": "for",
+            "D": "or"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E117] We left home earlier than usual _____ we could reach the station before seven.",
+          "answer": "A",
+          "analysis": "提前出发的目的用 so that 引出。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "so that",
+            "B": "unless",
+            "C": "even if",
+            "D": "although"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E118] The room grew _____ after the lights were turned off.",
+          "answer": "B",
+          "analysis": "grow 是系动词，dark 作表语。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "darken",
+            "B": "dark",
+            "C": "darkness",
+            "D": "darkly"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E119] The coach spoke _____ enough for everyone at the back to hear.",
+          "answer": "D",
+          "analysis": "副词 loudly 修饰 spoke，可以接 enough。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "loudness",
+            "B": "louder than",
+            "C": "loudest than",
+            "D": "loudly"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E120] These instructions are _____ than the ones we used last week.",
+          "answer": "C",
+          "analysis": "than 提示比较级，simpler 已是比较级。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "simple",
+            "B": "simplest",
+            "C": "simpler",
+            "D": "more simpler"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E121] You _____ print the ticket. Showing it on your phone is enough.",
+          "answer": "B",
+          "analysis": "手机出示即可，表示没有打印的必要。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "shouldn't have",
+            "B": "don't have to",
+            "C": "mustn't",
+            "D": "might not"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E122] Water _____ at 100°C at standard atmospheric pressure.",
+          "answer": "D",
+          "analysis": "自然事实通常用一般现在时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "was boiling",
+            "B": "is boiling",
+            "C": "has boiled",
+            "D": "boils"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E123] I _____ a message to Alex ten minutes ago.",
+          "answer": "D",
+          "analysis": "ago 指向确定的过去时间。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "am sending",
+            "B": "have sent",
+            "C": "send",
+            "D": "sent"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E124] When you called yesterday afternoon, we _____ the classroom for the meeting.",
+          "answer": "C",
+          "analysis": "过去打电话时正在准备，过去进行时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "have prepared",
+            "B": "will prepare",
+            "C": "were preparing",
+            "D": "prepare"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E125] I _____ this card for three years. It still works.",
+          "answer": "A",
+          "analysis": "持续拥有至今，用现在完成时和延续性表达 have。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "have had",
+            "B": "had bought",
+            "C": "am buying",
+            "D": "bought"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E126] By the time the train arrived, all the lights at the station _____ out.",
+          "answer": "A",
+          "analysis": "灯熄灭早于火车到站，用过去完成时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "had gone",
+            "B": "go",
+            "C": "will go",
+            "D": "have gone"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E127] The new signs _____ next week, according to the schedule.",
+          "answer": "B",
+          "analysis": "next week 表将来，signs 是 install 的承受者。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "have installing",
+            "B": "will be installed",
+            "C": "will install",
+            "D": "installed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E128] The door should _____ after the last person leaves.",
+          "answer": "C",
+          "analysis": "情态动词后的被动结构为 be＋过去分词。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "lock it",
+            "B": "have locking",
+            "C": "be locked",
+            "D": "be locking"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E129] We plan _____ the old hall as a study space during the exam period.",
+          "answer": "A",
+          "analysis": "plan to do sth. 表示计划做某事。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "to use",
+            "B": "used",
+            "C": "use",
+            "D": "to using"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E130] Would you mind _____ the window? It's a little cold in here.",
+          "answer": "A",
+          "analysis": "mind doing sth. 是常用搭配。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "closing",
+            "B": "closed",
+            "C": "close",
+            "D": "to close"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E131] The people _____ outside the hall are waiting to take the test.",
+          "answer": "B",
+          "analysis": "standing 表示 people 主动进行的动作，作后置定语。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "stand",
+            "B": "standing",
+            "C": "have stood",
+            "D": "stood"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E132] The door _____ leads to the garden is locked.",
+          "answer": "A",
+          "analysis": "定语从句缺主语，指物且为限制性从句，可用 that。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "that",
+            "B": "where",
+            "C": "whom",
+            "D": "what"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E133] Do you remember the day _____ we first met?",
+          "answer": "B",
+          "analysis": "从句结构完整，when 在从句中作时间状语。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "who",
+            "B": "when",
+            "C": "what",
+            "D": "which it"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E134] Nobody knows _____ took the last copy of the notice.",
+          "answer": "B",
+          "analysis": "宾语从句缺能执行 took 的主语，who 指人。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "which room",
+            "B": "who",
+            "C": "whose desk",
+            "D": "where"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E135] You can borrow my notes as long as you _____ them by Friday.",
+          "answer": "B",
+          "analysis": "as long as 引导真实条件，使用一般现在时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "would have returned",
+            "B": "return",
+            "C": "will return",
+            "D": "had returned"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E136] If I had more free time, I _____ another language.",
+          "answer": "D",
+          "analysis": "对现在情况的假设，主句用 would＋动词原形。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "learned yesterday",
+            "B": "will learn",
+            "C": "had learned",
+            "D": "would learn"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "content": "[E137] If Sam had checked the address, he _____ to the wrong building yesterday.",
+          "answer": "D",
+          "analysis": "昨天的结果与事实相反，使用 would have done 的否定式。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "would not go tomorrow",
+            "B": "will not have gone",
+            "C": "does not go",
+            "D": "would not have gone"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E138] Both of these suggestions _____ worth considering.",
+          "answer": "B",
+          "analysis": "both of 后对应两个建议，谓语用复数。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "be",
+            "B": "are",
+            "C": "is",
+            "D": "was"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E139] Only after the meeting ended _____ the change in the schedule.",
+          "answer": "B",
+          "analysis": "Only＋状语从句前置，主句部分倒装，did 后接 notice 原形。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "I did notice",
+            "B": "did I notice",
+            "C": "I noticed",
+            "D": "did I noticed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E140] I didn't _____ to see you at the library this early.",
+          "answer": "D",
+          "analysis": "expect to do 表示预料会做某事。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "record",
+            "B": "invent",
+            "C": "repair",
+            "D": "expect"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E141] You can _____ the meaning of the word in this dictionary.",
+          "answer": "A",
+          "analysis": "look up a word 表示在词典中查词。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "look up",
+            "B": "set off",
+            "C": "turn down",
+            "D": "take over"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E142] The final decision will depend _____ the results of the survey.",
+          "answer": "B",
+          "analysis": "depend on 为固定搭配。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "of",
+            "B": "on",
+            "C": "to",
+            "D": "with"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E143] The manager was _____ with the cleaner's work and thanked her personally.",
+          "answer": "A",
+          "analysis": "be satisfied with 表示对工作满意，感谢是语境线索。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "satisfied",
+            "B": "ordinary",
+            "C": "responsibility",
+            "D": "patiently"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E144] The community center offers free courses to people who cannot _____ private lessons.",
+          "answer": "A",
+          "analysis": "afford 表示负担得起费用。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "afford",
+            "B": "prepare",
+            "C": "compare",
+            "D": "announce"
+          }
+        }
+      ]
+    },
+    {
+      "title": "四川专升本｜第 2 批｜大学英语｜阅读理解",
+      "description": "专项练习 E145–E164，共 20 道，计分和时长可按训练需要调整。",
+      "duration": 45,
+      "passScore": 24,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · The Water Stations\n\nThe first drinking-water station at West End Park was installed near the main entrance two summers ago. Volunteers noticed that it was heavily used on hot days, so they asked the council to add another beside the football field. The council agreed to a trial, but only if volunteers checked the new station every morning and reported problems through a short online form. They could report a leaking tap, a blocked drain or an empty supply of paper cups.\n\nAt the end of the trial, the council reviewed both maintenance reports and a count of users. The football-field station was used less often than the one at the entrance. However, players and families pointed out that they would otherwise have to walk nearly ten minutes across the park to refill a bottle. The council decided to keep both stations. It removed the paper cups from the field station after learning that wind often carried them onto the grass. A sign now reminds visitors to bring their own bottles.\n\n[E145] Why was a second station proposed?",
+          "answer": "C",
+          "analysis": "首段从第一座使用量大引出增设申请。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The park planned to move its entrance.",
+            "B": "The entrance station had been closed.",
+            "C": "The first station was heavily used on hot days.",
+            "D": "The football field team wanted to sell drinks."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · The Water Stations\n\nThe first drinking-water station at West End Park was installed near the main entrance two summers ago. Volunteers noticed that it was heavily used on hot days, so they asked the council to add another beside the football field. The council agreed to a trial, but only if volunteers checked the new station every morning and reported problems through a short online form. They could report a leaking tap, a blocked drain or an empty supply of paper cups.\n\nAt the end of the trial, the council reviewed both maintenance reports and a count of users. The football-field station was used less often than the one at the entrance. However, players and families pointed out that they would otherwise have to walk nearly ten minutes across the park to refill a bottle. The council decided to keep both stations. It removed the paper cups from the field station after learning that wind often carried them onto the grass. A sign now reminds visitors to bring their own bottles.\n\n[E146] What did the volunteers agree to do during the trial?",
+          "answer": "B",
+          "analysis": "第一段给出市政同意试点的条件。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Count football matches every weekend.",
+            "B": "Check the new station every morning and report faults.",
+            "C": "Buy water for players each week.",
+            "D": "Close the field station on hot days."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 1 · The Water Stations\n\nThe first drinking-water station at West End Park was installed near the main entrance two summers ago. Volunteers noticed that it was heavily used on hot days, so they asked the council to add another beside the football field. The council agreed to a trial, but only if volunteers checked the new station every morning and reported problems through a short online form. They could report a leaking tap, a blocked drain or an empty supply of paper cups.\n\nAt the end of the trial, the council reviewed both maintenance reports and a count of users. The football-field station was used less often than the one at the entrance. However, players and families pointed out that they would otherwise have to walk nearly ten minutes across the park to refill a bottle. The council decided to keep both stations. It removed the paper cups from the field station after learning that wind often carried them onto the grass. A sign now reminds visitors to bring their own bottles.\n\n[E147] Why did the council keep the less-used field station?",
+          "answer": "D",
+          "analysis": "十分钟的步行距离说明虽使用较少，仍解决便利性问题。",
+          "category": "阅读理解",
+          "options": {
+            "A": "It produced more income than expected.",
+            "B": "It supplied water to the park entrance.",
+            "C": "It was difficult to remove from the grass.",
+            "D": "It saved field users a long walk to refill their bottles."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · The Water Stations\n\nThe first drinking-water station at West End Park was installed near the main entrance two summers ago. Volunteers noticed that it was heavily used on hot days, so they asked the council to add another beside the football field. The council agreed to a trial, but only if volunteers checked the new station every morning and reported problems through a short online form. They could report a leaking tap, a blocked drain or an empty supply of paper cups.\n\nAt the end of the trial, the council reviewed both maintenance reports and a count of users. The football-field station was used less often than the one at the entrance. However, players and families pointed out that they would otherwise have to walk nearly ten minutes across the park to refill a bottle. The council decided to keep both stations. It removed the paper cups from the field station after learning that wind often carried them onto the grass. A sign now reminds visitors to bring their own bottles.\n\n[E148] What led to the removal of paper cups?",
+          "answer": "B",
+          "analysis": "末段直接说明风把纸杯吹到草地。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They made the tap leak.",
+            "B": "They were often blown onto the grass.",
+            "C": "Their price rose during the trial.",
+            "D": "They took too long to fill."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 1 · The Water Stations\n\nThe first drinking-water station at West End Park was installed near the main entrance two summers ago. Volunteers noticed that it was heavily used on hot days, so they asked the council to add another beside the football field. The council agreed to a trial, but only if volunteers checked the new station every morning and reported problems through a short online form. They could report a leaking tap, a blocked drain or an empty supply of paper cups.\n\nAt the end of the trial, the council reviewed both maintenance reports and a count of users. The football-field station was used less often than the one at the entrance. However, players and families pointed out that they would otherwise have to walk nearly ten minutes across the park to refill a bottle. The council decided to keep both stations. It removed the paper cups from the field station after learning that wind often carried them onto the grass. A sign now reminds visitors to bring their own bottles.\n\n[E149] What is the main idea of the passage?",
+          "answer": "C",
+          "analysis": "文章按提议、试点、评估与调整展开。",
+          "category": "阅读理解",
+          "options": {
+            "A": "How to build a football field at low cost.",
+            "B": "Why every public park needs the same number of stations.",
+            "C": "How a park tested and adjusted a water service.",
+            "D": "Why visitors stopped coming to a park."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 2 · Evening Buses\n\nNora works at a bakery and often finishes at ten in the evening. The last bus near her workplace used to leave at 9:45, so she usually asked a friend for a ride. In March the bus company moved the departure to 10:20 for a two-month trial. It did not add a vehicle or change daytime services. The company posted the temporary timetable on the bus stop and on its website.\n\nTicket records showed that two or three people used the later bus at first. Near the end of April, the figure increased to about a dozen on most weeknights. The company interviewed several passengers and learned that some had not noticed the timetable change until a colleague told them. This delayed growth mattered when managers decided whether to continue. They kept the later departure for a further three months and asked nearby shops to display the new time where workers could see it.\n\n[E150] Why did Nora often ask a friend for a ride before March?",
+          "answer": "A",
+          "analysis": "她通常十点下班，旧末班车九点四十五发车。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Her shift ended after the last bus left.",
+            "B": "She worked at the bus station.",
+            "C": "The bus company had removed daytime services.",
+            "D": "The bus stop was near her home."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 2 · Evening Buses\n\nNora works at a bakery and often finishes at ten in the evening. The last bus near her workplace used to leave at 9:45, so she usually asked a friend for a ride. In March the bus company moved the departure to 10:20 for a two-month trial. It did not add a vehicle or change daytime services. The company posted the temporary timetable on the bus stop and on its website.\n\nTicket records showed that two or three people used the later bus at first. Near the end of April, the figure increased to about a dozen on most weeknights. The company interviewed several passengers and learned that some had not noticed the timetable change until a colleague told them. This delayed growth mattered when managers decided whether to continue. They kept the later departure for a further three months and asked nearby shops to display the new time where workers could see it.\n\n[E151] What was changed in the trial?",
+          "answer": "D",
+          "analysis": "发车时间推迟到十点二十，没有增加车辆。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The location of every bus stop.",
+            "B": "The number of company vehicles.",
+            "C": "The price of a weekday ticket.",
+            "D": "The departure time of the final bus."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · Evening Buses\n\nNora works at a bakery and often finishes at ten in the evening. The last bus near her workplace used to leave at 9:45, so she usually asked a friend for a ride. In March the bus company moved the departure to 10:20 for a two-month trial. It did not add a vehicle or change daytime services. The company posted the temporary timetable on the bus stop and on its website.\n\nTicket records showed that two or three people used the later bus at first. Near the end of April, the figure increased to about a dozen on most weeknights. The company interviewed several passengers and learned that some had not noticed the timetable change until a colleague told them. This delayed growth mattered when managers decided whether to continue. They kept the later departure for a further three months and asked nearby shops to display the new time where workers could see it.\n\n[E152] Why did passenger numbers take time to increase?",
+          "answer": "D",
+          "analysis": "采访显示一部分人起初没有注意到时刻表变化。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The new service did not stop at the bakery at first.",
+            "B": "The fare was reduced only in April.",
+            "C": "No evening buses ran in March.",
+            "D": "Some workers learned about the new time only later."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 2 · Evening Buses\n\nNora works at a bakery and often finishes at ten in the evening. The last bus near her workplace used to leave at 9:45, so she usually asked a friend for a ride. In March the bus company moved the departure to 10:20 for a two-month trial. It did not add a vehicle or change daytime services. The company posted the temporary timetable on the bus stop and on its website.\n\nTicket records showed that two or three people used the later bus at first. Near the end of April, the figure increased to about a dozen on most weeknights. The company interviewed several passengers and learned that some had not noticed the timetable change until a colleague told them. This delayed growth mattered when managers decided whether to continue. They kept the later departure for a further three months and asked nearby shops to display the new time where workers could see it.\n\n[E153] What were nearby shops asked to do?",
+          "answer": "B",
+          "analysis": "末句说明让店铺把时间展示在员工看得见的位置。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Sell bus tickets at their counters.",
+            "B": "Display the later departure time.",
+            "C": "Close their doors before ten.",
+            "D": "Provide rides after work."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · Evening Buses\n\nNora works at a bakery and often finishes at ten in the evening. The last bus near her workplace used to leave at 9:45, so she usually asked a friend for a ride. In March the bus company moved the departure to 10:20 for a two-month trial. It did not add a vehicle or change daytime services. The company posted the temporary timetable on the bus stop and on its website.\n\nTicket records showed that two or three people used the later bus at first. Near the end of April, the figure increased to about a dozen on most weeknights. The company interviewed several passengers and learned that some had not noticed the timetable change until a colleague told them. This delayed growth mattered when managers decided whether to continue. They kept the later departure for a further three months and asked nearby shops to display the new time where workers could see it.\n\n[E154] What can be inferred from the trial?",
+          "answer": "A",
+          "analysis": "前期人数较少与消息传播慢相关，之后客流增加。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Early use can be low when people have not heard about a change.",
+            "B": "All workers prefer asking friends for rides.",
+            "C": "Extra daytime buses caused the later service to fail.",
+            "D": "The company reduced evening departures because few people used them."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 3 · Tool Boxes for Beginners\n\nA volunteer center found that people who signed up for its weekend garden project often arrived without the right equipment. It used to ask new volunteers to bring anything they thought might be useful. Some brought large tools that were hard to store, while others assumed the center would provide everything. Last May the center tested a simple change: it packed small boxes for each task and labeled them with a picture of the job. A box for planting came with gloves, a small tool for making holes and signs for marking rows.\n\nThe center still asked people to bring drinking water and wear shoes that covered their toes. On a sign beside the boxes, volunteers could see what each team would do before choosing a task. Several people said the boxes were especially useful when they joined late and missed the opening talk. The coordinator decided to keep the system, but did not make boxes for two jobs that required large shared equipment. She noted that a well-placed sign sometimes saved more time than preparing another set of tools.\n\n[E155] What problem did the center face before May?",
+          "answer": "A",
+          "analysis": "第一句给出原先的问题。",
+          "category": "阅读理解",
+          "options": {
+            "A": "New volunteers often arrived without suitable equipment.",
+            "B": "There were too many trained gardeners.",
+            "C": "Nobody wanted to work at weekends.",
+            "D": "The center had to sell its old equipment."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 3 · Tool Boxes for Beginners\n\nA volunteer center found that people who signed up for its weekend garden project often arrived without the right equipment. It used to ask new volunteers to bring anything they thought might be useful. Some brought large tools that were hard to store, while others assumed the center would provide everything. Last May the center tested a simple change: it packed small boxes for each task and labeled them with a picture of the job. A box for planting came with gloves, a small tool for making holes and signs for marking rows.\n\nThe center still asked people to bring drinking water and wear shoes that covered their toes. On a sign beside the boxes, volunteers could see what each team would do before choosing a task. Several people said the boxes were especially useful when they joined late and missed the opening talk. The coordinator decided to keep the system, but did not make boxes for two jobs that required large shared equipment. She noted that a well-placed sign sometimes saved more time than preparing another set of tools.\n\n[E156] How did labels help volunteers?",
+          "answer": "A",
+          "analysis": "标签通过任务图片指出箱子用途。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They connected each box with a particular task.",
+            "B": "They listed the prices of tools.",
+            "C": "They showed the opening hours of the center.",
+            "D": "They named everyone in each group."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 3 · Tool Boxes for Beginners\n\nA volunteer center found that people who signed up for its weekend garden project often arrived without the right equipment. It used to ask new volunteers to bring anything they thought might be useful. Some brought large tools that were hard to store, while others assumed the center would provide everything. Last May the center tested a simple change: it packed small boxes for each task and labeled them with a picture of the job. A box for planting came with gloves, a small tool for making holes and signs for marking rows.\n\nThe center still asked people to bring drinking water and wear shoes that covered their toes. On a sign beside the boxes, volunteers could see what each team would do before choosing a task. Several people said the boxes were especially useful when they joined late and missed the opening talk. The coordinator decided to keep the system, but did not make boxes for two jobs that required large shared equipment. She noted that a well-placed sign sometimes saved more time than preparing another set of tools.\n\n[E157] What should volunteers still bring themselves?",
+          "answer": "D",
+          "analysis": "第二段首句仍要求自带饮水。",
+          "category": "阅读理解",
+          "options": {
+            "A": "A tool for making holes.",
+            "B": "Signs for marking rows.",
+            "C": "Large shared equipment.",
+            "D": "Drinking water."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 3 · Tool Boxes for Beginners\n\nA volunteer center found that people who signed up for its weekend garden project often arrived without the right equipment. It used to ask new volunteers to bring anything they thought might be useful. Some brought large tools that were hard to store, while others assumed the center would provide everything. Last May the center tested a simple change: it packed small boxes for each task and labeled them with a picture of the job. A box for planting came with gloves, a small tool for making holes and signs for marking rows.\n\nThe center still asked people to bring drinking water and wear shoes that covered their toes. On a sign beside the boxes, volunteers could see what each team would do before choosing a task. Several people said the boxes were especially useful when they joined late and missed the opening talk. The coordinator decided to keep the system, but did not make boxes for two jobs that required large shared equipment. She noted that a well-placed sign sometimes saved more time than preparing another set of tools.\n\n[E158] Which volunteers found the boxes particularly useful?",
+          "answer": "D",
+          "analysis": "第二段说迟到错过开场介绍的人尤其受益。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Those who wanted to leave before the talk.",
+            "B": "Those who brought large equipment.",
+            "C": "Those already in charge of the project.",
+            "D": "Those who missed the opening talk."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 3 · Tool Boxes for Beginners\n\nA volunteer center found that people who signed up for its weekend garden project often arrived without the right equipment. It used to ask new volunteers to bring anything they thought might be useful. Some brought large tools that were hard to store, while others assumed the center would provide everything. Last May the center tested a simple change: it packed small boxes for each task and labeled them with a picture of the job. A box for planting came with gloves, a small tool for making holes and signs for marking rows.\n\nThe center still asked people to bring drinking water and wear shoes that covered their toes. On a sign beside the boxes, volunteers could see what each team would do before choosing a task. Several people said the boxes were especially useful when they joined late and missed the opening talk. The coordinator decided to keep the system, but did not make boxes for two jobs that required large shared equipment. She noted that a well-placed sign sometimes saved more time than preparing another set of tools.\n\n[E159] Why did two jobs have no boxes?",
+          "answer": "D",
+          "analysis": "协调员对需要大型共享设备的任务保留原方式。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They could be done without any tools.",
+            "B": "The jobs were cancelled in May.",
+            "C": "Their volunteers could not read the signs.",
+            "D": "They needed large equipment to be shared."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 4 · A Survey about Study Space\n\nA college wanted to know whether it should open an extra classroom for evening study. It sent a survey link through its learning website. Of 260 replies, more than half came from students who already used the library at least twice a week. Their most common request was for a room where small groups could speak quietly without disturbing others. The college reserved two rooms for this purpose for one month.\n\nA member of staff later pointed out that the original survey did not reach some students who rarely signed in to the learning website. To hear from them, the college set up a table near the canteen at lunchtime and collected paper replies. A number of learners from evening classes said that they already had a place to meet as a group, but wanted somewhere quiet to study alone between work and class. The college kept one of the group rooms and changed the second into a quiet room with individual desks. It plans to count visitors to both rooms before making a long-term decision.\n\n[E160] What first led the college to reserve two rooms?",
+          "answer": "C",
+          "analysis": "第一轮调查的主要要求是可低声讨论的学习场所。",
+          "category": "阅读理解",
+          "options": {
+            "A": "A plan to close the library permanently.",
+            "B": "A shortage of desks in evening classes.",
+            "C": "A request for a place where groups could speak quietly.",
+            "D": "Complaints about the canteen's lunchtime hours."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 4 · A Survey about Study Space\n\nA college wanted to know whether it should open an extra classroom for evening study. It sent a survey link through its learning website. Of 260 replies, more than half came from students who already used the library at least twice a week. Their most common request was for a room where small groups could speak quietly without disturbing others. The college reserved two rooms for this purpose for one month.\n\nA member of staff later pointed out that the original survey did not reach some students who rarely signed in to the learning website. To hear from them, the college set up a table near the canteen at lunchtime and collected paper replies. A number of learners from evening classes said that they already had a place to meet as a group, but wanted somewhere quiet to study alone between work and class. The college kept one of the group rooms and changed the second into a quiet room with individual desks. It plans to count visitors to both rooms before making a long-term decision.\n\n[E161] What was a limitation of the first survey?",
+          "answer": "C",
+          "analysis": "第二段指出线上调查没有覆盖一部分很少登录的学生。",
+          "category": "阅读理解",
+          "options": {
+            "A": "It had fewer than ten replies.",
+            "B": "It did not ask about group work at all.",
+            "C": "It missed some students who rarely used the learning website.",
+            "D": "It was sent only to teachers."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 4 · A Survey about Study Space\n\nA college wanted to know whether it should open an extra classroom for evening study. It sent a survey link through its learning website. Of 260 replies, more than half came from students who already used the library at least twice a week. Their most common request was for a room where small groups could speak quietly without disturbing others. The college reserved two rooms for this purpose for one month.\n\nA member of staff later pointed out that the original survey did not reach some students who rarely signed in to the learning website. To hear from them, the college set up a table near the canteen at lunchtime and collected paper replies. A number of learners from evening classes said that they already had a place to meet as a group, but wanted somewhere quiet to study alone between work and class. The college kept one of the group rooms and changed the second into a quiet room with individual desks. It plans to count visitors to both rooms before making a long-term decision.\n\n[E162] How did the college collect additional views?",
+          "answer": "D",
+          "analysis": "在食堂附近布点收纸质意见。",
+          "category": "阅读理解",
+          "options": {
+            "A": "By telephoning all students' employers.",
+            "B": "Through monthly meetings in the library.",
+            "C": "By opening a third group room.",
+            "D": "Through paper replies near the canteen."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 4 · A Survey about Study Space\n\nA college wanted to know whether it should open an extra classroom for evening study. It sent a survey link through its learning website. Of 260 replies, more than half came from students who already used the library at least twice a week. Their most common request was for a room where small groups could speak quietly without disturbing others. The college reserved two rooms for this purpose for one month.\n\nA member of staff later pointed out that the original survey did not reach some students who rarely signed in to the learning website. To hear from them, the college set up a table near the canteen at lunchtime and collected paper replies. A number of learners from evening classes said that they already had a place to meet as a group, but wanted somewhere quiet to study alone between work and class. The college kept one of the group rooms and changed the second into a quiet room with individual desks. It plans to count visitors to both rooms before making a long-term decision.\n\n[E163] What happened to the second room?",
+          "answer": "B",
+          "analysis": "第二段明确说明改为独立桌位的安静房间。",
+          "category": "阅读理解",
+          "options": {
+            "A": "It was set aside for staff only.",
+            "B": "It became a quiet room for individual study.",
+            "C": "It became part of the canteen.",
+            "D": "It was closed after the survey."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 4 · A Survey about Study Space\n\nA college wanted to know whether it should open an extra classroom for evening study. It sent a survey link through its learning website. Of 260 replies, more than half came from students who already used the library at least twice a week. Their most common request was for a room where small groups could speak quietly without disturbing others. The college reserved two rooms for this purpose for one month.\n\nA member of staff later pointed out that the original survey did not reach some students who rarely signed in to the learning website. To hear from them, the college set up a table near the canteen at lunchtime and collected paper replies. A number of learners from evening classes said that they already had a place to meet as a group, but wanted somewhere quiet to study alone between work and class. The college kept one of the group rooms and changed the second into a quiet room with individual desks. It plans to count visitors to both rooms before making a long-term decision.\n\n[E164] What is the best lesson to draw from the passage?",
+          "answer": "C",
+          "analysis": "两种收集渠道呈现了不同群体的需要。",
+          "category": "阅读理解",
+          "options": {
+            "A": "A college should choose study spaces without consulting students.",
+            "B": "Group work should be banned in all colleges.",
+            "C": "Using more than one way to collect views can reveal different needs.",
+            "D": "An online survey always represents every group equally."
+          }
+        }
+      ]
+    },
+    {
+      "title": "四川专升本｜第 2 批｜大学英语｜完形与篇章填空",
+      "description": "专项练习 E165–E189，共 25 道，计分和时长可按训练需要调整。",
+      "duration": 45,
+      "passScore": 30,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze A · The Lost Gloves\n\nOn a cold morning Ben found a pair of gloves on a seat outside a small shop. He asked the shopkeeper whether anyone had [1] them. Nobody had, so she put them in a box behind the counter and [2] the date on a card. A few hours later, a woman came in to [3] about a pair of gloves. The shopkeeper asked her to [4] them. The woman said they were blue and had a small red button on one glove. The details [5], so the shopkeeper returned them. The woman offered Ben some money the next day when she saw him, but he [6]. He said he was pleased that the gloves had been returned to their [7]. The incident gave the shopkeeper an idea: she put up a sign so people would know where to [8] for lost things.\n\n[E165] Choose the word for [1].",
+          "answer": "A",
+          "analysis": "claim a lost item 表示认领失物。",
+          "category": "完形填空",
+          "options": {
+            "A": "claimed",
+            "B": "started",
+            "C": "cooked",
+            "D": "packed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze A · The Lost Gloves\n\nOn a cold morning Ben found a pair of gloves on a seat outside a small shop. He asked the shopkeeper whether anyone had [1] them. Nobody had, so she put them in a box behind the counter and [2] the date on a card. A few hours later, a woman came in to [3] about a pair of gloves. The shopkeeper asked her to [4] them. The woman said they were blue and had a small red button on one glove. The details [5], so the shopkeeper returned them. The woman offered Ben some money the next day when she saw him, but he [6]. He said he was pleased that the gloves had been returned to their [7]. The incident gave the shopkeeper an idea: she put up a sign so people would know where to [8] for lost things.\n\n[E166] Choose the word for [2].",
+          "answer": "A",
+          "analysis": "把日期写在卡片上。",
+          "category": "完形填空",
+          "options": {
+            "A": "wrote",
+            "B": "broke",
+            "C": "drove",
+            "D": "wore"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze A · The Lost Gloves\n\nOn a cold morning Ben found a pair of gloves on a seat outside a small shop. He asked the shopkeeper whether anyone had [1] them. Nobody had, so she put them in a box behind the counter and [2] the date on a card. A few hours later, a woman came in to [3] about a pair of gloves. The shopkeeper asked her to [4] them. The woman said they were blue and had a small red button on one glove. The details [5], so the shopkeeper returned them. The woman offered Ben some money the next day when she saw him, but he [6]. He said he was pleased that the gloves had been returned to their [7]. The incident gave the shopkeeper an idea: she put up a sign so people would know where to [8] for lost things.\n\n[E167] Choose the word for [3].",
+          "answer": "B",
+          "analysis": "ask about sth. 表示询问某物。",
+          "category": "完形填空",
+          "options": {
+            "A": "copy",
+            "B": "ask",
+            "C": "throw",
+            "D": "repair"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze A · The Lost Gloves\n\nOn a cold morning Ben found a pair of gloves on a seat outside a small shop. He asked the shopkeeper whether anyone had [1] them. Nobody had, so she put them in a box behind the counter and [2] the date on a card. A few hours later, a woman came in to [3] about a pair of gloves. The shopkeeper asked her to [4] them. The woman said they were blue and had a small red button on one glove. The details [5], so the shopkeeper returned them. The woman offered Ben some money the next day when she saw him, but he [6]. He said he was pleased that the gloves had been returned to their [7]. The incident gave the shopkeeper an idea: she put up a sign so people would know where to [8] for lost things.\n\n[E168] Choose the word for [4].",
+          "answer": "A",
+          "analysis": "通过颜色与纽扣的描述确认所有权。",
+          "category": "完形填空",
+          "options": {
+            "A": "describe",
+            "B": "close",
+            "C": "hide",
+            "D": "borrow"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze A · The Lost Gloves\n\nOn a cold morning Ben found a pair of gloves on a seat outside a small shop. He asked the shopkeeper whether anyone had [1] them. Nobody had, so she put them in a box behind the counter and [2] the date on a card. A few hours later, a woman came in to [3] about a pair of gloves. The shopkeeper asked her to [4] them. The woman said they were blue and had a small red button on one glove. The details [5], so the shopkeeper returned them. The woman offered Ben some money the next day when she saw him, but he [6]. He said he was pleased that the gloves had been returned to their [7]. The incident gave the shopkeeper an idea: she put up a sign so people would know where to [8] for lost things.\n\n[E169] Choose the word for [5].",
+          "answer": "D",
+          "analysis": "失主描述与实物特征相符。",
+          "category": "完形填空",
+          "options": {
+            "A": "fell",
+            "B": "waited",
+            "C": "argued",
+            "D": "matched"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze A · The Lost Gloves\n\nOn a cold morning Ben found a pair of gloves on a seat outside a small shop. He asked the shopkeeper whether anyone had [1] them. Nobody had, so she put them in a box behind the counter and [2] the date on a card. A few hours later, a woman came in to [3] about a pair of gloves. The shopkeeper asked her to [4] them. The woman said they were blue and had a small red button on one glove. The details [5], so the shopkeeper returned them. The woman offered Ben some money the next day when she saw him, but he [6]. He said he was pleased that the gloves had been returned to their [7]. The incident gave the shopkeeper an idea: she put up a sign so people would know where to [8] for lost things.\n\n[E170] Choose the word for [6].",
+          "answer": "D",
+          "analysis": "but 表转折，且后面解释他仅为物归原主而高兴；此处用 refused。",
+          "category": "完形填空",
+          "options": {
+            "A": "arrived",
+            "B": "forgot",
+            "C": "agreed",
+            "D": "refused"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze A · The Lost Gloves\n\nOn a cold morning Ben found a pair of gloves on a seat outside a small shop. He asked the shopkeeper whether anyone had [1] them. Nobody had, so she put them in a box behind the counter and [2] the date on a card. A few hours later, a woman came in to [3] about a pair of gloves. The shopkeeper asked her to [4] them. The woman said they were blue and had a small red button on one glove. The details [5], so the shopkeeper returned them. The woman offered Ben some money the next day when she saw him, but he [6]. He said he was pleased that the gloves had been returned to their [7]. The incident gave the shopkeeper an idea: she put up a sign so people would know where to [8] for lost things.\n\n[E171] Choose the word for [7].",
+          "answer": "C",
+          "analysis": "这里表示手套找到了主人。",
+          "category": "完形填空",
+          "options": {
+            "A": "price",
+            "B": "weather",
+            "C": "owner",
+            "D": "seat"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze A · The Lost Gloves\n\nOn a cold morning Ben found a pair of gloves on a seat outside a small shop. He asked the shopkeeper whether anyone had [1] them. Nobody had, so she put them in a box behind the counter and [2] the date on a card. A few hours later, a woman came in to [3] about a pair of gloves. The shopkeeper asked her to [4] them. The woman said they were blue and had a small red button on one glove. The details [5], so the shopkeeper returned them. The woman offered Ben some money the next day when she saw him, but he [6]. He said he was pleased that the gloves had been returned to their [7]. The incident gave the shopkeeper an idea: she put up a sign so people would know where to [8] for lost things.\n\n[E172] Choose the word for [8].",
+          "answer": "C",
+          "analysis": "look for 表示寻找失物。",
+          "category": "完形填空",
+          "options": {
+            "A": "pay",
+            "B": "leave",
+            "C": "look",
+            "D": "hear"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze B · The Route Map\n\nOur class planned a visit to a workshop across town. I checked the address the night before, but I forgot to [1] the route map on my phone. On the bus, I discovered that my phone could not get a [2]. I was beginning to worry when a passenger noticed the address on my notebook. She knew the area and told me which stop to [3] at. She also explained that the main road was being repaired, so I would have to [4] a shorter street behind the station. I wrote down her [5]. When I got off, I followed them and reached the workshop just [6] time for the introduction. My teacher suggested keeping a copy of important information [7] for trips like this. Now I do so before I [8] for a place I have never visited.\n\n[E173] Choose the word for [1].",
+          "answer": "D",
+          "analysis": "save the map 可提前把地图存到手机。",
+          "category": "完形填空",
+          "options": {
+            "A": "lend",
+            "B": "lift",
+            "C": "fill",
+            "D": "save"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze B · The Route Map\n\nOur class planned a visit to a workshop across town. I checked the address the night before, but I forgot to [1] the route map on my phone. On the bus, I discovered that my phone could not get a [2]. I was beginning to worry when a passenger noticed the address on my notebook. She knew the area and told me which stop to [3] at. She also explained that the main road was being repaired, so I would have to [4] a shorter street behind the station. I wrote down her [5]. When I got off, I followed them and reached the workshop just [6] time for the introduction. My teacher suggested keeping a copy of important information [7] for trips like this. Now I do so before I [8] for a place I have never visited.\n\n[E174] Choose the word for [2].",
+          "answer": "D",
+          "analysis": "手机在车上接收不到信号。",
+          "category": "完形填空",
+          "options": {
+            "A": "turn",
+            "B": "seat",
+            "C": "letter",
+            "D": "signal"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze B · The Route Map\n\nOur class planned a visit to a workshop across town. I checked the address the night before, but I forgot to [1] the route map on my phone. On the bus, I discovered that my phone could not get a [2]. I was beginning to worry when a passenger noticed the address on my notebook. She knew the area and told me which stop to [3] at. She also explained that the main road was being repaired, so I would have to [4] a shorter street behind the station. I wrote down her [5]. When I got off, I followed them and reached the workshop just [6] time for the introduction. My teacher suggested keeping a copy of important information [7] for trips like this. Now I do so before I [8] for a place I have never visited.\n\n[E175] Choose the phrase for [3].",
+          "answer": "C",
+          "analysis": "下公共汽车用 get off，at 指下车站点。",
+          "category": "完形填空",
+          "options": {
+            "A": "get through",
+            "B": "get away from",
+            "C": "get off",
+            "D": "get out of"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze B · The Route Map\n\nOur class planned a visit to a workshop across town. I checked the address the night before, but I forgot to [1] the route map on my phone. On the bus, I discovered that my phone could not get a [2]. I was beginning to worry when a passenger noticed the address on my notebook. She knew the area and told me which stop to [3] at. She also explained that the main road was being repaired, so I would have to [4] a shorter street behind the station. I wrote down her [5]. When I got off, I followed them and reached the workshop just [6] time for the introduction. My teacher suggested keeping a copy of important information [7] for trips like this. Now I do so before I [8] for a place I have never visited.\n\n[E176] Choose the word for [4].",
+          "answer": "D",
+          "analysis": "take a street 表示沿某条街走。",
+          "category": "完形填空",
+          "options": {
+            "A": "build",
+            "B": "paint",
+            "C": "draw",
+            "D": "take"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze B · The Route Map\n\nOur class planned a visit to a workshop across town. I checked the address the night before, but I forgot to [1] the route map on my phone. On the bus, I discovered that my phone could not get a [2]. I was beginning to worry when a passenger noticed the address on my notebook. She knew the area and told me which stop to [3] at. She also explained that the main road was being repaired, so I would have to [4] a shorter street behind the station. I wrote down her [5]. When I got off, I followed them and reached the workshop just [6] time for the introduction. My teacher suggested keeping a copy of important information [7] for trips like this. Now I do so before I [8] for a place I have never visited.\n\n[E177] Choose the word for [5].",
+          "answer": "A",
+          "analysis": "她给出了下车和步行方向，them 指这些指路说明。",
+          "category": "完形填空",
+          "options": {
+            "A": "directions",
+            "B": "choices",
+            "C": "problems",
+            "D": "payments"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze B · The Route Map\n\nOur class planned a visit to a workshop across town. I checked the address the night before, but I forgot to [1] the route map on my phone. On the bus, I discovered that my phone could not get a [2]. I was beginning to worry when a passenger noticed the address on my notebook. She knew the area and told me which stop to [3] at. She also explained that the main road was being repaired, so I would have to [4] a shorter street behind the station. I wrote down her [5]. When I got off, I followed them and reached the workshop just [6] time for the introduction. My teacher suggested keeping a copy of important information [7] for trips like this. Now I do so before I [8] for a place I have never visited.\n\n[E178] Choose the word for [6].",
+          "answer": "B",
+          "analysis": "in time for 表示来得及参加。",
+          "category": "完形填空",
+          "options": {
+            "A": "at",
+            "B": "in",
+            "C": "by",
+            "D": "of"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze B · The Route Map\n\nOur class planned a visit to a workshop across town. I checked the address the night before, but I forgot to [1] the route map on my phone. On the bus, I discovered that my phone could not get a [2]. I was beginning to worry when a passenger noticed the address on my notebook. She knew the area and told me which stop to [3] at. She also explained that the main road was being repaired, so I would have to [4] a shorter street behind the station. I wrote down her [5]. When I got off, I followed them and reached the workshop just [6] time for the introduction. My teacher suggested keeping a copy of important information [7] for trips like this. Now I do so before I [8] for a place I have never visited.\n\n[E179] Choose the word for [7].",
+          "answer": "A",
+          "analysis": "没信号时仍能访问，因此应保留离线副本。",
+          "category": "完形填空",
+          "options": {
+            "A": "offline",
+            "B": "straight",
+            "C": "asleep",
+            "D": "late"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze B · The Route Map\n\nOur class planned a visit to a workshop across town. I checked the address the night before, but I forgot to [1] the route map on my phone. On the bus, I discovered that my phone could not get a [2]. I was beginning to worry when a passenger noticed the address on my notebook. She knew the area and told me which stop to [3] at. She also explained that the main road was being repaired, so I would have to [4] a shorter street behind the station. I wrote down her [5]. When I got off, I followed them and reached the workshop just [6] time for the introduction. My teacher suggested keeping a copy of important information [7] for trips like this. Now I do so before I [8] for a place I have never visited.\n\n[E180] Choose the phrase for [8].",
+          "answer": "C",
+          "analysis": "set out for a place 表示动身去某地。",
+          "category": "完形填空",
+          "options": {
+            "A": "come in",
+            "B": "hold back",
+            "C": "set out",
+            "D": "pick up"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank · The Volunteer Board\n\nUse each word at most once. Word bank: available / clearly / complete / increase / people / quickly / send.\nA student club used to [1] news of volunteer jobs in long emails. Members often missed important details. The club made a board that showed which jobs were still [2]. Each notice displayed the place and the hours as [3] as possible. Members could sign up [4] by filling in a short form. At the end of the term, the leaders reported an [5] in the number of volunteers.\n\n[E181] Choose the word for [1].",
+          "answer": "G",
+          "analysis": "send news in emails 表示通过邮件发送消息。",
+          "category": "选词填空",
+          "options": {
+            "A": "available",
+            "B": "clearly",
+            "C": "complete",
+            "D": "increase",
+            "E": "people",
+            "F": "quickly",
+            "G": "send"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank · The Volunteer Board\n\nUse each word at most once. Word bank: available / clearly / complete / increase / people / quickly / send.\nA student club used to [1] news of volunteer jobs in long emails. Members often missed important details. The club made a board that showed which jobs were still [2]. Each notice displayed the place and the hours as [3] as possible. Members could sign up [4] by filling in a short form. At the end of the term, the leaders reported an [5] in the number of volunteers.\n\n[E182] Choose the word for [2].",
+          "answer": "A",
+          "analysis": "were still available 表示岗位仍有空缺。",
+          "category": "选词填空",
+          "options": {
+            "A": "available",
+            "B": "clearly",
+            "C": "complete",
+            "D": "increase",
+            "E": "people",
+            "F": "quickly",
+            "G": "send"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank · The Volunteer Board\n\nUse each word at most once. Word bank: available / clearly / complete / increase / people / quickly / send.\nA student club used to [1] news of volunteer jobs in long emails. Members often missed important details. The club made a board that showed which jobs were still [2]. Each notice displayed the place and the hours as [3] as possible. Members could sign up [4] by filling in a short form. At the end of the term, the leaders reported an [5] in the number of volunteers.\n\n[E183] Choose the word for [3].",
+          "answer": "B",
+          "analysis": "修饰 displayed，且语境强调先前有人漏看细节。",
+          "category": "选词填空",
+          "options": {
+            "A": "available",
+            "B": "clearly",
+            "C": "complete",
+            "D": "increase",
+            "E": "people",
+            "F": "quickly",
+            "G": "send"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank · The Volunteer Board\n\nUse each word at most once. Word bank: available / clearly / complete / increase / people / quickly / send.\nA student club used to [1] news of volunteer jobs in long emails. Members often missed important details. The club made a board that showed which jobs were still [2]. Each notice displayed the place and the hours as [3] as possible. Members could sign up [4] by filling in a short form. At the end of the term, the leaders reported an [5] in the number of volunteers.\n\n[E184] Choose the word for [4].",
+          "answer": "F",
+          "analysis": "填短表可迅速报名，用副词 quickly。",
+          "category": "选词填空",
+          "options": {
+            "A": "available",
+            "B": "clearly",
+            "C": "complete",
+            "D": "increase",
+            "E": "people",
+            "F": "quickly",
+            "G": "send"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank · The Volunteer Board\n\nUse each word at most once. Word bank: available / clearly / complete / increase / people / quickly / send.\nA student club used to [1] news of volunteer jobs in long emails. Members often missed important details. The club made a board that showed which jobs were still [2]. Each notice displayed the place and the hours as [3] as possible. Members could sign up [4] by filling in a short form. At the end of the term, the leaders reported an [5] in the number of volunteers.\n\n[E185] Choose the word for [5].",
+          "answer": "D",
+          "analysis": "an increase in the number of 表示某数量增加。",
+          "category": "选词填空",
+          "options": {
+            "A": "available",
+            "B": "clearly",
+            "C": "complete",
+            "D": "increase",
+            "E": "people",
+            "F": "quickly",
+            "G": "send"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Sentence completion · Reviewing in Pairs\n\nTwo students can help each other prepare for a test. Decide on a small topic before you meet. [1] At the meeting, ask your partner to explain one idea without looking at any notes. [2] Then change roles and do the same with a different idea. Make a short list of points you both need to practise. [3] At your next meeting, begin with that list. [4]\n\n[E186] Choose the sentence for [1].",
+          "answer": "B",
+          "analysis": "That 指提前定小主题，保障双方准备相同材料。",
+          "category": "选句填空",
+          "options": {
+            "A": "Ask a librarian to change the room as soon as possible.",
+            "B": "That gives both of you time to prepare the same material.",
+            "C": "Then hand in the test even if you have not finished.",
+            "D": "A long train delay made the journey unpleasant."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Sentence completion · Reviewing in Pairs\n\nTwo students can help each other prepare for a test. Decide on a small topic before you meet. [1] At the meeting, ask your partner to explain one idea without looking at any notes. [2] Then change roles and do the same with a different idea. Make a short list of points you both need to practise. [3] At your next meeting, begin with that list. [4]\n\n[E187] Choose the sentence for [2].",
+          "answer": "A",
+          "analysis": "先倾听解释和提问，随后交换角色。",
+          "category": "选句填空",
+          "options": {
+            "A": "Listen carefully and ask about anything that is unclear.",
+            "B": "Replace the notes with a new book next month.",
+            "C": "The test room had only one window.",
+            "D": "Invite three more people before choosing a subject."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Sentence completion · Reviewing in Pairs\n\nTwo students can help each other prepare for a test. Decide on a small topic before you meet. [1] At the meeting, ask your partner to explain one idea without looking at any notes. [2] Then change roles and do the same with a different idea. Make a short list of points you both need to practise. [3] At your next meeting, begin with that list. [4]\n\n[E188] Choose the sentence for [3].",
+          "answer": "A",
+          "analysis": "it 指刚整理的待复习清单。",
+          "category": "选句填空",
+          "options": {
+            "A": "Keep it short enough to review during the week.",
+            "B": "The first bus usually arrives before sunrise.",
+            "C": "Ask the exam supervisor to collect your phones.",
+            "D": "Do not start the meeting until Saturday afternoon."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Sentence completion · Reviewing in Pairs\n\nTwo students can help each other prepare for a test. Decide on a small topic before you meet. [1] At the meeting, ask your partner to explain one idea without looking at any notes. [2] Then change roles and do the same with a different idea. Make a short list of points you both need to practise. [3] At your next meeting, begin with that list. [4]\n\n[E189] Choose the sentence for [4].",
+          "answer": "A",
+          "analysis": "以旧清单开场可检验哪些困难仍需关注。",
+          "category": "选句填空",
+          "options": {
+            "A": "It will show which difficulties still need your attention.",
+            "B": "Buy a different book so that you can forget the list.",
+            "C": "Put the list away before either of you reads it.",
+            "D": "Check the size of each classroom window first."
+          }
+        }
+      ]
+    },
+    {
+      "title": "四川专升本｜第 2 批｜大学英语｜改错、翻译与写作",
+      "description": "专项练习 E190–E200，共 11 道，计分和时长可按训练需要调整。",
+      "duration": 65,
+      "passScore": 45,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "Error correction · Helping at a Fair\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Our group set up two table in the school hall yesterday.\n[2] We helped visitors finding the activities listed on the signs.\n[3] Although it was a busy day, but everyone stayed calm.\n\n[E190] Correct sentence [1].",
+          "answer": "Our group set up two tables in the school hall yesterday.",
+          "analysis": "数词 two 后接可数名词复数。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "Error correction · Helping at a Fair\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Our group set up two table in the school hall yesterday.\n[2] We helped visitors finding the activities listed on the signs.\n[3] Although it was a busy day, but everyone stayed calm.\n\n[E191] Correct sentence [2].",
+          "answer": "We helped visitors find the activities listed on the signs.",
+          "analysis": "help sb. do sth. 或 help sb. to do sth. 均可。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "Error correction · Helping at a Fair\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Our group set up two table in the school hall yesterday.\n[2] We helped visitors finding the activities listed on the signs.\n[3] Although it was a busy day, but everyone stayed calm.\n\n[E192] Correct sentence [3] by keeping although.",
+          "answer": "Although it was a busy day, everyone stayed calm.",
+          "analysis": "although 引导让步从句，主句前去掉 but。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "[E193] Translate into Chinese: You may borrow the equipment, but you must return it by Friday.",
+          "answer": "你可以借用这些设备，但必须在周五之前或最迟周五归还。",
+          "analysis": "may 表许可，must 表义务，by Friday 指最迟周五。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E194] Translate into Chinese: What mattered most was whether the new plan worked in practice.",
+          "answer": "最重要的是新方案在实践中是否行得通。",
+          "analysis": "what 引导主语从句，whether 引导表语从句；in practice 意为在实际应用中。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E195] Translate into Chinese: The sooner you report a problem, the easier it is for the staff to solve it.",
+          "answer": "你越早报告问题，工作人员就越容易解决它。",
+          "analysis": "the sooner... the easier... 对应“越……就越……”。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "[E196] 译成英语：谢谢你提醒我带学生证。",
+          "answer": "Thank you for reminding me to bring my student card.",
+          "analysis": "thank sb. for doing 与 remind sb. to do 两个搭配。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E197] 译成英语：会议已经推迟到下周一了。",
+          "answer": "The meeting has been put off until next Monday.",
+          "analysis": "现在完成时被动表示安排已改变；has been postponed until... 也可。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E198] 译成英语：要是昨天没有下大雨，我们就会按计划出发。",
+          "answer": "If it had not rained heavily yesterday, we would have set out as planned.",
+          "analysis": "与过去事实相反，从句用 had done，主句用 would have done。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 15,
+          "content": "[E199] Write an email of at least 100 words to the school library about evening study. Describe one problem, propose two practical changes, and say how the library could tell whether the changes worked.",
+          "answer": "Dear Library Team,\n\nI often study in the library after dinner. The desks near the entrance are usually full, but some students leave their bags there while they go somewhere else. This makes it difficult to find a place, especially before exams. I suggest putting up a short notice asking students to take their belongings if they leave for more than twenty minutes. The library could also open the upstairs classroom for quiet study on weekday evenings. To see whether these changes work, staff could count empty desks at seven o'clock for two weeks and ask students whether it has become easier to find a seat. Thank you for considering my suggestions.\n\nBest wishes,\n\nLi Hua",
+          "analysis": "应写清具体问题、两项可行措施和核验办法；保持礼貌的邮件语气；正文不少于 100 词。 参考范文正文 109 词。",
+          "category": "短文写作"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 15,
+          "content": "[E200] Write an essay of at least 100 words about a skill you learned outside class. Explain why you chose it, describe a difficulty and how you dealt with it, and give an example of using the skill.",
+          "answer": "Last summer I decided to learn how to repair a flat bicycle tire. I often rode to the market, and a flat tire had once made me walk home in the rain. My biggest difficulty was finding the small hole. I tried listening for escaping air, but the street outside our building was too noisy. A neighbor showed me how to put the tube in a bowl of water and look for bubbles. After several attempts, I could find a hole and put on a patch myself. Later, a friend got a flat tire on a weekend ride. I had a small repair kit with me and was able to help her finish the trip.",
+          "analysis": "应有学习原因、困难、解决过程以及实际使用例子；时态和时间顺序清晰；正文不少于 100 词。 参考范文正文 115 词。",
+          "category": "短文写作"
+        }
+      ]
+    }
+  ]
+}

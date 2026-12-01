@@ -1,0 +1,1023 @@
+{
+  "bank": {
+    "name": "四川专升本新编专项题库｜高等数学",
+    "subject": "高等数学",
+    "description": "原创专项练习题库。"
+  },
+  "exams": [
+    {
+      "title": "四川专升本｜第 2 批｜高等数学｜函数、极限与微分",
+      "description": "专项练习 M101–M128，共 28 道，计分和时长可按训练需要调整。",
+      "duration": 50,
+      "passScore": 56,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 2,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[M101] 若两个函数值域完全相同，则两个函数一定相同。",
+          "answer": "B",
+          "analysis": "反例：f(x)=x 和 g(x)=−x 在实数域上的值域均为 ℝ，但一般取值不同。",
+          "category": "函数、极限与连续"
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[M102] 求函数 f(x)=log(4·x + 2) 的定义域。",
+          "answer": "C",
+          "analysis": "令 4·x + 2>0，解得 x>−1/2。",
+          "category": "函数、极限与连续",
+          "options": {
+            "A": "(1/2, +∞)",
+            "B": "(−∞, −1/2)",
+            "C": "(−1/2, +∞)",
+            "D": "[−1/2, +∞)"
+          }
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M103] 求 f(x)=2·x + 3 的反函数。",
+          "answer": "f⁻¹(x)=x/2 − 3/2",
+          "analysis": "令 y=f(x)，解出 x，再互换自变量和因变量。",
+          "category": "函数、极限与连续"
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M104] 求 f(x)=3·x − 5 的反函数。",
+          "answer": "f⁻¹(x)=x/3 + 5/3",
+          "analysis": "令 y=f(x)，解出 x，再互换自变量和因变量。",
+          "category": "函数、极限与连续"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M105] 求极限 lim(x→0) [1−cos(3x)]/x²。",
+          "answer": "9/2",
+          "analysis": "用 1−cos θ=2sin²(θ/2)，再用 sin θ/θ→1。",
+          "category": "函数、极限与连续"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M106] 求极限 lim(x→0) [1−cos(5x)]/sin²(3x)。",
+          "answer": "25/18",
+          "analysis": "用 1−cos θ=2sin²(θ/2)，再用 sin θ/θ→1。",
+          "category": "函数、极限与连续"
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[M107] 求极限 lim(x→+∞) (2·x^2 + 3·x − 4)/(3x²+1)。",
+          "answer": "A",
+          "analysis": "分子、分母同除以 x²，只留下二次项系数之比。",
+          "category": "函数、极限与连续",
+          "options": {
+            "A": "2/3",
+            "B": "0",
+            "C": "−2/3",
+            "D": "3/2"
+          }
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M108] 求极限 lim(x→+∞) (4·x^2 − 3·x + 2)/(3x²+1)。",
+          "answer": "4/3",
+          "analysis": "分子、分母同除以 x²，只留下二次项系数之比。",
+          "category": "函数、极限与连续"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M109] 判定 f(x)=(2·x + 5)/(x−1) 在 x=1 处的间断点类型。",
+          "answer": "B",
+          "analysis": "分母趋于 0，分子趋于非零值，至少一侧趋于无穷。",
+          "category": "函数、极限与连续",
+          "options": {
+            "A": "连续点",
+            "B": "无穷间断点",
+            "C": "可去间断点",
+            "D": "跳跃间断点"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M110] 判定 f(x)=(3·x − 4)/(x−1) 在 x=1 处的间断点类型，并简述依据。",
+          "answer": "无穷间断点",
+          "analysis": "分母趋于 0，分子趋于非零值，至少一侧趋于无穷。",
+          "category": "函数、极限与连续"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M111] 设 f(x)=2x+1（x<1），f(x)=k+5x²（x≥1）。求使 f 在 x=1 连续的 k。",
+          "answer": "−2",
+          "analysis": "左极限为 3，右极限与函数值都为 k+5。令两者相等。",
+          "category": "函数、极限与连续"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M112] 设 f(x)=3x+1（x<1），f(x)=k+7x²（x≥1）。求使 f 在 x=1 连续的 k。",
+          "answer": "−3",
+          "analysis": "左极限为 4，右极限与函数值都为 k+7。令两者相等。",
+          "category": "函数、极限与连续"
+        },
+        {
+          "type": 2,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[M113] 若 f 在 x=0 可导，则左右导数存在且相等。",
+          "answer": "A",
+          "analysis": "左右导数是同一差商的单侧极限；两侧都等于导数。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M114] 求 y=x^3·sin(2·x) 的一阶导数。",
+          "answer": "2·x^3·cos(2·x) + 3·x^2·sin(2·x)",
+          "analysis": "使用乘积求导法则，再对三角函数的内层变量求导。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M115] 求 y=exp(2·x)/(x + 1) 的一阶导数。",
+          "answer": "(2·x + 1)·exp(2·x)/(x + 1)^2",
+          "analysis": "按商的求导法则处理，分子为指数项的导数乘分母，减去指数项乘分母的导数。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M116] 求 y=exp(3·x)/(x + 2) 的一阶导数。",
+          "answer": "(3·x + 5)·exp(3·x)/(x + 2)^2",
+          "analysis": "按商的求导法则处理，分子为指数项的导数乘分母，减去指数项乘分母的导数。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M117] 曲线 2x²+3y²=5 在点 (1,1) 的切线斜率是多少？",
+          "answer": "D",
+          "analysis": "隐式求导得 4x+6y·y′=0，代入给定点。",
+          "category": "一元函数微分学",
+          "options": {
+            "A": "3/2",
+            "B": "2/3",
+            "C": "−3/2",
+            "D": "−2/3"
+          }
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M118] 曲线 3x²+2y²=14 在点 (2,1) 的切线斜率是多少？",
+          "answer": "−3",
+          "analysis": "隐式求导得 6x+4y·y′=0，代入给定点。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M119] 参数曲线 x=t^2 + t、y=t^3 + 2·t 在 t=1 处的 dy/dx 等于多少？",
+          "answer": "5/3",
+          "analysis": "分别求 dy/dt、dx/dt，再计算两者之商。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M120] 参数曲线 x=t^2 + 2·t、y=t^3 + 3·t 在 t=1 处的 dy/dx 等于多少？",
+          "answer": "B",
+          "analysis": "分别求 dy/dt、dx/dt，再计算两者之商。",
+          "category": "一元函数微分学",
+          "options": {
+            "A": "4/5",
+            "B": "3/2",
+            "C": "5/4",
+            "D": "1"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M121] 在 [1,3] 上对 f(x)=2·x^2 + 6·x 应用拉格朗日中值定理。求中值点 c。",
+          "answer": "2",
+          "analysis": "割线斜率为 14，令 f′(c)=4c+6=14，解得 c。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M122] 在 [1,3] 上对 f(x)=3·x^2 + 15·x 应用拉格朗日中值定理。求中值点 c。",
+          "answer": "2",
+          "analysis": "割线斜率为 27，令 f′(c)=6c+15=27，解得 c。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M123] 求 f(x)=(x − 1)^2 − 3 在 [0,4] 上的最大值、最小值和对应点。",
+          "answer": "最大值 6，在 x=4 取到；最小值 −3，在 x=1 取到。",
+          "analysis": "唯一驻点为 x=1，比较两端点与驻点。左端值为 -2，右端值为 6。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M124] 求 f(x)=(x − 2)^2 − 2 在 [0,5] 上的最大值、最小值和对应点。",
+          "answer": "最大值 7，在 x=5 取到；最小值 −2，在 x=2 取到。",
+          "analysis": "唯一驻点为 x=2，比较两端点与驻点。左端值为 2，右端值为 7。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M125] 求曲线 y=(2x+1)/(x−4) 的水平渐近线和铅直渐近线。",
+          "answer": "D",
+          "analysis": "求 x→+∞ 的极限得到水平渐近线；分母在给定点为 0 而分子非零，单侧趋于无穷。",
+          "category": "一元函数微分学",
+          "options": {
+            "A": "y=1；x=4。",
+            "B": "y=4；x=2。",
+            "C": "y=2；x=−4。",
+            "D": "y=2；x=4。"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M126] 求曲线 y=(3x+1)/(x−6) 的水平渐近线和铅直渐近线。",
+          "answer": "y=3；x=6。",
+          "analysis": "求 x→+∞ 的极限得到水平渐近线；分母在给定点为 0 而分子非零，单侧趋于无穷。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M127] 某矩形的一边长为 x（m），邻边长为 16−2x（m），两边均为正。求最大面积及对应两边长。",
+          "answer": "最大面积 32 m²，两边长分别为 4 m 和 8 m。",
+          "analysis": "面积是开口向下的二次函数。一阶导数由正变负的点给出最大值。",
+          "category": "一元函数微分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M128] 某矩形的一边长为 x（m），邻边长为 18−3x（m），两边均为正。求最大面积及对应两边长。",
+          "answer": "最大面积 27 m²，两边长分别为 3 m 和 9 m。",
+          "analysis": "面积是开口向下的二次函数。一阶导数由正变负的点给出最大值。",
+          "category": "一元函数微分学"
+        }
+      ]
+    },
+    {
+      "title": "四川专升本｜第 2 批｜高等数学｜一元积分与空间几何",
+      "description": "专项练习 M129–M154，共 26 道，计分和时长可按训练需要调整。",
+      "duration": 60,
+      "passScore": 60,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 2,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M129] 若 F′(x)=G′(x) 在区间 I 上处处成立，则 F(x)−G(x) 在 I 上为常数。",
+          "answer": "A",
+          "analysis": "差函数的导数为零；在区间上用拉格朗日中值定理即可。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M130] 求不定积分 ∫(3·x^3 − 5·x^2 + 2)dx。",
+          "answer": "3·x^4/4 − 5·x^3/3 + 2·x+C",
+          "analysis": "利用线性性质逐项按幂函数积分。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M131] 求 ∫3x/(2+x²) dx。",
+          "answer": "3·log(x^2 + 2)/2+C",
+          "analysis": "令 u=2+x²，则 du=2x dx，积分化为对 1/u 的积分。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M132] 求 ∫4x/(3+x²) dx。",
+          "answer": "2·log(x^2 + 3)+C",
+          "analysis": "令 u=3+x²，则 du=2x dx，积分化为对 1/u 的积分。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M133] 求 ∫x sin(2x) dx，并写出分部积分的取法。",
+          "answer": "−x·cos(2·x)/2 + sin(2·x)/4+C；取 u=x，dv=sin(2x)dx。",
+          "analysis": "先求 v，再用 ∫u dv=uv−∫v du。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M134] 求 ∫x sin(3x) dx，并写出分部积分的取法。",
+          "answer": "−x·cos(3·x)/3 + sin(3·x)/9+C；取 u=x，dv=sin(3x)dx。",
+          "analysis": "先求 v，再用 ∫u dv=uv−∫v du。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M135] 在 x>0 上求 ∫dx/[(x+1)(x+3)]。",
+          "answer": "B",
+          "analysis": "部分分式系数为 ±1/2；先拆成两个一次分母，再用对数积分公式。",
+          "category": "一元函数积分学",
+          "options": {
+            "A": "log(x+3)−log(x+1)+C",
+            "B": "log(x + 1)/2 − log(x + 3)/2+C",
+            "C": "ln(x+1)+ln(x+3)+C",
+            "D": "(1/2)log(x+1)+C"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M136] 在 x>0 上求 ∫dx/[(x+2)(x+4)]。",
+          "answer": "log(x + 2)/2 − log(x + 4)/2+C",
+          "analysis": "部分分式系数为 ±1/2；先拆成两个一次分母，再用对数积分公式。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M137] 若 H(x)=∫₀^(2+3x) sin(t)dt，求 H′(x)。",
+          "answer": "3·sin(3·x + 2)",
+          "analysis": "先用变上限积分求导，再乘上限的导数。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M138] 若 H(x)=∫₀^(3+2x) sin(t)dt，求 H′(x)。",
+          "answer": "2·sin(2·x + 3)",
+          "analysis": "先用变上限积分求导，再乘上限的导数。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M139] 求定积分 ∫ 从 2 到 4 的 x/(1+x²) dx。",
+          "answer": "log(17/5)/2",
+          "analysis": "令 u=1+x²，积分变为 (1/2)∫du/u，随换元同步改变上下限。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M140] 求定积分 ∫ 从 3 到 5 的 x/(1+x²) dx。",
+          "answer": "log(13/5)/2",
+          "analysis": "令 u=1+x²，积分变为 (1/2)∫du/u，随换元同步改变上下限。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M141] 求广义积分 ∫ 从 2 到 +∞ 的 x^(−2) dx。",
+          "answer": "1/2",
+          "analysis": "先把上限改为有限的 R，按幂函数求原函数，再令 R→+∞。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M142] 求广义积分 ∫ 从 2 到 +∞ 的 x^(−4) dx。",
+          "answer": "1/24",
+          "analysis": "先把上限改为有限的 R，按幂函数求原函数，再令 R→+∞。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M143] 求 y=x² 与 y=3x 围成区域的面积。",
+          "answer": "9/2",
+          "analysis": "联立两式得交点横坐标 0、3；在该区间用直线值减去抛物线值再积分。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M144] 求 y=x² 与 y=4x 围成区域的面积。",
+          "answer": "32/3",
+          "analysis": "联立两式得交点横坐标 0、4；在该区间用直线值减去抛物线值再积分。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M145] 由 y=x、y=0、x=2 围成的平面图形绕 x 轴旋转一周。求体积。",
+          "answer": "8·pi/3",
+          "analysis": "垂直于 x 轴的截面为半径 x 的圆，积分截面面积 πx²。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M146] 由 y=x、y=0、x=3 围成的平面图形绕 x 轴旋转一周。求体积。",
+          "answer": "C",
+          "analysis": "垂直于 x 轴的截面为半径 x 的圆，积分截面面积 πx²。",
+          "category": "一元函数积分学",
+          "options": {
+            "A": "16·π/3",
+            "B": "4·π/3",
+            "C": "9·pi",
+            "D": "4·π"
+          }
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M147] 求向量 (1, 1, −1) 与 (3, 0, 2) 的向量积（按给定次序）。",
+          "answer": "(2, −5, −3)",
+          "analysis": "按叉积坐标公式计算，交换次序会整体变号。",
+          "category": "向量代数与空间解析几何"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M148] 求向量 (2, 1, −1) 与 (4, 0, 2) 的向量积（按给定次序）。",
+          "answer": "(2, −8, −4)",
+          "analysis": "按叉积坐标公式计算，交换次序会整体变号。",
+          "category": "向量代数与空间解析几何"
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M149] 求与向量 (1, 2, 4) 同向的单位向量。",
+          "answer": "(sqrt(21)/21, 2·sqrt(21)/21, 4·sqrt(21)/21)",
+          "analysis": "用各分量除以向量的模，方向保持一致。",
+          "category": "向量代数与空间解析几何"
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M150] 求与向量 (1, 3, 2) 同向的单位向量。",
+          "answer": "(sqrt(14)/14, 3·sqrt(14)/14, sqrt(14)/7)",
+          "analysis": "用各分量除以向量的模，方向保持一致。",
+          "category": "向量代数与空间解析几何"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M151] 求点 (3, 0, 2) 到平面 2x−2y+z−1=0 的距离。",
+          "answer": "7/3",
+          "analysis": "把点代入平面方程取绝对值，再除以法向量的长度 3。",
+          "category": "向量代数与空间解析几何"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M152] 求点 (5, 0, 3) 到平面 2x−2y+z−1=0 的距离。",
+          "answer": "4",
+          "analysis": "把点代入平面方程取绝对值，再除以法向量的长度 3。",
+          "category": "向量代数与空间解析几何"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M153] 写出过点 (0,1,2) 且垂直于方向向量为 (1, 2, −3) 的直线的平面方程。",
+          "answer": "x + 2·y − 3·z + 4=0",
+          "analysis": "该直线的方向向量可作平面法向量，使用点法式。",
+          "category": "向量代数与空间解析几何"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M154] 写出过点 (0,1,2) 且垂直于方向向量为 (1, 4, −1) 的直线的平面方程。",
+          "answer": "x + 4·y − z − 2=0",
+          "analysis": "该直线的方向向量可作平面法向量，使用点法式。",
+          "category": "向量代数与空间解析几何"
+        }
+      ]
+    },
+    {
+      "title": "四川专升本｜第 2 批｜高等数学｜多元微积分、级数与微分方程",
+      "description": "专项练习 M155–M180，共 26 道，计分和时长可按训练需要调整。",
+      "duration": 60,
+      "passScore": 63,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M155] 求 f(x,y)=x^2·y^3 + 2·x·y 在 (1,2) 处的混合偏导 fₓᵧ。",
+          "answer": "26",
+          "analysis": "先固定 y 对 x 求偏导，再固定 x 对 y 求偏导，代入给定点。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M156] 求 f(x,y)=x^3·y^2 + 2·x·y 在 (1,2) 处的混合偏导 fₓᵧ。",
+          "answer": "14",
+          "analysis": "先固定 y 对 x 求偏导，再固定 x 对 y 求偏导，代入给定点。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M157] 设 z=ln(x^2 + 2·y^2 + 3)，求点 (1,1) 处的 zₓ。",
+          "answer": "1/3",
+          "analysis": "对 x 求偏导时把 y 视为常数，再把坐标代入。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 2,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M158] 二元函数的两个偏导数在一点存在，必能推出它在该点可微。",
+          "answer": "B",
+          "analysis": "反例 f(0,0)=0，其他点 f(x,y)=xy/(x²+y²)。原点两偏导均为零，但沿 x=y 趋近原点时函数恒为 1/2，原点不连续。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M159] 由 x²+3y²+z²=20 在 (1,1,4) 附近确定 z=z(x,y)。求该点的全微分。",
+          "answer": "dz=−(dx+3dy)/4",
+          "analysis": "分别对 x、y 隐式求导，代入给定点，再用 dz=zₓdx+zᵧdy。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M160] 由 x²+4y²+z²=30 在 (1,1,5) 附近确定 z=z(x,y)。求该点的全微分。",
+          "answer": "dz=−(dx+4dy)/5",
+          "analysis": "分别对 x、y 隐式求导，代入给定点，再用 dz=zₓdx+zᵧdy。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M161] 求 f(x,y)=x^2 − 4·x + 2·y^2 + 4·y + 3 的极值及取值点。",
+          "answer": "在 (2,−1) 取极小值 −3，也是全局最小值；无极大值。",
+          "analysis": "配方后为两个非负平方项与常数之和，平方项同时为零时最小。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M162] 求 f(x,y)=x^2 − 6·x + 2·y^2 + 8·y + 14 的极值及取值点。",
+          "answer": "在 (3,−2) 取极小值 −3，也是全局最小值；无极大值。",
+          "analysis": "配方后为两个非负平方项与常数之和，平方项同时为零时最小。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M163] 求 ∬_D xy dA，其中 D=[0,2]×[0,1]。",
+          "answer": "1",
+          "analysis": "将矩形上的二重积分写为两次一元积分，或直接相乘两个一元积分。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M164] 求 ∬_D xy dA，其中 D=[0,3]×[0,2]。",
+          "answer": "9",
+          "analysis": "将矩形上的二重积分写为两次一元积分，或直接相乘两个一元积分。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M165] 求由 x=0、y=0、x+y=1 围成的三角形区域 D 上的 ∬_D 1 dA。",
+          "answer": "1/2",
+          "analysis": "积分等于区域面积。也可先对 y 从 0 积到 1−x，再对 x 从 0 积到 1。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M166] 求由 x=0、y=0、x+y=3 围成的三角形区域 D 上的 ∬_D 1 dA。",
+          "answer": "9/2",
+          "analysis": "积分等于区域面积。也可先对 y 从 0 积到 3−x，再对 x 从 0 积到 3。",
+          "category": "多元函数微分学与二重积分"
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M167] 求几何级数 ∑（n 从 0 到 ∞）(−1/3)^n 的和。",
+          "answer": "3/4",
+          "analysis": "首项是 1，公比的绝对值小于 1，使用无穷等比级数求和公式。",
+          "category": "无穷级数"
+        },
+        {
+          "type": 2,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M168] 将一个收敛级数的前十项改为任意有限实数，它仍收敛。",
+          "answer": "A",
+          "analysis": "从第十项起，每个部分和相对原部分和只差一个常数。",
+          "category": "无穷级数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M169] 用比值判别法判断 ∑（n 从 1 到 ∞）n^2/4^n 的敛散性。",
+          "answer": "收敛；相邻两项之比的极限为 1/4。",
+          "analysis": "正项级数的相邻项比极限小于 1 时收敛。",
+          "category": "无穷级数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M170] 用比值判别法判断 ∑（n 从 1 到 ∞）n^3/5^n 的敛散性。",
+          "answer": "收敛；相邻两项之比的极限为 1/5。",
+          "analysis": "正项级数的相邻项比极限小于 1 时收敛。",
+          "category": "无穷级数"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M171] 求幂级数 ∑（n 从 1 到 ∞）(x−2)^n/(n²·3^n) 的收敛半径。",
+          "answer": "A",
+          "analysis": "比值的极限为 |x−2|/3，令其小于 1 即得半径。",
+          "category": "无穷级数",
+          "options": {
+            "A": "3",
+            "B": "1/3",
+            "C": "4",
+            "D": "9"
+          }
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M172] 求幂级数 ∑（n 从 1 到 ∞）(x−3)^n/(n²·5^n) 的收敛半径。",
+          "answer": "5",
+          "analysis": "比值的极限为 |x−3|/5，令其小于 1 即得半径。",
+          "category": "无穷级数"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M173] 求 sin x 的麦克劳林展开中 x^3 的系数。",
+          "answer": "−1/6",
+          "analysis": "从 sin x=x−x³/3!+x⁵/5!−⋯ 中读出对应项系数。",
+          "category": "无穷级数"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M174] 求 sin x 的麦克劳林展开中 x^5 的系数。",
+          "answer": "1/120",
+          "analysis": "从 sin x=x−x³/3!+x⁵/5!−⋯ 中读出对应项系数。",
+          "category": "无穷级数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M175] 求初值问题 y′=3y，y(0)=4 的解。",
+          "answer": "y=4·exp(3·x)",
+          "analysis": "分离变量后积分得 y=Ce^(3x)，用初值确定 C。",
+          "category": "常微分方程"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M176] 求初值问题 y′=5y，y(0)=2 的解。",
+          "answer": "A",
+          "analysis": "分离变量后积分得 y=Ce^(5x)，用初值确定 C。",
+          "category": "常微分方程",
+          "options": {
+            "A": "y=2·exp(5·x)",
+            "B": "y=2·exp(−5·x)",
+            "C": "y=5·exp(2·x)",
+            "D": "y=2+5·x"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M177] 求 y″+5y′+6y=0 的通解。",
+          "answer": "y=C₁e^(−2x)+C₂e^(−3x)。",
+          "analysis": "特征方程 r²+5r+6=0 的两根是 −2、−3。",
+          "category": "常微分方程"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M178] 求 y″+9y′+20y=0 的通解。",
+          "answer": "y=C₁e^(−4x)+C₂e^(−5x)。",
+          "analysis": "特征方程 r²+9r+20=0 的两根是 −4、−5。",
+          "category": "常微分方程"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M179] 对 y″+3y′+2y=e^(2x)，写出待定系数法可用的特解形式，无需求系数。",
+          "answer": "yₚ=Ae^(2x)。",
+          "analysis": "右端指数对应的数并非特征根，直接取同型试探函数。",
+          "category": "常微分方程"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M180] 对 y″+5y′+6y=e^(3x)，写出待定系数法可用的特解形式，无需求系数。",
+          "answer": "yₚ=Ae^(3x)。",
+          "analysis": "右端指数对应的数并非特征根，直接取同型试探函数。",
+          "category": "常微分方程"
+        }
+      ]
+    },
+    {
+      "title": "四川专升本｜第 2 批｜高等数学｜线性代数",
+      "description": "专项练习 M181–M200，共 20 道，计分和时长可按训练需要调整。",
+      "duration": 45,
+      "passScore": 47,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M181] 计算行列式 det[[2, 1], [3, 5]]。",
+          "answer": "7",
+          "analysis": "[[2, 1], [3, 5]] 的主对角线乘积减去副对角线乘积。",
+          "category": "线性代数"
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M182] 计算行列式 det[[4, 1], [3, 7]]。",
+          "answer": "25",
+          "analysis": "[[4, 1], [3, 7]] 的主对角线乘积减去副对角线乘积。",
+          "category": "线性代数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M183] 计算 det[[2, 0, 2], [0, 4, 1], [1, 0, 3]]，写出一种简便展开。",
+          "answer": "16",
+          "analysis": "第二列仅有一个非零元，按第二列展开，余子式为二阶行列式。",
+          "category": "线性代数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M184] 计算 det[[3, 0, 2], [0, 5, 1], [1, 0, 3]]，写出一种简便展开。",
+          "answer": "35",
+          "analysis": "第二列仅有一个非零元，按第二列展开，余子式为二阶行列式。",
+          "category": "线性代数"
+        },
+        {
+          "type": 2,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M185] 对两个同阶可逆矩阵，(AB)⁻¹=A⁻¹B⁻¹ 一定成立。",
+          "answer": "B",
+          "analysis": "一般有 (AB)⁻¹=B⁻¹A⁻¹；交换顺序需要另有可交换条件。",
+          "category": "线性代数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M186] 设 A=[[1, 4], [0, 1]]、B=[[1, 0], [5, 1]]，求 AB。",
+          "answer": "[[21, 4], [5, 1]]",
+          "analysis": "积的每个元素由 A 的对应行与 B 的对应列作数量积。",
+          "category": "线性代数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M187] 求 A=[[1, 2], [3, 5]] 的逆矩阵。",
+          "answer": "[[−5, 2], [3, −1]]",
+          "analysis": "二阶行列式为 −1，用二阶伴随矩阵公式。",
+          "category": "线性代数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M188] 求 A=[[1, 3], [4, 11]] 的逆矩阵。",
+          "answer": "[[−11, 3], [4, −1]]",
+          "analysis": "二阶行列式为 −1，用二阶伴随矩阵公式。",
+          "category": "线性代数"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M189] 求矩阵 [[1, 2, 2], [4, 8, 8], [0, 1, −1]] 的秩。",
+          "answer": "A",
+          "analysis": "第二行为第一行的倍数，第一行和第三行线性无关。",
+          "category": "线性代数",
+          "options": {
+            "A": "2",
+            "B": "3",
+            "C": "1",
+            "D": "0"
+          }
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M190] 求矩阵 [[1, 3, 2], [5, 15, 10], [0, 1, −1]] 的秩。",
+          "answer": "2",
+          "analysis": "第二行为第一行的倍数，第一行和第三行线性无关。",
+          "category": "线性代数"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M191] 设 A 是三阶矩阵，det A=3，求 det(2Aᵀ)。",
+          "answer": "24",
+          "analysis": "转置不改变行列式，三行各乘同一数时行列式乘该数的三次方。",
+          "category": "线性代数"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M192] 设 A 是三阶矩阵，det A=5，求 det(3Aᵀ)。",
+          "answer": "135",
+          "analysis": "转置不改变行列式，三行各乘同一数时行列式乘该数的三次方。",
+          "category": "线性代数"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M193] 解线性方程组 x+y=5、2x+3y=12。",
+          "answer": "A",
+          "analysis": "第二式减去第一式的适当倍数消去 x，回代求 x。",
+          "category": "线性代数",
+          "options": {
+            "A": "x=3，y=2。",
+            "B": "无解。",
+            "C": "x=2，y=3。",
+            "D": "有无穷多解。"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M194] 解线性方程组 x+y=7、3x+4y=24。",
+          "answer": "x=4，y=3。",
+          "analysis": "第二式减去第一式的适当倍数消去 x，回代求 x。",
+          "category": "线性代数"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 5,
+          "content": "[M195] 求齐次方程组 x+2y+3z=0、y+z=0 的一组基础解系。",
+          "answer": "(−1, −1, 1)",
+          "analysis": "取 z 为自由变量。令 z=1，从第二式求 y，再由第一式求 x。",
+          "category": "线性代数"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 5,
+          "content": "[M196] 求齐次方程组 x+4y+5z=0、y+z=0 的一组基础解系。",
+          "answer": "(−1, −1, 1)",
+          "analysis": "取 z 为自由变量。令 z=1，从第二式求 y，再由第一式求 x。",
+          "category": "线性代数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M197] 三元线性方程组的增广矩阵是 [[1, 2, 5, 1], [0, 0, 1, 0], [0, 0, 0, 1]]。判断有解情况并说明。",
+          "answer": "无解。",
+          "analysis": "增广矩阵最后一行对应 0=1，方程组矛盾。",
+          "category": "线性代数"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M198] 三元线性方程组的增广矩阵是 [[1, 3, 7, 1], [0, 0, 1, 0], [0, 0, 0, 1]]。判断有解情况。",
+          "answer": "D",
+          "analysis": "增广矩阵最后一行对应 0=1，方程组矛盾。",
+          "category": "线性代数",
+          "options": {
+            "A": "有唯一解。",
+            "B": "无法从该增广矩阵判断。",
+            "C": "有无穷多解。",
+            "D": "无解。"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M199] 向量 w=(2, −1, 3) 能否由 u=(1, 0, 2)、v=(0, 1, 1) 线性表示？若能，写出表示。",
+          "answer": "能，w=2u−v。",
+          "analysis": "前两坐标决定系数 2、−1；代入第三坐标验证。",
+          "category": "线性代数"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M200] 向量 w=(2, −1, 4) 能否由 u=(1, 0, 3)、v=(0, 1, 2) 线性表示？若能，写出表示。",
+          "answer": "能，w=2u−v。",
+          "analysis": "前两坐标决定系数 2、−1；代入第三坐标验证。",
+          "category": "线性代数"
+        }
+      ]
+    }
+  ]
+}
