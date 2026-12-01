@@ -1,0 +1,290 @@
+{
+  "bank": {
+    "name": "四川专升本新编专项题库｜高等数学",
+    "subject": "高等数学",
+    "description": "原创专项练习题库。"
+  },
+  "exams": [
+    {
+      "title": "四川专升本｜第 3 批｜高等数学｜定积分（去重版）",
+      "duration": 65,
+      "paperType": "专项训练",
+      "description": "查重后保留 27 道，题号和原题分值见卷内题目。",
+      "questions": [
+        {
+          "type": 2,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[M203] 若 f 在 [0,1] 上连续且 f(x)>0，则 ∫₀¹ f(x)dx>0。",
+          "answer": "A",
+          "analysis": "连续函数在闭区间取到最小值，且最小值大于 0，积分至少等于这个最小值。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[M204] 判断 ∫₂² (x+5)dx 的值。",
+          "answer": "A",
+          "analysis": "积分上下限相同，定积分为 0。",
+          "category": "一元函数积分学",
+          "options": {
+            "A": "0",
+            "B": "7",
+            "C": "2",
+            "D": "14"
+          }
+        },
+        {
+          "type": 3,
+          "difficulty": 1,
+          "score": 3,
+          "content": "[M205] 若 F(x)=∫₁ˣ (t²−1)dt，求 F′(2)。",
+          "answer": "3",
+          "analysis": "微积分基本定理给出 F′(x)=x²−1，代入 x=2。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M206] 若 F(x)=∫_{2x}¹ e^(t²)dt，求 F′(0)。",
+          "answer": "−2",
+          "analysis": "可先交换上下限，再用变上限求导与链式法则，F′(x)=−2e^(4x²)。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M207] 若 G(x)=∫ 从 x² 到 x+1 的 (t+1)dt，求 G′(1)。",
+          "answer": "−1",
+          "analysis": "导数为 (x+2)−2x(x²+1)，在 x=1 处为 3−4。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M208] 设 f 为连续偶函数且 ∫₀³ f(x)dx=4，则 ∫₋₃³ [f(x)+x]dx 等于多少？",
+          "answer": "D",
+          "analysis": "f 在对称区间的积分为 8；x 为奇函数，积分为 0。",
+          "category": "一元函数积分学",
+          "options": {
+            "A": "0",
+            "B": "4",
+            "C": "12",
+            "D": "8"
+          }
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M210] 计算 ∫₀¹ x/(1+x²)³ dx。",
+          "answer": "3/16",
+          "analysis": "取 u=1+x²，则积分为 (1/2)∫₁² u⁻³du=[−1/(4u²)]₁²=3/16。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M211] 用换元法计算 ∫₀² x√(4−x²) dx。",
+          "answer": "8/3",
+          "analysis": "令 u=4−x²，du=−2x dx，上下限从 4 到 0，反向后得 (1/2)∫₀⁴ √u du=8/3。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M212] 计算 ∫₀^(π/2) sin x cos³x dx。",
+          "answer": "1/4",
+          "analysis": "令 u=cos x，换元后得到 ∫₀¹ u³du。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M213] 若用 u=2x+1 计算 ∫₀² (2x)/(2x+1) dx，换元后的积分是哪个？",
+          "answer": "C",
+          "analysis": "由 2x=u−1、dx=du/2，且两个新端点为 1、5。",
+          "category": "一元函数积分学",
+          "options": {
+            "A": "(1/2)∫₀² (u−1)/u du",
+            "B": "∫₁⁵ (u−1)/u du",
+            "C": "(1/2)∫₁⁵ (u−1)/u du",
+            "D": "(1/2)∫₁⁵ u/(u−1) du"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M214] 计算 ∫₀¹ x eˣ dx，并给出分部积分的取法。",
+          "answer": "1。取 u=x、dv=eˣdx。",
+          "analysis": "原函数可取 (x−1)eˣ，代入得 0−(−1)=1。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M215] 计算 ∫₁ᵉ ln x dx，写出关键步骤。",
+          "answer": "1",
+          "analysis": "取 u=ln x、dv=dx，得原函数 xln x−x，代入得 0−(−1)=1。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M216] 计算 ∫₀^π x cos x dx。",
+          "answer": "−2",
+          "analysis": "分部积分取 u=x，dv=cos x dx，得边界项 [x sin x]₀^π=0，剩余项 −∫₀^π sin x dx=−2。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 5,
+          "content": "[M217] 计算 ∫₀¹ (x²+x)/(x+2) dx。",
+          "answer": "−1/2+2ln(3/2)",
+          "analysis": "先用多项式除法得 x−1+2/(x+2)，三项逐项积分。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M218] ∫₂^∞ 1/x dx 的敛散性如何？",
+          "answer": "C",
+          "analysis": "先积分至 R，得 ln R−ln 2，R→∞ 时无界。",
+          "category": "一元函数积分学",
+          "options": {
+            "A": "收敛到 1/2",
+            "B": "收敛到 0",
+            "C": "发散到 +∞",
+            "D": "收敛到 ln 2"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M219] 求广义积分 ∫₀^∞ e^(−2x) dx。",
+          "answer": "1/2",
+          "analysis": "积分至 R 得 (1−e^(−2R))/2，令 R→∞。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 3,
+          "difficulty": 2,
+          "score": 3,
+          "content": "[M220] 求广义积分 ∫₁^∞ dx/(x+1)²。",
+          "answer": "1/2",
+          "analysis": "在 [1,R] 上积分得 1/2−1/(R+1)，取极限。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M221] 求曲线 y=x−1 在区间 [0,3] 上与 x 轴以及两条竖直边界围出的总面积。",
+          "answer": "5/2",
+          "analysis": "分界点 x=1。面积为 ∫₀¹ (1−x)dx+∫₁³ (x−1)dx=1/2+2。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M222] 求由 y=4−x² 与 x 轴围成的图形面积。",
+          "answer": "32/3",
+          "analysis": "交点为 x=±2，面积为 2∫₀²(4−x²)dx=32/3。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M223] 由 y=x 与 y=x² 围成的图形面积是哪一个？",
+          "answer": "C",
+          "analysis": "交点为 0、1，在其间 x≥x²，面积为 ∫₀¹ (x−x²)dx。",
+          "category": "一元函数积分学",
+          "options": {
+            "A": "1/3",
+            "B": "0",
+            "C": "1/6",
+            "D": "1/2"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M224] 由 y=x²、y=0 和 x=2 围成的图形绕 x 轴旋转一周。求体积。",
+          "answer": "32π/5",
+          "analysis": "截面半径为 x²，面积为 πx⁴，在 [0,2] 上积分。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 5,
+          "content": "[M225] 由 y=x、y=x² 围成的图形绕 x 轴旋转一周。求体积。",
+          "answer": "2π/15",
+          "analysis": "在 [0,1] 上外半径 x、内半径 x²，积分 π(x²−x⁴)。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[M226] 已知连续函数 f 在 [0,2] 上满足 1≤f(x)≤3。推导定积分 ∫₀² f(x)dx 的上下界。",
+          "answer": "2≤∫₀² f(x)dx≤6。",
+          "analysis": "对常数下界 1、函数 f 与常数上界 3 使用定积分保序性。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 5,
+          "content": "[M227] 证明 ∫₀^(π/2) sin³x dx=∫₀^(π/2) cos³x dx。",
+          "answer": "对左式令 u=π/2−x。此时 sin x=cos u，dx=−du，上下限互换；反转上下限后得右式。",
+          "analysis": "用互余角关系及定积分换元，保留反转上下限的符号。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 2,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[M228] 若 f 连续且 ∫₋₁¹ f(x)dx=0，则必有 f(x)=0（对所有 x∈[−1,1]）。",
+          "answer": "B",
+          "analysis": "反例 f(x)=x，正负部分抵消，函数并非恒为零。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 5,
+          "content": "[M229] 求定积分 ∫₀² ∣x²−1∣ dx。",
+          "answer": "2",
+          "analysis": "在 x=1 处分段。∫₀¹ (1−x²)dx=2/3，∫₁² (x²−1)dx=4/3，两段相加得 2。",
+          "category": "一元函数积分学"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 5,
+          "content": "[M230] 设 H(x)=∫₀^{sin x} (1+t²)dt。求 H″(0)。",
+          "answer": "0",
+          "analysis": "H′=(1+sin²x)cos x。再用乘积法则，H″=2sin x cos²x−(1+sin²x)sin x，在零点两项均为零。",
+          "category": "一元函数积分学"
+        }
+      ]
+    }
+  ]
+}
