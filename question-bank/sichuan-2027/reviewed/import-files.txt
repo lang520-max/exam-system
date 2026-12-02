@@ -2,6 +2,13 @@ import/gk/gk-0001-0100-import.json
 reviewed/import/gk/gk-0101-0200-import.json
 reviewed/import/gk/gk-0201-0300-import.json
 reviewed/import/gk/gk-0301-0400-import.json
+import/gk/gk-supplement-1001-1060-import.json
+import/gk/gk-supplement-1061-1120-import.json
+import/gk/gk-supplement-1121-1160-import.json
+import/js/js-supplement-0001-0060-import.json
+import/js/js-supplement-0061-0120-import.json
+import/js/js-supplement-0121-0180-import.json
+import/js/js-supplement-0181-0187-import.json
 reviewed/import/sets-01-05/SC-ZSB-B02-C-import.json
 reviewed/import/sets-01-05/SC-ZSB-B02-E-import.json
 reviewed/import/sets-01-05/SC-ZSB-B02-M-import.json
@@ -19,3 +26,6 @@ reviewed/import/sets-01-05/SC-ZSB-english-import.json
 reviewed/import/sets-01-05/SC-ZSB-math-import.json
 import/yy/yy-0001-0100-import.json
 import/yy/yy-0101-0200-import.json
+import/yy/yy-supplement-0201-0260-import.json
+import/yy/yy-supplement-0261-0320-import.json
+import/yy/yy-supplement-0321-0353-import.json

@@ -1,0 +1,924 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0201 至 YY-0230",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0201] A: Thanks for looking after my plants while I was away. B: _____ I'm glad they're doing well.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：容易。感谢对方帮忙，回应 You're welcome。",
+          "options": {
+            "A": "That's too bad.",
+            "B": "I couldn't agree more.",
+            "C": "I'm looking forward to it.",
+            "D": "You're welcome."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0202] A: Is this the line for returning books? B: _____ Returns are at the desk by the door.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：容易。后句把还书地点指向另一处，应用否定加说明。",
+          "options": {
+            "A": "Yes, please show me your books.",
+            "B": "No, the books are due tomorrow.",
+            "C": "Yes, it is.",
+            "D": "No, it's for picking up books."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0203] A: I'm sorry I left your umbrella on the bus. B: _____ I have another one at home.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：较易。B 表示此事无妨，并给出家里还有一把的理由。",
+          "options": {
+            "A": "I doubt it.",
+            "B": "Mind your own business.",
+            "C": "That's exactly how I feel.",
+            "D": "Don't worry about it."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0204] A: Do you want me to print the whole report? B: _____ We only need the last two pages for this meeting.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：较易。所需范围为末两页，与第一项一致。",
+          "options": {
+            "A": "Please leave those two out.",
+            "B": "Just print the final pages, please.",
+            "C": "Yes, but print it after the meeting.",
+            "D": "Could you make a full copy?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0205] A: My parcel hasn't arrived, but the website says it was delivered. B: _____ Sometimes the driver leaves items with the front desk.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较易。后一句给出检查前台的具体理由。",
+          "options": {
+            "A": "Why don't you try a different delivery company next time?",
+            "B": "Did you write down your own address?",
+            "C": "Have you checked with reception?",
+            "D": "Would you like me to mail another parcel to you now?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0206] A: I'd like to work on Friday, but I have an exam at two. B: _____ The evening shift begins at six.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：中等。六点上班避开两点考试，B 在提出可行的替代安排。",
+          "options": {
+            "A": "Can you take the exam after your shift?",
+            "B": "Two o'clock is the only time available.",
+            "C": "You could take the later shift instead.",
+            "D": "I'll ask you to come in before the exam."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0207] A: Are you saying we should cancel the book fair? B: _____ I only want to move it indoors if the rain continues.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：中等。B 纠正 A 的理解，后续明确说明想保留活动并有条件改场地。",
+          "options": {
+            "A": "Not quite.",
+            "B": "I'd rather not discuss the weather.",
+            "C": "I certainly am.",
+            "D": "It's already indoors."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0208] A: The report is due today and the printer is out of paper. B: _____ I'll take the file to the office across the hall.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：中等。B 下一句需要带着该文件去有打印条件的地方，第一项顺接。",
+          "options": {
+            "A": "The report has too many pages.",
+            "B": "I don't think we have an office here.",
+            "C": "Let's wait until tomorrow.",
+            "D": "Send it to me now."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0209] A: Your advertisement promises delivery by Friday, but now you say Monday. B: _____ Would you prefer to collect it yourself on Friday or receive it on Monday?",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较难。第一项承认时间冲突并引出两个选择。",
+          "options": {
+            "A": "I see why the delay is a problem. Let me give you two options.",
+            "B": "The promise was only about what time we would open.",
+            "C": "I can't guarantee Friday because you chose to collect it.",
+            "D": "If you can wait until Monday, you don't need to decide."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0210] A: I won't be able to attend the lesson. Could you tell me what I miss? B: _____ I'll send you the handout when the lesson ends.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较易。答应请求，并明确给讲义的时间。",
+          "options": {
+            "A": "Of course.",
+            "B": "No, the lesson hasn't ended.",
+            "C": "I'd rather attend first.",
+            "D": "I don't know where you were."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0211] Amy is eighteen and has one brother and one sister. _____ of them is older than she is. Her brother is two years younger and her sister is only six.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。兄妹都比 Amy 小，两者都不为 neither。",
+          "options": {
+            "A": "Both",
+            "B": "Either",
+            "C": "All",
+            "D": "Neither"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0212] Could you give me _____ on how to use this machine? I've never used one before.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：容易。advice 不可数，用 some 修饰。",
+          "options": {
+            "A": "some advice",
+            "B": "two advices",
+            "C": "an advice",
+            "D": "many advice"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0213] Our bus leaves _____ half past seven tomorrow morning.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。具体时刻前用 at。",
+          "options": {
+            "A": "in",
+            "B": "for",
+            "C": "until",
+            "D": "at"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0214] She asked the cashier to give her a _____ after she paid for the notebook.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：容易。receipt 是付款后取得的收据。",
+          "options": {
+            "A": "receipt",
+            "B": "review",
+            "C": "regret",
+            "D": "recipe"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0215] The jacket is too large. Could I try on a _____ one?",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：容易。和当前外套比较尺寸，用 smaller。",
+          "options": {
+            "A": "more small",
+            "B": "smaller",
+            "C": "smallly",
+            "D": "smallest"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0216] Please _____ your name and phone number on the first line of the form.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：容易。祈使句使用动词原形。",
+          "options": {
+            "A": "write",
+            "B": "writing",
+            "C": "writes",
+            "D": "wrote"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0217] The hall was so _____ that we could hear the rain outside.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：较易。be 后面用形容词作表语，so 修饰原级。",
+          "options": {
+            "A": "quiet",
+            "B": "quietness",
+            "C": "quietly",
+            "D": "quieter"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0218] We had _____ chairs for six people, so two people stood.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：较易。只有四把椅子才解释两人站着。",
+          "options": {
+            "A": "only four",
+            "B": "more than six",
+            "C": "at least six",
+            "D": "exactly six"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0219] I haven't seen Mr. Han _____ he moved to another city.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：较易。表示从某个过去事件起至今，用 since 引导时间从句。",
+          "options": {
+            "A": "during",
+            "B": "while",
+            "C": "for",
+            "D": "since"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0220] The staff will keep the door open _____ the last participant arrives.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：较易。until 引导持续状态结束的时间点。",
+          "options": {
+            "A": "since",
+            "B": "despite",
+            "C": "until",
+            "D": "during"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0221] The class _____ a meeting in Room 105 every Monday, but this week it will meet online.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。every Monday 描述通常的安排，主语用单数时选 holds。",
+          "options": {
+            "A": "held tomorrow",
+            "B": "holds",
+            "C": "holded",
+            "D": "has holding"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0222] The list includes pens, pencils _____ erasers.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。并列列举的最后两项用 and。",
+          "options": {
+            "A": "since",
+            "B": "and",
+            "C": "yet",
+            "D": "so"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0223] I did not know the phone number, so I _____ it up in the directory.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。look up 表示查阅信息。",
+          "options": {
+            "A": "picked",
+            "B": "looked",
+            "C": "gave",
+            "D": "brought"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0224] My aunt lives upstairs. We live on the floor _____ her apartment.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。楼层关系应选择 below her apartment。",
+          "options": {
+            "A": "during",
+            "B": "below",
+            "C": "between",
+            "D": "across"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0225] I borrowed _____ useful guide to local birds from the library.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。useful 以辅音音素 /j/ 开头，且 guide 为单数。",
+          "options": {
+            "A": "an",
+            "B": "a",
+            "C": "any",
+            "D": "some"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0226] Parking is free for the first hour. After that, drivers are _____ five yuan an hour.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：较易。charge someone an amount 表示收费，主语 drivers 用被动形式。",
+          "options": {
+            "A": "charged",
+            "B": "changed",
+            "C": "chosen",
+            "D": "checked"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0227] The number of students choosing the afternoon class _____ increased since last week.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：中等。主语中心词 the number 为单数，与 has 搭配。",
+          "options": {
+            "A": "are",
+            "B": "has",
+            "C": "were",
+            "D": "have"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0228] Gradually, driving in heavy rain _____ less stressful for her.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：中等。这里需要能接形容词补语、表示状态变化的系动词。",
+          "options": {
+            "A": "provided",
+            "B": "fell",
+            "C": "became",
+            "D": "occurred"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0229] The film was shown without subtitles, _____ made it hard for some viewers to follow.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。非限制性定语从句用 which 指代前面整件事。",
+          "options": {
+            "A": "where",
+            "B": "that",
+            "C": "what",
+            "D": "which"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0230] By the time we reached the meeting room, the speaker _____ her talk, so we could only read the notes.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：中等。结束早于叙述中的过去时点，用过去完成时。",
+          "options": {
+            "A": "was to finish",
+            "B": "had finished",
+            "C": "has finished",
+            "D": "finishes"
+          }
+        }
+      ]
+    },
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0231 至 YY-0260",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0231] The guide suggested _____ the north gate because the other entrance was closed.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：中等。suggest 后可接动名词作宾语。",
+          "options": {
+            "A": "using",
+            "B": "to use",
+            "C": "use",
+            "D": "used"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0232] No one could tell me _____ the bus would leave from the old stop or the new one.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：中等。or 给出二选一，whether 引导宾语从句。",
+          "options": {
+            "A": "whether",
+            "B": "that",
+            "C": "why",
+            "D": "who"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0233] The stairs are narrow, so please carry the boxes _____ instead of taking two at once.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：中等。instead of taking two at once 限定一次只搬一个。",
+          "options": {
+            "A": "at the same time",
+            "B": "on time",
+            "C": "one at a time",
+            "D": "from time to time"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0234] The longer we waited outside, _____ we became.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：中等。固定结构为 the＋比较级，the＋比较级。",
+          "options": {
+            "A": "colder",
+            "B": "the coldest",
+            "C": "the colder",
+            "D": "the more coldly"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0235] There's still time to leave a message, _____ we send it before the office closes.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：中等。provided that 表示有明确前提。",
+          "options": {
+            "A": "provided that",
+            "B": "now that",
+            "C": "as if",
+            "D": "even though"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0236] The workers had the damaged window _____ before the shop reopened.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。have＋宾语＋过去分词表示安排该物受到动作。",
+          "options": {
+            "A": "to be replaced",
+            "B": "replace",
+            "C": "replacing",
+            "D": "replaced"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0237] _____ by the change in the timetable, Mina arrived an hour early.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。过去分词表被动，Mina 因变动感到困惑。",
+          "options": {
+            "A": "Having confused",
+            "B": "Confusing",
+            "C": "To confuse",
+            "D": "Confused"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0238] This part of the road is closed today. We will have to _____ a different route.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：中等。take a route 表示选择路线。",
+          "options": {
+            "A": "set in",
+            "B": "carry out",
+            "C": "take",
+            "D": "make off"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0239] On the wall were three posters, none of _____ gave the date of the event.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：中等。none of which 构成非限制性定语从句。",
+          "options": {
+            "A": "what",
+            "B": "them",
+            "C": "which",
+            "D": "those"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0240] She kept the original receipt in case she _____ to change the size later.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。在过去语境用 needed 表示可能日后需要。",
+          "options": {
+            "A": "can need",
+            "B": "had needed yesterday",
+            "C": "will need",
+            "D": "needed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0241] The dentist explained that it would _____ a few days for the pain to go away.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：中等。it takes time for something to happen，主语为形式 it。",
+          "options": {
+            "A": "pay",
+            "B": "spend",
+            "C": "take",
+            "D": "cost"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0242] _____ he was offered a cheaper ticket, he chose the later train because it fitted his schedule.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。让步关系应用 Although 引导从句。",
+          "options": {
+            "A": "Despite of",
+            "B": "Because of",
+            "C": "Unless",
+            "D": "Although"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0243] She was pleased _____ the new part, because it fitted perfectly.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。be pleased with 是满意于事物的固定搭配。",
+          "options": {
+            "A": "in",
+            "B": "on",
+            "C": "by that",
+            "D": "with"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0244] Only by checking the date on each page _____ whether the reports cover the same week.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：较难。only 加方式状语置于句首，主句助动词移到主语前。",
+          "options": {
+            "A": "we can tell",
+            "B": "we tell",
+            "C": "can we tell",
+            "D": "can tell we"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0245] If Lina had saved the address last night, we _____ it now.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：较难。条件指过去，主句 now 指现在，用 would＋原形。",
+          "options": {
+            "A": "would know",
+            "B": "knew",
+            "C": "will know",
+            "D": "would have known yesterday"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0246] A repairman arrived, _____ to the wrong building by the first message.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：较难。先发生误指引且主语承受动作，用分词完成被动式。",
+          "options": {
+            "A": "having been sent",
+            "B": "having sent",
+            "C": "sending",
+            "D": "to send"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0247] I wish you _____ me before you signed the paper yesterday.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：较难。对过去已经发生的情况表示遗憾，用过去完成时。",
+          "options": {
+            "A": "would ask",
+            "B": "would have ask",
+            "C": "had asked",
+            "D": "asked tomorrow"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0248] It was the second interview that _____ whether we would get the job.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较难。强调结构还原为 The second interview determined...，谓语用有限形式。",
+          "options": {
+            "A": "to determine",
+            "B": "determined",
+            "C": "having determined",
+            "D": "determining"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0249] The route that moved\n\nWhen a college in a small city repaired the path between its front gate and the library, the repair team put a large map at the gate. It showed a temporary route around the work. The route was on level ground and only took about two minutes longer than the old one. However, several students arrived late for morning classes during the first week. The college first thought the extra walk was the reason, but a student volunteer named Lin offered to watch what happened at the gate.\n\nLin noticed that most late students never looked up at the map. Those who did often stopped at a point where they could not easily see the first turn. There was also a second problem near the library. The notice there pointed toward the gate, but people going in the opposite direction read it as if it applied to them. They sometimes reached the fence around the work and had to walk back.\n\nRather than make a larger map, Lin asked the repair team for small signs at the places where people needed to turn. Each sign included the name of a destination as well as an arrow. The team also put a short note near the library showing which signs to follow from each side. Lin walked with two first-year students to check the new route. Neither had seen the map before that morning. Both reached the correct building without asking for help.\n\nThe signs stayed in place for the rest of the repairs. On the last afternoon, Lin counted how many walkers stopped to ask the gate guard for directions. This gave her a clearer picture than simply asking people whether the signs looked good. Later the college used the same idea for a sports event with several entrances. Lin explained that the project had taught her to observe where people make a decision before designing information for them.\n\nWhich buildings or places did the old path connect?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：容易。开头明确原路连接正门与图书馆。",
+          "options": {
+            "A": "The front gate and the student canteen.",
+            "B": "The library and the sports hall.",
+            "C": "The rear gate and the repair office.",
+            "D": "The front gate and the library."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0250] The route that moved\n\nWhen a college in a small city repaired the path between its front gate and the library, the repair team put a large map at the gate. It showed a temporary route around the work. The route was on level ground and only took about two minutes longer than the old one. However, several students arrived late for morning classes during the first week. The college first thought the extra walk was the reason, but a student volunteer named Lin offered to watch what happened at the gate.\n\nLin noticed that most late students never looked up at the map. Those who did often stopped at a point where they could not easily see the first turn. There was also a second problem near the library. The notice there pointed toward the gate, but people going in the opposite direction read it as if it applied to them. They sometimes reached the fence around the work and had to walk back.\n\nRather than make a larger map, Lin asked the repair team for small signs at the places where people needed to turn. Each sign included the name of a destination as well as an arrow. The team also put a short note near the library showing which signs to follow from each side. Lin walked with two first-year students to check the new route. Neither had seen the map before that morning. Both reached the correct building without asking for help.\n\nThe signs stayed in place for the rest of the repairs. On the last afternoon, Lin counted how many walkers stopped to ask the gate guard for directions. This gave her a clearer picture than simply asking people whether the signs looked good. Later the college used the same idea for a sports event with several entrances. Lin explained that the project had taught her to observe where people make a decision before designing information for them.\n\nWhy did some walkers near the library have to turn back?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较易。第二段说明不同方向的行人误读同一个指示。",
+          "options": {
+            "A": "They had to meet Lin for the second test.",
+            "B": "They found the temporary route too steep to climb.",
+            "C": "They had left personal belongings at the gate.",
+            "D": "They understood a notice as directions for the opposite journey."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0251] The route that moved\n\nWhen a college in a small city repaired the path between its front gate and the library, the repair team put a large map at the gate. It showed a temporary route around the work. The route was on level ground and only took about two minutes longer than the old one. However, several students arrived late for morning classes during the first week. The college first thought the extra walk was the reason, but a student volunteer named Lin offered to watch what happened at the gate.\n\nLin noticed that most late students never looked up at the map. Those who did often stopped at a point where they could not easily see the first turn. There was also a second problem near the library. The notice there pointed toward the gate, but people going in the opposite direction read it as if it applied to them. They sometimes reached the fence around the work and had to walk back.\n\nRather than make a larger map, Lin asked the repair team for small signs at the places where people needed to turn. Each sign included the name of a destination as well as an arrow. The team also put a short note near the library showing which signs to follow from each side. Lin walked with two first-year students to check the new route. Neither had seen the map before that morning. Both reached the correct building without asking for help.\n\nThe signs stayed in place for the rest of the repairs. On the last afternoon, Lin counted how many walkers stopped to ask the gate guard for directions. This gave her a clearer picture than simply asking people whether the signs looked good. Later the college used the same idea for a sports event with several entrances. Lin explained that the project had taught her to observe where people make a decision before designing information for them.\n\nWhy did Lin count questions to the gate guard?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：中等。求助次数给出实际使用结果，比询问指示牌是否好看更直接。",
+          "options": {
+            "A": "To find out which guard knew the streets best.",
+            "B": "To see whether people still needed help finding the way.",
+            "C": "To check whether people had enough time to read large maps.",
+            "D": "To compare the first-year students' walking speed."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0252] The route that moved\n\nWhen a college in a small city repaired the path between its front gate and the library, the repair team put a large map at the gate. It showed a temporary route around the work. The route was on level ground and only took about two minutes longer than the old one. However, several students arrived late for morning classes during the first week. The college first thought the extra walk was the reason, but a student volunteer named Lin offered to watch what happened at the gate.\n\nLin noticed that most late students never looked up at the map. Those who did often stopped at a point where they could not easily see the first turn. There was also a second problem near the library. The notice there pointed toward the gate, but people going in the opposite direction read it as if it applied to them. They sometimes reached the fence around the work and had to walk back.\n\nRather than make a larger map, Lin asked the repair team for small signs at the places where people needed to turn. Each sign included the name of a destination as well as an arrow. The team also put a short note near the library showing which signs to follow from each side. Lin walked with two first-year students to check the new route. Neither had seen the map before that morning. Both reached the correct building without asking for help.\n\nThe signs stayed in place for the rest of the repairs. On the last afternoon, Lin counted how many walkers stopped to ask the gate guard for directions. This gave her a clearer picture than simply asking people whether the signs looked good. Later the college used the same idea for a sports event with several entrances. Lin explained that the project had taught her to observe where people make a decision before designing information for them.\n\nWhat does “where people make a decision” refer to here?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：中等。上下文讲的是转弯处的即时路线决定。",
+          "options": {
+            "A": "The room where Lin chose a class to visit.",
+            "B": "The office that decides when work begins.",
+            "C": "Places where walkers choose which way to go.",
+            "D": "Places where students decide whether to attend the college."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0253] The route that moved\n\nWhen a college in a small city repaired the path between its front gate and the library, the repair team put a large map at the gate. It showed a temporary route around the work. The route was on level ground and only took about two minutes longer than the old one. However, several students arrived late for morning classes during the first week. The college first thought the extra walk was the reason, but a student volunteer named Lin offered to watch what happened at the gate.\n\nLin noticed that most late students never looked up at the map. Those who did often stopped at a point where they could not easily see the first turn. There was also a second problem near the library. The notice there pointed toward the gate, but people going in the opposite direction read it as if it applied to them. They sometimes reached the fence around the work and had to walk back.\n\nRather than make a larger map, Lin asked the repair team for small signs at the places where people needed to turn. Each sign included the name of a destination as well as an arrow. The team also put a short note near the library showing which signs to follow from each side. Lin walked with two first-year students to check the new route. Neither had seen the map before that morning. Both reached the correct building without asking for help.\n\nThe signs stayed in place for the rest of the repairs. On the last afternoon, Lin counted how many walkers stopped to ask the gate guard for directions. This gave her a clearer picture than simply asking people whether the signs looked good. Later the college used the same idea for a sports event with several entrances. Lin explained that the project had taught her to observe where people make a decision before designing information for them.\n\nWhich statement best describes Lin's approach?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较难。故事由观察、现场引导和后续检测三个步骤构成。",
+          "options": {
+            "A": "Ask a guard at either end to give all users individual directions.",
+            "B": "Observe the user's problem, place guidance at the point of need, and check behavior again.",
+            "C": "Make the original map larger until everybody agrees that its design is attractive.",
+            "D": "Shorten the replacement path first and remove the signs as soon as possible."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0254] What we fixed on Friday\n\nA bicycle repair group at a college used to open once a week behind the sports hall. Until last term, its volunteers waited for classmates to bring bicycles to them. Then Ji, who rode to school each day, suggested a different service. On Friday afternoons volunteers could look at bicycles before riders left school, since many riders did not notice small problems until they were already far from campus. The college agreed to let the group use an outdoor space between the sports hall and the south gate.\n\nAt first the volunteers wanted to record every repair in a long form. They hoped the records would help the group decide which tools to buy later. On the first Friday, however, a line quickly formed. A single person had to write down a rider's details, watch the repair and collect the form from the next person. Some students walked away and said they would come back another day.\n\nThe following Friday the group divided the work. One person put a colored tag on each bicycle. A blue tag meant it needed a quick check. A yellow one meant the owner should stay because the repair might take more time. Volunteers kept a tally of the types of problems rather than writing out a report each time. This made the line move almost without a pause. The tally later showed that small lights, rather than tires, were the most frequent reason people came.\n\nTo solve this problem, the group gave a ten-minute demonstration near sunset. Students learned to check whether a light was working and how to see if its battery was low. Two weeks later volunteers saw fewer bicycles arrive with lights that needed attention. Ji said that the useful change was not only finishing jobs faster. The group had also found a way to use the waiting time to teach riders something they could do themselves.\n\nWhen did the new service check bicycles?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：容易。首段说明志愿者在周五下午检查放学离校的自行车。",
+          "options": {
+            "A": "At noon behind the sports hall.",
+            "B": "Before riders went home on Friday afternoons.",
+            "C": "Only after students asked about tools online.",
+            "D": "Every morning before lessons."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0255] What we fixed on Friday\n\nA bicycle repair group at a college used to open once a week behind the sports hall. Until last term, its volunteers waited for classmates to bring bicycles to them. Then Ji, who rode to school each day, suggested a different service. On Friday afternoons volunteers could look at bicycles before riders left school, since many riders did not notice small problems until they were already far from campus. The college agreed to let the group use an outdoor space between the sports hall and the south gate.\n\nAt first the volunteers wanted to record every repair in a long form. They hoped the records would help the group decide which tools to buy later. On the first Friday, however, a line quickly formed. A single person had to write down a rider's details, watch the repair and collect the form from the next person. Some students walked away and said they would come back another day.\n\nThe following Friday the group divided the work. One person put a colored tag on each bicycle. A blue tag meant it needed a quick check. A yellow one meant the owner should stay because the repair might take more time. Volunteers kept a tally of the types of problems rather than writing out a report each time. This made the line move almost without a pause. The tally later showed that small lights, rather than tires, were the most frequent reason people came.\n\nTo solve this problem, the group gave a ten-minute demonstration near sunset. Students learned to check whether a light was working and how to see if its battery was low. Two weeks later volunteers saw fewer bicycles arrive with lights that needed attention. Ji said that the useful change was not only finishing jobs faster. The group had also found a way to use the waiting time to teach riders something they could do themselves.\n\nWhy did a line form on the first Friday?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。第二段说明记录、观察和收表任务集中在一人身上。",
+          "options": {
+            "A": "The group had no way of opening the south gate.",
+            "B": "It took two weeks to buy any lights.",
+            "C": "Several tasks had to be completed by the same volunteer.",
+            "D": "The school only gave out a fixed number of tags."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0256] What we fixed on Friday\n\nA bicycle repair group at a college used to open once a week behind the sports hall. Until last term, its volunteers waited for classmates to bring bicycles to them. Then Ji, who rode to school each day, suggested a different service. On Friday afternoons volunteers could look at bicycles before riders left school, since many riders did not notice small problems until they were already far from campus. The college agreed to let the group use an outdoor space between the sports hall and the south gate.\n\nAt first the volunteers wanted to record every repair in a long form. They hoped the records would help the group decide which tools to buy later. On the first Friday, however, a line quickly formed. A single person had to write down a rider's details, watch the repair and collect the form from the next person. Some students walked away and said they would come back another day.\n\nThe following Friday the group divided the work. One person put a colored tag on each bicycle. A blue tag meant it needed a quick check. A yellow one meant the owner should stay because the repair might take more time. Volunteers kept a tally of the types of problems rather than writing out a report each time. This made the line move almost without a pause. The tally later showed that small lights, rather than tires, were the most frequent reason people came.\n\nTo solve this problem, the group gave a ten-minute demonstration near sunset. Students learned to check whether a light was working and how to see if its battery was low. Two weeks later volunteers saw fewer bicycles arrive with lights that needed attention. Ji said that the useful change was not only finishing jobs faster. The group had also found a way to use the waiting time to teach riders something they could do themselves.\n\nWhat should the owner of a bicycle with a yellow tag do?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较易。黄色表示可能耗时较长，车主需要留下。",
+          "options": {
+            "A": "Change the tag to blue before the quick check.",
+            "B": "Go to the sports hall to record their name.",
+            "C": "Take the bicycle home for repair.",
+            "D": "Stay because the job could take more time."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0257] What we fixed on Friday\n\nA bicycle repair group at a college used to open once a week behind the sports hall. Until last term, its volunteers waited for classmates to bring bicycles to them. Then Ji, who rode to school each day, suggested a different service. On Friday afternoons volunteers could look at bicycles before riders left school, since many riders did not notice small problems until they were already far from campus. The college agreed to let the group use an outdoor space between the sports hall and the south gate.\n\nAt first the volunteers wanted to record every repair in a long form. They hoped the records would help the group decide which tools to buy later. On the first Friday, however, a line quickly formed. A single person had to write down a rider's details, watch the repair and collect the form from the next person. Some students walked away and said they would come back another day.\n\nThe following Friday the group divided the work. One person put a colored tag on each bicycle. A blue tag meant it needed a quick check. A yellow one meant the owner should stay because the repair might take more time. Volunteers kept a tally of the types of problems rather than writing out a report each time. This made the line move almost without a pause. The tally later showed that small lights, rather than tires, were the most frequent reason people came.\n\nTo solve this problem, the group gave a ten-minute demonstration near sunset. Students learned to check whether a light was working and how to see if its battery was low. Two weeks later volunteers saw fewer bicycles arrive with lights that needed attention. Ji said that the useful change was not only finishing jobs faster. The group had also found a way to use the waiting time to teach riders something they could do themselves.\n\nWhat observation led to the demonstration?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：中等。简化的统计记录显示车灯问题最多，随后安排演示。",
+          "options": {
+            "A": "Tires were harder to repair than the volunteers had expected.",
+            "B": "Light problems were the most common reason for visits.",
+            "C": "Some riders needed to learn to read a long form.",
+            "D": "More students arrived after the repair stand had closed."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0258] What we fixed on Friday\n\nA bicycle repair group at a college used to open once a week behind the sports hall. Until last term, its volunteers waited for classmates to bring bicycles to them. Then Ji, who rode to school each day, suggested a different service. On Friday afternoons volunteers could look at bicycles before riders left school, since many riders did not notice small problems until they were already far from campus. The college agreed to let the group use an outdoor space between the sports hall and the south gate.\n\nAt first the volunteers wanted to record every repair in a long form. They hoped the records would help the group decide which tools to buy later. On the first Friday, however, a line quickly formed. A single person had to write down a rider's details, watch the repair and collect the form from the next person. Some students walked away and said they would come back another day.\n\nThe following Friday the group divided the work. One person put a colored tag on each bicycle. A blue tag meant it needed a quick check. A yellow one meant the owner should stay because the repair might take more time. Volunteers kept a tally of the types of problems rather than writing out a report each time. This made the line move almost without a pause. The tally later showed that small lights, rather than tires, were the most frequent reason people came.\n\nTo solve this problem, the group gave a ten-minute demonstration near sunset. Students learned to check whether a light was working and how to see if its battery was low. Two weeks later volunteers saw fewer bicycles arrive with lights that needed attention. Ji said that the useful change was not only finishing jobs faster. The group had also found a way to use the waiting time to teach riders something they could do themselves.\n\nWhat was an extra benefit of the change described by Ji?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较难。教学让学生提前检查车灯，两周后这类送修减少。",
+          "options": {
+            "A": "Students no longer needed lights when riding away from campus.",
+            "B": "Every repair could be recorded again on a longer form.",
+            "C": "Some riders could deal with a common problem before visiting the stand.",
+            "D": "The volunteers could stop checking bicycles in the afternoon."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0259] A place for extra lunch\n\nA student canteen wanted to reduce the number of unused meals it threw away. An early plan was to give all extra meals away at closing time. This sounded easy, but the manager noticed an important problem. By the time volunteers arrived, they could not always tell when a meal had been prepared. Some food had also been on display for much of the afternoon. The group therefore decided to work with meals that staff had placed in sealed boxes before the end of lunch service.\n\nFor a week, staff wrote the time and the name of the dish on each box. A small board near the stairs showed the number of boxes remaining. Students who wanted a meal could go there after their lessons. Staff fixed a clear pickup period and removed the food at the end of that period. On the first two days several students asked where to stand in line. Other students said they had missed the information because they usually left from a side door.\n\nThe team moved the board to a place visible from both exits. They also changed what it showed. In addition to the number of meals still available, it had a short message explaining the pickup point and period. Every afternoon a volunteer noted how many boxes had been placed out, collected, or returned. The last count was useful because seeing fewer boxes on the shelf did not reveal the reason they had disappeared.\n\nAt the end of the month, there were fewer sealed boxes left over and fewer questions about where to collect them. The project did not eliminate all food waste, since open dishes still had to be handled by staff under the usual rules. The manager plans to keep the time labels and train a new group of volunteers. She said that a clear handover between kitchen staff and volunteers was the part that made the service possible.\n\nWhich meals did the group agree to use in its project?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：容易。第一段的最终决定明确只用提前封好的餐食。",
+          "options": {
+            "A": "Meals sealed in boxes before lunch service ended.",
+            "B": "Meals brought from outside by volunteers.",
+            "C": "Everything left in open dishes after closing.",
+            "D": "Food whose preparation time could not be found."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0260] A place for extra lunch\n\nA student canteen wanted to reduce the number of unused meals it threw away. An early plan was to give all extra meals away at closing time. This sounded easy, but the manager noticed an important problem. By the time volunteers arrived, they could not always tell when a meal had been prepared. Some food had also been on display for much of the afternoon. The group therefore decided to work with meals that staff had placed in sealed boxes before the end of lunch service.\n\nFor a week, staff wrote the time and the name of the dish on each box. A small board near the stairs showed the number of boxes remaining. Students who wanted a meal could go there after their lessons. Staff fixed a clear pickup period and removed the food at the end of that period. On the first two days several students asked where to stand in line. Other students said they had missed the information because they usually left from a side door.\n\nThe team moved the board to a place visible from both exits. They also changed what it showed. In addition to the number of meals still available, it had a short message explaining the pickup point and period. Every afternoon a volunteer noted how many boxes had been placed out, collected, or returned. The last count was useful because seeing fewer boxes on the shelf did not reveal the reason they had disappeared.\n\nAt the end of the month, there were fewer sealed boxes left over and fewer questions about where to collect them. The project did not eliminate all food waste, since open dishes still had to be handled by staff under the usual rules. The manager plans to keep the time labels and train a new group of volunteers. She said that a clear handover between kitchen staff and volunteers was the part that made the service possible.\n\nWhy did some students miss the information early in the trial?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第二段最后一句说一些学生总从侧门离开。",
+          "options": {
+            "A": "They thought the place had stopped serving lunch.",
+            "B": "They usually left through a different door.",
+            "C": "They had missed several days of lessons.",
+            "D": "They arrived before the kitchen prepared any food."
+          }
+        }
+      ]
+    }
+  ]
+}
