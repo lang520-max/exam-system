@@ -1,0 +1,771 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0354 至 YY-0383",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0354] A: What time does the hall close? B: _____ It closes earlier on Sundays.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：容易。问题询问关闭时刻，只有第一项答出时刻。",
+          "options": {
+            "A": "Ten people can sit here.",
+            "B": "Near the stairs.",
+            "C": "At five on weekdays.",
+            "D": "The owner is on the phone."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0355] A: I finished the job before lunch. B: _____ I thought you would need all day.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：容易。后面说明原先预计用一整天，先表示惊讶。",
+          "options": {
+            "A": "Really? That's quicker than I expected.",
+            "B": "Lunch has been moved to another room.",
+            "C": "I haven't eaten there before.",
+            "D": "That's how you apply for the job."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0356] A: Please sign here if you have received the keys. B: _____ A: The line just below your name.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：容易。答句指出具体横线，问句须问签在哪里。",
+          "options": {
+            "A": "Which line should I sign on?",
+            "B": "Where are the keys kept?",
+            "C": "When shall I give them back?",
+            "D": "How many keys are there?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0357] A: Can I check the price of these two notebooks? B: _____ The blue one is four yuan and the green one is five.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较易。B 接着分别报价，第一项推荐礼貌答应。",
+          "options": {
+            "A": "The total is fifteen yuan.",
+            "B": "No, you can only buy them together.",
+            "C": "Sure. Let me check them for you.",
+            "D": "Yes, they come in three colors."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0358] A: I'm trying to reach Ms. Wei, but she's in a meeting. B: _____ I'll give it to her when she's free.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：较易。it 指待转交的留言。",
+          "options": {
+            "A": "Would you like to join the meeting?",
+            "B": "Could you write my phone number?",
+            "C": "Should we call someone else?",
+            "D": "Would you like to leave a message?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0359] A: The last guest has arrived. Shall I lock the gate? B: _____ The delivery driver hasn't come with the food yet.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较易。后一句给出继续开门的理由。",
+          "options": {
+            "A": "Yes, lock it straight away.",
+            "B": "We stopped waiting for the food.",
+            "C": "Please leave it open a little longer.",
+            "D": "Take the spare key home with you."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0360] A: I booked the window seat, but this ticket puts me in the middle. B: _____ May I see the booking message?",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较易。B 想核对预订与出票差异。",
+          "options": {
+            "A": "Let me check what happened.",
+            "B": "The middle seat is next to the door.",
+            "C": "We have just started boarding.",
+            "D": "I already picked a seat for myself."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0361] A: The chairs should stay here until the meeting ends, right? B: _____ The next group is coming in five minutes, and they will need them too.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：中等。下一组也需要用，保留时间应延长。",
+          "options": {
+            "A": "I'm not sure there were enough chairs yesterday.",
+            "B": "Actually, leave them here after the meeting as well.",
+            "C": "Yes, take every chair away at the end.",
+            "D": "The meeting was canceled before this group arrived."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0362] A: I'm not asking you to rewrite the report. B: _____ Would spelling and page numbers be enough?",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：中等。后句确认是否只检查拼写与页码，与第一项的理解相符。",
+          "options": {
+            "A": "You just want me to check the details, then?",
+            "B": "You need me to change the conclusion, right?",
+            "C": "I'll start again from the beginning.",
+            "D": "I'll rewrite the second half instead."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0363] A: If you need support, don't wait until the last day. B: _____ I'll show you the first page after lunch today.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：中等。B 接受及时寻求反馈的建议。",
+          "options": {
+            "A": "That's a good point.",
+            "B": "The last day was quite busy.",
+            "C": "I'll wait until the deadline, then.",
+            "D": "I don't expect to have lunch tomorrow."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0364] A: The course says it is for beginners. I've used these tools for a year. B: _____ You could look at the first lesson before you enroll.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较难。B 建议先看第一课判断是否值得，第一项保留合理可能性。",
+          "options": {
+            "A": "Some parts might be familiar, but the course may still cover gaps in your skills.",
+            "B": "A course for beginners could never explain anything you haven't seen.",
+            "C": "The course is available only to people who have never held a tool.",
+            "D": "You must enroll before you find out which tools are used."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0365] We need some _____ to cut this paper into small pieces.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。剪纸使用 scissors，复数词形与 some 相容。",
+          "options": {
+            "A": "rulers",
+            "B": "pencils",
+            "C": "cups",
+            "D": "scissors"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0366] This is the _____ time I have visited this museum. Before today, I had only been here twice.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：容易。两次已发生，本次为第三次。",
+          "options": {
+            "A": "three",
+            "B": "first",
+            "C": "third",
+            "D": "second"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0367] My little sister can't reach the shelf because she isn't tall _____.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。enough 作程度副词置于形容词 tall 后。",
+          "options": {
+            "A": "much",
+            "B": "ever",
+            "C": "yet",
+            "D": "enough"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0368] Buy the ticket online so you can _____ the long line at the station.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：较易。提前购票的效果是避开队伍。",
+          "options": {
+            "A": "follow",
+            "B": "join",
+            "C": "keep",
+            "D": "avoid"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0369] We don't have exact numbers yet, but the weather report says that _____ half the roads are open.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：较易。about 表示约数，可以修饰 half。",
+          "options": {
+            "A": "neither",
+            "B": "among",
+            "C": "about",
+            "D": "rather"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0370] The shop assistant told us the vase was made _____ glass.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。能够辨认材料时用 be made of glass。",
+          "options": {
+            "A": "along",
+            "B": "of",
+            "C": "at",
+            "D": "in"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0371] We can hear the speaker better if we sit _____ the front of the room.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：较易。表示靠近房间前部，用 near。",
+          "options": {
+            "A": "until",
+            "B": "from",
+            "C": "near",
+            "D": "since"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0372] The lamp in the front room does not work. Could you see _____ is wrong with it?",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。what 作宾语从句主语。",
+          "options": {
+            "A": "who",
+            "B": "when",
+            "C": "unless",
+            "D": "what"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0373] It took a while _____ the new timetable, but now everyone knows when to meet.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：中等。句型 It took time to do something，不定式中 get used to 表示逐渐习惯。",
+          "options": {
+            "A": "get used to",
+            "B": "getting use",
+            "C": "to get used to",
+            "D": "got used"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0374] The two volunteers agreed to _____ turns telling the visitors about each room.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：中等。take turns doing something 表示轮流做某事。",
+          "options": {
+            "A": "pay",
+            "B": "take",
+            "C": "make",
+            "D": "give"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0375] She was the only member _____ had read the new instructions before the meeting.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：中等。指人的限制性定语从句缺主语，用 who。",
+          "options": {
+            "A": "who",
+            "B": "which",
+            "C": "whose",
+            "D": "whom"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0376] I'd rather you _____ the report until we have checked the totals.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：较难。would rather 后接另一主语，用过去式表达对现在或将来的愿望。",
+          "options": {
+            "A": "didn't send",
+            "B": "hadn't sent yesterday",
+            "C": "not to send",
+            "D": "don't sending"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0377] The teacher asked that the final copy _____ sent to the whole group before class.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：较难。表示请求或要求的 ask 后接 that 从句，使用动词原形，be sent 是被动。",
+          "options": {
+            "A": "was",
+            "B": "being",
+            "C": "be",
+            "D": "is"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0378] A quiet corner of the market\n\nAn open market in a seaside town became crowded at weekends. Most shops welcomed the extra customers, but the crowd made it difficult for some people to wait for a bus close to the market. The bus stop had one narrow shelter, and people who wanted to read the timetable often stood in the way of passengers getting off. The town had already considered moving the stop, yet a new stop would be farther from the market and less useful on weekdays.\n\nOne of the shop owners, Fang, noticed that most passengers asked the same short questions. They wanted to know which side of the road they should be on and whether the next bus would stop at the train station. The official timetable included both answers, but they were printed in separate places. Fang copied the information about direction and destination onto a small sheet and fixed it inside her shop window, several steps away from the bus stop. She used the same bus numbers as the official timetable and left enough space around the words.\n\nOn the first Saturday, people could read the sheet without entering the shelter. Some older passengers still wanted to check the departure times with a person. A volunteer stood near the window for two mornings and kept a list of questions that remained hard to answer. The list showed that walkers often knew the bus number but did not recognize the names of the smaller stops. The town later added the names of two well-known buildings next to those stops.\n\nThe original timetable is still in the shelter, where it provides all the details. The smaller sheet gives people a starting point before they approach it. Fang describes the change as a modest way to share a narrow piece of public space. It allows people with quick questions to find answers while leaving room for those who need to board the bus immediately.\n\nWhich place became difficult to use when more people visited the market?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：容易。第一段说明市场人多后，狭窄的公交站亭使用受影响。",
+          "options": {
+            "A": "The town's public library.",
+            "B": "The shelter at the bus stop.",
+            "C": "The back room of Fang's shop.",
+            "D": "The entrance to the train station."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0379] A quiet corner of the market\n\nAn open market in a seaside town became crowded at weekends. Most shops welcomed the extra customers, but the crowd made it difficult for some people to wait for a bus close to the market. The bus stop had one narrow shelter, and people who wanted to read the timetable often stood in the way of passengers getting off. The town had already considered moving the stop, yet a new stop would be farther from the market and less useful on weekdays.\n\nOne of the shop owners, Fang, noticed that most passengers asked the same short questions. They wanted to know which side of the road they should be on and whether the next bus would stop at the train station. The official timetable included both answers, but they were printed in separate places. Fang copied the information about direction and destination onto a small sheet and fixed it inside her shop window, several steps away from the bus stop. She used the same bus numbers as the official timetable and left enough space around the words.\n\nOn the first Saturday, people could read the sheet without entering the shelter. Some older passengers still wanted to check the departure times with a person. A volunteer stood near the window for two mornings and kept a list of questions that remained hard to answer. The list showed that walkers often knew the bus number but did not recognize the names of the smaller stops. The town later added the names of two well-known buildings next to those stops.\n\nThe original timetable is still in the shelter, where it provides all the details. The smaller sheet gives people a starting point before they approach it. Fang describes the change as a modest way to share a narrow piece of public space. It allows people with quick questions to find answers while leaving room for those who need to board the bus immediately.\n\nWhy was moving the stop less attractive to the town?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第一段说明新站点距市场更远，工作日利用价值变低。",
+          "options": {
+            "A": "It would stop the train running on Saturdays.",
+            "B": "It would take the stop farther away and reduce its usefulness on weekdays.",
+            "C": "It would require every shop to change its opening hours.",
+            "D": "It would make the shelter wider than the road."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0380] A quiet corner of the market\n\nAn open market in a seaside town became crowded at weekends. Most shops welcomed the extra customers, but the crowd made it difficult for some people to wait for a bus close to the market. The bus stop had one narrow shelter, and people who wanted to read the timetable often stood in the way of passengers getting off. The town had already considered moving the stop, yet a new stop would be farther from the market and less useful on weekdays.\n\nOne of the shop owners, Fang, noticed that most passengers asked the same short questions. They wanted to know which side of the road they should be on and whether the next bus would stop at the train station. The official timetable included both answers, but they were printed in separate places. Fang copied the information about direction and destination onto a small sheet and fixed it inside her shop window, several steps away from the bus stop. She used the same bus numbers as the official timetable and left enough space around the words.\n\nOn the first Saturday, people could read the sheet without entering the shelter. Some older passengers still wanted to check the departure times with a person. A volunteer stood near the window for two mornings and kept a list of questions that remained hard to answer. The list showed that walkers often knew the bus number but did not recognize the names of the smaller stops. The town later added the names of two well-known buildings next to those stops.\n\nThe original timetable is still in the shelter, where it provides all the details. The smaller sheet gives people a starting point before they approach it. Fang describes the change as a modest way to share a narrow piece of public space. It allows people with quick questions to find answers while leaving room for those who need to board the bus immediately.\n\nHow did Fang make her sheet match the official timetable?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较易。第二段明确使用原时刻表中的线路编号。",
+          "options": {
+            "A": "She printed all the details in the same small space.",
+            "B": "She fixed the sheet to the inside of the shelter.",
+            "C": "She replaced destination names with shop names.",
+            "D": "She used the same bus numbers."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0381] A quiet corner of the market\n\nAn open market in a seaside town became crowded at weekends. Most shops welcomed the extra customers, but the crowd made it difficult for some people to wait for a bus close to the market. The bus stop had one narrow shelter, and people who wanted to read the timetable often stood in the way of passengers getting off. The town had already considered moving the stop, yet a new stop would be farther from the market and less useful on weekdays.\n\nOne of the shop owners, Fang, noticed that most passengers asked the same short questions. They wanted to know which side of the road they should be on and whether the next bus would stop at the train station. The official timetable included both answers, but they were printed in separate places. Fang copied the information about direction and destination onto a small sheet and fixed it inside her shop window, several steps away from the bus stop. She used the same bus numbers as the official timetable and left enough space around the words.\n\nOn the first Saturday, people could read the sheet without entering the shelter. Some older passengers still wanted to check the departure times with a person. A volunteer stood near the window for two mornings and kept a list of questions that remained hard to answer. The list showed that walkers often knew the bus number but did not recognize the names of the smaller stops. The town later added the names of two well-known buildings next to those stops.\n\nThe original timetable is still in the shelter, where it provides all the details. The smaller sheet gives people a starting point before they approach it. Fang describes the change as a modest way to share a narrow piece of public space. It allows people with quick questions to find answers while leaving room for those who need to board the bus immediately.\n\nWhat problem did the volunteer's list reveal?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：中等。第三段记录乘客虽知线路号但不识小站名。",
+          "options": {
+            "A": "Users did not recognize some names of small stops.",
+            "B": "Nobody could see the market from the shop window.",
+            "C": "Passengers could not tell how to get off the bus.",
+            "D": "All departure times were wrong on Saturdays."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0382] A quiet corner of the market\n\nAn open market in a seaside town became crowded at weekends. Most shops welcomed the extra customers, but the crowd made it difficult for some people to wait for a bus close to the market. The bus stop had one narrow shelter, and people who wanted to read the timetable often stood in the way of passengers getting off. The town had already considered moving the stop, yet a new stop would be farther from the market and less useful on weekdays.\n\nOne of the shop owners, Fang, noticed that most passengers asked the same short questions. They wanted to know which side of the road they should be on and whether the next bus would stop at the train station. The official timetable included both answers, but they were printed in separate places. Fang copied the information about direction and destination onto a small sheet and fixed it inside her shop window, several steps away from the bus stop. She used the same bus numbers as the official timetable and left enough space around the words.\n\nOn the first Saturday, people could read the sheet without entering the shelter. Some older passengers still wanted to check the departure times with a person. A volunteer stood near the window for two mornings and kept a list of questions that remained hard to answer. The list showed that walkers often knew the bus number but did not recognize the names of the smaller stops. The town later added the names of two well-known buildings next to those stops.\n\nThe original timetable is still in the shelter, where it provides all the details. The smaller sheet gives people a starting point before they approach it. Fang describes the change as a modest way to share a narrow piece of public space. It allows people with quick questions to find answers while leaving room for those who need to board the bus immediately.\n\nHow do the two sources of information work together at the end?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较难。最后一段说明简表提供入口，完整表保留细节。",
+          "options": {
+            "A": "The small sheet applies to trains, while the original applies to buses.",
+            "B": "The small sheet answers common questions, while the full timetable provides details.",
+            "C": "The official timetable gives only directions, while the small sheet must show all times.",
+            "D": "People can only use one of the sources, depending on the day."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0383] A team that lost one notebook\n\nA college gardening team shared a notebook for recording the work done after class. The notebook stayed in a wooden box next to the garden gate. One student would write down what the team had planted, watered or moved. For several weeks the arrangement worked. One windy evening, however, rain entered the box and damaged nearly half of the pages. A new member who had been away for two weeks could no longer tell which plants had recently been watered.\n\nSome students wanted to replace the notebook with a group chat. They already used the chat to arrange meetings, so messages would be easy to send. Others pointed out that photographs and replies about the next meeting might hide useful records. They agreed to keep the chat for questions and create a separate shared sheet for completed tasks. A simple line in the sheet recorded the date, the bed number and the task. Extra information could be put in a new column, but it was not required.\n\nThe first week revealed another problem. A few people tried to record tasks from their phones while wearing gloves. They often selected the wrong line in the sheet. To make it easier, a volunteer printed small cards with each bed number and the three most common tasks. At the end of each meeting, one student read the cards and updated the sheet. The cards could be replaced if they became wet, and the record was finished before anyone walked home.\n\nThe change did more than guard against damage to paper. Since the team could look back several days, they spotted cases in which a bed had been watered twice while another had been missed. They could then decide who should check each bed next time. The team kept the outdoor box for pencils and cards. The history of completed work, however, was now available away from the garden as well.\n\nWhat damaged the notebook?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：容易。第一段说明雨水进入木箱。",
+          "options": {
+            "A": "A fire near the garden gate.",
+            "B": "Insects eating the pages.",
+            "C": "Students taking it indoors.",
+            "D": "Rain entering its box."
+          }
+        }
+      ]
+    },
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0384 至 YY-0408",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0384] A team that lost one notebook\n\nA college gardening team shared a notebook for recording the work done after class. The notebook stayed in a wooden box next to the garden gate. One student would write down what the team had planted, watered or moved. For several weeks the arrangement worked. One windy evening, however, rain entered the box and damaged nearly half of the pages. A new member who had been away for two weeks could no longer tell which plants had recently been watered.\n\nSome students wanted to replace the notebook with a group chat. They already used the chat to arrange meetings, so messages would be easy to send. Others pointed out that photographs and replies about the next meeting might hide useful records. They agreed to keep the chat for questions and create a separate shared sheet for completed tasks. A simple line in the sheet recorded the date, the bed number and the task. Extra information could be put in a new column, but it was not required.\n\nThe first week revealed another problem. A few people tried to record tasks from their phones while wearing gloves. They often selected the wrong line in the sheet. To make it easier, a volunteer printed small cards with each bed number and the three most common tasks. At the end of each meeting, one student read the cards and updated the sheet. The cards could be replaced if they became wet, and the record was finished before anyone walked home.\n\nThe change did more than guard against damage to paper. Since the team could look back several days, they spotted cases in which a bed had been watered twice while another had been missed. They could then decide who should check each bed next time. The team kept the outdoor box for pencils and cards. The history of completed work, however, was now available away from the garden as well.\n\nWhy did some students oppose keeping all task records in the chat?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。第二段说明聊天内容会掩盖完成记录。",
+          "options": {
+            "A": "The chat allowed only one student to post.",
+            "B": "Nobody in the group had ever used the chat.",
+            "C": "Other messages and photos might make records hard to find.",
+            "D": "The chat automatically changed the garden schedule."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0385] A team that lost one notebook\n\nA college gardening team shared a notebook for recording the work done after class. The notebook stayed in a wooden box next to the garden gate. One student would write down what the team had planted, watered or moved. For several weeks the arrangement worked. One windy evening, however, rain entered the box and damaged nearly half of the pages. A new member who had been away for two weeks could no longer tell which plants had recently been watered.\n\nSome students wanted to replace the notebook with a group chat. They already used the chat to arrange meetings, so messages would be easy to send. Others pointed out that photographs and replies about the next meeting might hide useful records. They agreed to keep the chat for questions and create a separate shared sheet for completed tasks. A simple line in the sheet recorded the date, the bed number and the task. Extra information could be put in a new column, but it was not required.\n\nThe first week revealed another problem. A few people tried to record tasks from their phones while wearing gloves. They often selected the wrong line in the sheet. To make it easier, a volunteer printed small cards with each bed number and the three most common tasks. At the end of each meeting, one student read the cards and updated the sheet. The cards could be replaced if they became wet, and the record was finished before anyone walked home.\n\nThe change did more than guard against damage to paper. Since the team could look back several days, they spotted cases in which a bed had been watered twice while another had been missed. They could then decide who should check each bed next time. The team kept the outdoor box for pencils and cards. The history of completed work, however, was now available away from the garden as well.\n\nWhich information was needed for a basic line in the shared sheet?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较易。第二段最后部分列出基本记录的三个字段。",
+          "options": {
+            "A": "The weather, plant price and box number.",
+            "B": "A student's name, phone number and class.",
+            "C": "The date, bed color and hours of sunshine.",
+            "D": "The date, bed number and task."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0386] A team that lost one notebook\n\nA college gardening team shared a notebook for recording the work done after class. The notebook stayed in a wooden box next to the garden gate. One student would write down what the team had planted, watered or moved. For several weeks the arrangement worked. One windy evening, however, rain entered the box and damaged nearly half of the pages. A new member who had been away for two weeks could no longer tell which plants had recently been watered.\n\nSome students wanted to replace the notebook with a group chat. They already used the chat to arrange meetings, so messages would be easy to send. Others pointed out that photographs and replies about the next meeting might hide useful records. They agreed to keep the chat for questions and create a separate shared sheet for completed tasks. A simple line in the sheet recorded the date, the bed number and the task. Extra information could be put in a new column, but it was not required.\n\nThe first week revealed another problem. A few people tried to record tasks from their phones while wearing gloves. They often selected the wrong line in the sheet. To make it easier, a volunteer printed small cards with each bed number and the three most common tasks. At the end of each meeting, one student read the cards and updated the sheet. The cards could be replaced if they became wet, and the record was finished before anyone walked home.\n\nThe change did more than guard against damage to paper. Since the team could look back several days, they spotted cases in which a bed had been watered twice while another had been missed. They could then decide who should check each bed next time. The team kept the outdoor box for pencils and cards. The history of completed work, however, was now available away from the garden as well.\n\nWhy were physical cards useful even after the shared sheet had been created?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：中等。第三段说明戴手套操作手机易选错行，卡片可先记再录。",
+          "options": {
+            "A": "They let the group erase all online records each week.",
+            "B": "They made it easier to note work without selecting a row on a phone outdoors.",
+            "C": "They allowed every member to stop wearing gloves for gardening.",
+            "D": "They told the team which plants could grow without water."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0387] A team that lost one notebook\n\nA college gardening team shared a notebook for recording the work done after class. The notebook stayed in a wooden box next to the garden gate. One student would write down what the team had planted, watered or moved. For several weeks the arrangement worked. One windy evening, however, rain entered the box and damaged nearly half of the pages. A new member who had been away for two weeks could no longer tell which plants had recently been watered.\n\nSome students wanted to replace the notebook with a group chat. They already used the chat to arrange meetings, so messages would be easy to send. Others pointed out that photographs and replies about the next meeting might hide useful records. They agreed to keep the chat for questions and create a separate shared sheet for completed tasks. A simple line in the sheet recorded the date, the bed number and the task. Extra information could be put in a new column, but it was not required.\n\nThe first week revealed another problem. A few people tried to record tasks from their phones while wearing gloves. They often selected the wrong line in the sheet. To make it easier, a volunteer printed small cards with each bed number and the three most common tasks. At the end of each meeting, one student read the cards and updated the sheet. The cards could be replaced if they became wet, and the record was finished before anyone walked home.\n\nThe change did more than guard against damage to paper. Since the team could look back several days, they spotted cases in which a bed had been watered twice while another had been missed. They could then decide who should check each bed next time. The team kept the outdoor box for pencils and cards. The history of completed work, however, was now available away from the garden as well.\n\nWhat benefit went beyond protecting records from rain?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较难。末段说明回看历史让他们发现重复浇水和漏浇。",
+          "options": {
+            "A": "Past entries helped the team notice unbalanced watering.",
+            "B": "The team never needed to check its plants again.",
+            "C": "The team obtained more wooden boxes to keep outdoors.",
+            "D": "A meeting date was sent to every student in the college."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0388] Word bank: carefully, careful, empty, quietly, wet, warm, collect, avoid, repair, open.\nThe student volunteers checked all the forms [1]. Since the office was [2] after six and there was no one there to hand out forms, they made an arrangement to [3] the forms from an agreed desk each morning. They put the forms in a wide folder to [4] losing any pages.\n\nWhich word fits blank [1]?",
+          "answer": "C",
+          "analysis": "题型：选词填空。难度：容易。修饰检查用副词 carefully。",
+          "options": {
+            "A": "careful",
+            "B": "collect",
+            "C": "carefully",
+            "D": "avoid"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0389] Word bank: carefully, careful, empty, quietly, wet, warm, collect, avoid, repair, open.\nThe student volunteers checked all the forms [1]. Since the office was [2] after six and there was no one there to hand out forms, they made an arrangement to [3] the forms from an agreed desk each morning. They put the forms in a wide folder to [4] losing any pages.\n\nWhich word fits blank [2]?",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：较易。理据是无人使用，办公室空着用 empty。",
+          "options": {
+            "A": "empty",
+            "B": "warm",
+            "C": "quietly",
+            "D": "wet"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0390] Word bank: carefully, careful, empty, quietly, wet, warm, collect, avoid, repair, open.\nThe student volunteers checked all the forms [1]. Since the office was [2] after six and there was no one there to hand out forms, they made an arrangement to [3] the forms from an agreed desk each morning. They put the forms in a wide folder to [4] losing any pages.\n\nWhich word fits blank [3]?",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：较易。collect the forms 表示收集表格。",
+          "options": {
+            "A": "collect",
+            "B": "careful",
+            "C": "avoid",
+            "D": "exact"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0391] Word bank: carefully, careful, empty, quietly, wet, warm, collect, avoid, repair, open.\nThe student volunteers checked all the forms [1]. Since the office was [2] after six and there was no one there to hand out forms, they made an arrangement to [3] the forms from an agreed desk each morning. They put the forms in a wide folder to [4] losing any pages.\n\nWhich word fits blank [4]?",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：中等。来避免纸张散落，用 avoid losing。",
+          "options": {
+            "A": "repair",
+            "B": "avoid",
+            "C": "open",
+            "D": "carefully"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0392] Our group [1] at the hall early to check whether the projector worked. We arranged the chairs immediately [2] waiting for the visitors to come in. We then asked the speaker [3] or not she could read her notes from the back of the room. She moved closer to the lights. [4], everyone was ready when the first visitor arrived.\n\nChoose the option for blank [1].",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：容易。后接 at the room，表示到达。",
+          "options": {
+            "A": "arrived",
+            "B": "forgot",
+            "C": "painted",
+            "D": "selected"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0393] Our group [1] at the hall early to check whether the projector worked. We arranged the chairs immediately [2] waiting for the visitors to come in. We then asked the speaker [3] or not she could read her notes from the back of the room. She moved closer to the lights. [4], everyone was ready when the first visitor arrived.\n\nChoose the option for blank [2].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：较易。没有正式开始前可以先进行放置测试。",
+          "options": {
+            "A": "along",
+            "B": "toward",
+            "C": "without",
+            "D": "after"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0394] Our group [1] at the hall early to check whether the projector worked. We arranged the chairs immediately [2] waiting for the visitors to come in. We then asked the speaker [3] or not she could read her notes from the back of the room. She moved closer to the lights. [4], everyone was ready when the first visitor arrived.\n\nChoose the option for blank [3].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：中等。后有 or not，与 whether 搭配。",
+          "options": {
+            "A": "why",
+            "B": "that",
+            "C": "when",
+            "D": "whether"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0395] Our group [1] at the hall early to check whether the projector worked. We arranged the chairs immediately [2] waiting for the visitors to come in. We then asked the speaker [3] or not she could read her notes from the back of the room. She moved closer to the lights. [4], everyone was ready when the first visitor arrived.\n\nChoose the option for blank [4].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：中等。预先确认效果的结果是流程顺利。",
+          "options": {
+            "A": "For example",
+            "B": "As a result",
+            "C": "By chance",
+            "D": "In contrast"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0396] Read the paragraph and correct the word indicated in each item. We [1 have] a short meeting last week. Several [2 chair] near the door needed new labels. We finished [3 quick] because we had all the materials. The work would otherwise have taken longer [4 that] the leader had planned.\n\nReplace the incorrect word marked [1].",
+          "answer": "had",
+          "analysis": "题型：短文改错。难度：容易。last week 的完成事件用过去式。\n评分点：写 had 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0397] Read the paragraph and correct the word indicated in each item. We [1 have] a short meeting last week. Several [2 chair] near the door needed new labels. We finished [3 quick] because we had all the materials. The work would otherwise have taken longer [4 that] the leader had planned.\n\nReplace the incorrect word marked [2].",
+          "answer": "chairs",
+          "analysis": "题型：短文改错。难度：较易。several 后接可数名词复数。\n评分点：写 chairs 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0398] Read the paragraph and correct the word indicated in each item. We [1 have] a short meeting last week. Several [2 chair] near the door needed new labels. We finished [3 quick] because we had all the materials. The work would otherwise have taken longer [4 that] the leader had planned.\n\nReplace the incorrect word marked [3].",
+          "answer": "quickly",
+          "analysis": "题型：短文改错。难度：较易。修饰 finished 的是副词。\n评分点：写 quickly 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0399] Read the paragraph and correct the word indicated in each item. We [1 have] a short meeting last week. Several [2 chair] near the door needed new labels. We finished [3 quick] because we had all the materials. The work would otherwise have taken longer [4 that] the leader had planned.\n\nReplace the incorrect word marked [4].",
+          "answer": "than",
+          "analysis": "题型：短文改错。难度：中等。比较级 longer 的第二比较项用 than 引出。\n评分点：写 than 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0400] Translate into Chinese: Your parcel is already at the front desk.",
+          "answer": "你的包裹已经在前台了。",
+          "analysis": "题型：翻译。难度：容易。already 表示已经，front desk 是前台。\n评分点：包裹2分；已经2分；前台2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0401] 译成英语：我的书比你的旧。",
+          "answer": "My book is older than yours.",
+          "analysis": "题型：翻译。难度：容易。yours 表示 your book，older 表示更旧。\n评分点：自己的书2分；比较级2分；比较对象2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0402] Translate into Chinese: The first two buses won't stop here this morning.",
+          "answer": "今天早上的头两班公交车不会在这里停。",
+          "analysis": "题型：翻译。难度：较易。first two 表示最先的两个，won't stop 表示不会停。\n评分点：时间2分；头两班2分；不停靠2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0403] 译成英语：别忘了锁门，但请把钥匙留在前台。",
+          "answer": "Don't forget to lock the door, but please leave the key at the front desk.",
+          "analysis": "题型：翻译。难度：较易。forget to do 表示忘记去做某事。\n评分点：提醒锁门2分；保留转折2分；钥匙和地点2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0404] Translate into Chinese: The notice explained how visitors could get a refund if the event was canceled.",
+          "answer": "通知说明了活动若取消，参观者怎样退款。",
+          "analysis": "题型：翻译。难度：中等。how 引出办理方式，if 引出条件。\n评分点：通知说明2分；退款方式2分；取消条件2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0405] 译成英语：我们用一张简图告诉新同学怎么找到实验室。",
+          "answer": "We used a simple map to show new students how to find the laboratory.",
+          "analysis": "题型：翻译。难度：中等。to show 表目的，how to find 表达路线方法。\n评分点：用简图2分；告知新同学2分；找到实验室2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0406] Translate into Chinese: The better we understand why people miss the signs, the easier it will be to improve them.",
+          "answer": "我们越了解人们为什么没注意到这些标牌，就越容易改进它们。",
+          "analysis": "题型：翻译。难度：较难。配对比较级表达两个程度一起变化。\n评分点：成对比较2分；未注意标牌的原因2分；改进2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0407] 译成英语：这些留言提醒我们，即使设施安装好了，也要检查它们是不是方便使用。",
+          "answer": "These comments remind us that even after the facilities are installed, we still need to check whether they are easy to use.",
+          "analysis": "题型：翻译。难度：较难。保留提醒、即使已经安装及使用便捷性三个信息层次。\n评分点：提醒2分；安装后仍检查2分；是否好用2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文写作",
+          "content": "[YY-0408] Write an email of at least 100 words to the coordinator of a campus project. Tell them that a promised delivery will be one day late, describe its effect on one task, and suggest two useful actions before it arrives.",
+          "answer": "Dear Ms. Chen,\nThe boxes for our campus display will arrive on Thursday morning, one day later than planned. The supplier called me after lunch and confirmed that the truck cannot make Wednesday's delivery. This means we cannot set up the display tables on Wednesday afternoon. We can still use that time to check the names and dates on all the printed labels. We could also ask each group to send one person to mark where its materials should go. If the boxes arrive before ten on Thursday, I can help the groups put everything in place before the first visitors come. Please let me know if that plan works for you.\nBest wishes,\nLin",
+          "analysis": "题型：短文写作。难度：中等。说明延迟及具体影响，两项可先做的事有明确因果。\n评分点：说明延迟2分；影响及计划2分；两项行动及表达2分。"
+        }
+      ]
+    }
+  ]
+}
