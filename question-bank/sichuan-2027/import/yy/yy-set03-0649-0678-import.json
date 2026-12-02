@@ -1,0 +1,286 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0649 至 YY-0678",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0649] Replace the marked words to correct the errors.\n\nOur group has already [1: complete] the front page of the poster. We need [2: a few] information about the machine, but its old manual is missing. Mei has offered to [3: finding] a new copy. I will send [4: she] a photo of the machine number. We can then work [5: more quick] on the next section.\n\nWhat is the correction for item [1]?",
+          "answer": "completed",
+          "analysis": "题型：短文改错。难度：容易。完成时用过去分词。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0650] Replace the marked words to correct the errors.\n\nOur group has already [1: complete] the front page of the poster. We need [2: a few] information about the machine, but its old manual is missing. Mei has offered to [3: finding] a new copy. I will send [4: she] a photo of the machine number. We can then work [5: more quick] on the next section.\n\nWhat is the correction for item [2]?",
+          "answer": "some",
+          "analysis": "题型：短文改错。难度：较易。information 不可数，some 也可改为 a little。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0651] Replace the marked words to correct the errors.\n\nOur group has already [1: complete] the front page of the poster. We need [2: a few] information about the machine, but its old manual is missing. Mei has offered to [3: finding] a new copy. I will send [4: she] a photo of the machine number. We can then work [5: more quick] on the next section.\n\nWhat is the correction for item [3]?",
+          "answer": "find",
+          "analysis": "题型：短文改错。难度：较易。offer to 后跟动词原形。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0652] Replace the marked words to correct the errors.\n\nOur group has already [1: complete] the front page of the poster. We need [2: a few] information about the machine, but its old manual is missing. Mei has offered to [3: finding] a new copy. I will send [4: she] a photo of the machine number. We can then work [5: more quick] on the next section.\n\nWhat is the correction for item [4]?",
+          "answer": "her",
+          "analysis": "题型：短文改错。难度：中等。send 后的人称代词作宾语。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0653] Replace the marked words to correct the errors.\n\nOur group has already [1: complete] the front page of the poster. We need [2: a few] information about the machine, but its old manual is missing. Mei has offered to [3: finding] a new copy. I will send [4: she] a photo of the machine number. We can then work [5: more quick] on the next section.\n\nWhat is the correction for item [5]?",
+          "answer": "more quickly",
+          "analysis": "题型：短文改错。难度：中等。副词比较级修饰 work。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0654] Replace the marked words to correct the errors.\n\nThe museum will open an extra room [1: in] Friday. It contains [2: an] useful display about working life in the town. Every visitor [3: receive] a map before entering the room. Please do not bring large bags, because the path between the tables is [4: narrowly]. Visitors who [5: needs] a seat can ask at the front desk.\n\nWhat is the correction for item [1]?",
+          "answer": "on",
+          "analysis": "题型：短文改错。难度：容易。具体星期前用 on。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0655] Replace the marked words to correct the errors.\n\nThe museum will open an extra room [1: in] Friday. It contains [2: an] useful display about working life in the town. Every visitor [3: receive] a map before entering the room. Please do not bring large bags, because the path between the tables is [4: narrowly]. Visitors who [5: needs] a seat can ask at the front desk.\n\nWhat is the correction for item [2]?",
+          "answer": "a",
+          "analysis": "题型：短文改错。难度：较易。useful 开头是辅音音素。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0656] Replace the marked words to correct the errors.\n\nThe museum will open an extra room [1: in] Friday. It contains [2: an] useful display about working life in the town. Every visitor [3: receive] a map before entering the room. Please do not bring large bags, because the path between the tables is [4: narrowly]. Visitors who [5: needs] a seat can ask at the front desk.\n\nWhat is the correction for item [3]?",
+          "answer": "receives",
+          "analysis": "题型：短文改错。难度：较易。every 加单数名词，谓语第三人称单数。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0657] Replace the marked words to correct the errors.\n\nThe museum will open an extra room [1: in] Friday. It contains [2: an] useful display about working life in the town. Every visitor [3: receive] a map before entering the room. Please do not bring large bags, because the path between the tables is [4: narrowly]. Visitors who [5: needs] a seat can ask at the front desk.\n\nWhat is the correction for item [4]?",
+          "answer": "narrow",
+          "analysis": "题型：短文改错。难度：中等。系动词后需形容词。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0658] Replace the marked words to correct the errors.\n\nThe museum will open an extra room [1: in] Friday. It contains [2: an] useful display about working life in the town. Every visitor [3: receive] a map before entering the room. Please do not bring large bags, because the path between the tables is [4: narrowly]. Visitors who [5: needs] a seat can ask at the front desk.\n\nWhat is the correction for item [5]?",
+          "answer": "need",
+          "analysis": "题型：短文改错。难度：中等。who 指复数 visitors。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0659] Replace the marked words to correct the errors.\n\nI used this laptop yesterday because my own computer [1: is] at the repair shop all day. The borrowed laptop was heavier [2: then] I had expected. Its battery worked well, [3: because of] one of the keys did not move. I told the person [4: which] had lent it to me about the key. I returned the laptop and thanked [5: he] for the help.\n\nWhat is the correction for item [1]?",
+          "answer": "was",
+          "analysis": "题型：短文改错。难度：容易。整日发生在昨日，要用 was。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0660] Replace the marked words to correct the errors.\n\nI used this laptop yesterday because my own computer [1: is] at the repair shop all day. The borrowed laptop was heavier [2: then] I had expected. Its battery worked well, [3: because of] one of the keys did not move. I told the person [4: which] had lent it to me about the key. I returned the laptop and thanked [5: he] for the help.\n\nWhat is the correction for item [2]?",
+          "answer": "than",
+          "analysis": "题型：短文改错。难度：较易。比较级后用 than。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0661] Replace the marked words to correct the errors.\n\nI used this laptop yesterday because my own computer [1: is] at the repair shop all day. The borrowed laptop was heavier [2: then] I had expected. Its battery worked well, [3: because of] one of the keys did not move. I told the person [4: which] had lent it to me about the key. I returned the laptop and thanked [5: he] for the help.\n\nWhat is the correction for item [3]?",
+          "answer": "but",
+          "analysis": "题型：短文改错。难度：较易。运行好与某键坏构成转折，也可用 yet。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0662] Replace the marked words to correct the errors.\n\nI used this laptop yesterday because my own computer [1: is] at the repair shop all day. The borrowed laptop was heavier [2: then] I had expected. Its battery worked well, [3: because of] one of the keys did not move. I told the person [4: which] had lent it to me about the key. I returned the laptop and thanked [5: he] for the help.\n\nWhat is the correction for item [4]?",
+          "answer": "who",
+          "analysis": "题型：短文改错。难度：中等。关系从句指人且缺主语。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0663] Replace the marked words to correct the errors.\n\nI used this laptop yesterday because my own computer [1: is] at the repair shop all day. The borrowed laptop was heavier [2: then] I had expected. Its battery worked well, [3: because of] one of the keys did not move. I told the person [4: which] had lent it to me about the key. I returned the laptop and thanked [5: he] for the help.\n\nWhat is the correction for item [5]?",
+          "answer": "him",
+          "analysis": "题型：短文改错。难度：中等。thanked 后用宾格。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0664] Replace the marked words to correct the errors.\n\nThe bus service [1: start] earlier than usual on Monday morning. At nine there [2: was] already several students near the stop. They asked the driver [3: to waiting] for a friend who was running toward the bus. The driver could not stay much [4: long], because the next group was waiting at another stop. The friend arrived just [5: on time for it left].\n\nWhat is the correction for item [1]?",
+          "answer": "started",
+          "analysis": "题型：短文改错。难度：容易。本段讲完结的过去事件。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0665] Replace the marked words to correct the errors.\n\nThe bus service [1: start] earlier than usual on Monday morning. At nine there [2: was] already several students near the stop. They asked the driver [3: to waiting] for a friend who was running toward the bus. The driver could not stay much [4: long], because the next group was waiting at another stop. The friend arrived just [5: on time for it left].\n\nWhat is the correction for item [2]?",
+          "answer": "were",
+          "analysis": "题型：短文改错。难度：较易。there be 后临近的是复数名词。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0666] Replace the marked words to correct the errors.\n\nThe bus service [1: start] earlier than usual on Monday morning. At nine there [2: was] already several students near the stop. They asked the driver [3: to waiting] for a friend who was running toward the bus. The driver could not stay much [4: long], because the next group was waiting at another stop. The friend arrived just [5: on time for it left].\n\nWhat is the correction for item [3]?",
+          "answer": "to wait",
+          "analysis": "题型：短文改错。难度：较易。ask someone to do 用动词原形。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0667] Replace the marked words to correct the errors.\n\nThe bus service [1: start] earlier than usual on Monday morning. At nine there [2: was] already several students near the stop. They asked the driver [3: to waiting] for a friend who was running toward the bus. The driver could not stay much [4: long], because the next group was waiting at another stop. The friend arrived just [5: on time for it left].\n\nWhat is the correction for item [4]?",
+          "answer": "longer",
+          "analysis": "题型：短文改错。难度：中等。much 修饰比较级 longer。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0668] Replace the marked words to correct the errors.\n\nThe bus service [1: start] earlier than usual on Monday morning. At nine there [2: was] already several students near the stop. They asked the driver [3: to waiting] for a friend who was running toward the bus. The driver could not stay much [4: long], because the next group was waiting at another stop. The friend arrived just [5: on time for it left].\n\nWhat is the correction for item [5]?",
+          "answer": "before it left",
+          "analysis": "题型：短文改错。难度：中等。需要可连接从句的 before 或 just as。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0669] Replace the marked words to correct the errors.\n\nThe students took their [1: photoes] in a yard beside the main building. One student [2: choose] a high position so that she could see around the fence. After she had [3: take] the picture, she showed it to a friend. He asked why the buildings in it looked so [4: closely] together. They decided [5: take] a second picture from the other side of the fence.\n\nWhat is the correction for item [1]?",
+          "answer": "photos",
+          "analysis": "题型：短文改错。难度：容易。photo 的复数加 s。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0670] Replace the marked words to correct the errors.\n\nThe students took their [1: photoes] in a yard beside the main building. One student [2: choose] a high position so that she could see around the fence. After she had [3: take] the picture, she showed it to a friend. He asked why the buildings in it looked so [4: closely] together. They decided [5: take] a second picture from the other side of the fence.\n\nWhat is the correction for item [2]?",
+          "answer": "chose",
+          "analysis": "题型：短文改错。难度：较易。过去时 choose 要写 chose。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0671] Replace the marked words to correct the errors.\n\nThe students took their [1: photoes] in a yard beside the main building. One student [2: choose] a high position so that she could see around the fence. After she had [3: take] the picture, she showed it to a friend. He asked why the buildings in it looked so [4: closely] together. They decided [5: take] a second picture from the other side of the fence.\n\nWhat is the correction for item [3]?",
+          "answer": "taken",
+          "analysis": "题型：短文改错。难度：较易。had 后应用过去分词。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0672] Replace the marked words to correct the errors.\n\nThe students took their [1: photoes] in a yard beside the main building. One student [2: choose] a high position so that she could see around the fence. After she had [3: take] the picture, she showed it to a friend. He asked why the buildings in it looked so [4: closely] together. They decided [5: take] a second picture from the other side of the fence.\n\nWhat is the correction for item [4]?",
+          "answer": "close",
+          "analysis": "题型：短文改错。难度：中等。look 作系动词接形容词。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0673] Replace the marked words to correct the errors.\n\nThe students took their [1: photoes] in a yard beside the main building. One student [2: choose] a high position so that she could see around the fence. After she had [3: take] the picture, she showed it to a friend. He asked why the buildings in it looked so [4: closely] together. They decided [5: take] a second picture from the other side of the fence.\n\nWhat is the correction for item [5]?",
+          "answer": "to take",
+          "analysis": "题型：短文改错。难度：中等。decide 后用不定式。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0674] Replace the marked words to correct the errors.\n\nBefore we leave, please check that each box [1: have] a label. We are using blue labels [2: to] the boxes that belong to the art class. A second group has [3: bring] a set of red labels for the rest. The largest box cannot be [4: lift] by one person. Ask two helpers to carry it [5: careful] down the steps.\n\nWhat is the correction for item [1]?",
+          "answer": "has",
+          "analysis": "题型：短文改错。难度：容易。each box 为单数主语。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0675] Replace the marked words to correct the errors.\n\nBefore we leave, please check that each box [1: have] a label. We are using blue labels [2: to] the boxes that belong to the art class. A second group has [3: bring] a set of red labels for the rest. The largest box cannot be [4: lift] by one person. Ask two helpers to carry it [5: careful] down the steps.\n\nWhat is the correction for item [2]?",
+          "answer": "for",
+          "analysis": "题型：短文改错。难度：较易。for 表标签分配对象。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0676] Replace the marked words to correct the errors.\n\nBefore we leave, please check that each box [1: have] a label. We are using blue labels [2: to] the boxes that belong to the art class. A second group has [3: bring] a set of red labels for the rest. The largest box cannot be [4: lift] by one person. Ask two helpers to carry it [5: careful] down the steps.\n\nWhat is the correction for item [3]?",
+          "answer": "brought",
+          "analysis": "题型：短文改错。难度：较易。完成时用 brought。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0677] Replace the marked words to correct the errors.\n\nBefore we leave, please check that each box [1: have] a label. We are using blue labels [2: to] the boxes that belong to the art class. A second group has [3: bring] a set of red labels for the rest. The largest box cannot be [4: lift] by one person. Ask two helpers to carry it [5: careful] down the steps.\n\nWhat is the correction for item [4]?",
+          "answer": "lifted",
+          "analysis": "题型：短文改错。难度：中等。被动语态用 be 加过去分词。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0678] Replace the marked words to correct the errors.\n\nBefore we leave, please check that each box [1: have] a label. We are using blue labels [2: to] the boxes that belong to the art class. A second group has [3: bring] a set of red labels for the rest. The largest box cannot be [4: lift] by one person. Ask two helpers to carry it [5: careful] down the steps.\n\nWhat is the correction for item [5]?",
+          "answer": "carefully",
+          "analysis": "题型：短文改错。难度：中等。副词修饰 carry。\n评分点：按标示范围改正得6分。"
+        }
+      ]
+    }
+  ]
+}

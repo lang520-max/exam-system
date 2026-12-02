@@ -1,0 +1,466 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0589 至 YY-0618",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0589] Word bank: returning, misses, missed it, returns, count, miss, shares, returned, sharing, shared, share, return, missing, counter, counted, counting.\n\nNing's class borrowed a set of maps for an outing. To prevent any from getting lost, the teacher asked a student to [1] them at the start. The maps were then [2] among groups of three. At the end, the student checked whether all of them had been [3]. This procedure took only a minute and gave the library a clear record of what was [4].\n\nChoose the option for blank [1].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：容易。asked ... to 后用动词原形。",
+          "options": {
+            "A": "counting",
+            "B": "count",
+            "C": "counter",
+            "D": "counted"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0590] Word bank: returning, misses, missed it, returns, count, miss, shares, returned, sharing, shared, share, return, missing, counter, counted, counting.\n\nNing's class borrowed a set of maps for an outing. To prevent any from getting lost, the teacher asked a student to [1] them at the start. The maps were then [2] among groups of three. At the end, the student checked whether all of them had been [3]. This procedure took only a minute and gave the library a clear record of what was [4].\n\nChoose the option for blank [2].",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：较易。were shared 为被动形式。",
+          "options": {
+            "A": "shares",
+            "B": "share",
+            "C": "sharing",
+            "D": "shared"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0591] Word bank: returning, misses, missed it, returns, count, miss, shares, returned, sharing, shared, share, return, missing, counter, counted, counting.\n\nNing's class borrowed a set of maps for an outing. To prevent any from getting lost, the teacher asked a student to [1] them at the start. The maps were then [2] among groups of three. At the end, the student checked whether all of them had been [3]. This procedure took only a minute and gave the library a clear record of what was [4].\n\nChoose the option for blank [3].",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：较易。完成被动 had been returned。",
+          "options": {
+            "A": "return",
+            "B": "returns",
+            "C": "returning",
+            "D": "returned"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0592] Word bank: returning, misses, missed it, returns, count, miss, shares, returned, sharing, shared, share, return, missing, counter, counted, counting.\n\nNing's class borrowed a set of maps for an outing. To prevent any from getting lost, the teacher asked a student to [1] them at the start. The maps were then [2] among groups of three. At the end, the student checked whether all of them had been [3]. This procedure took only a minute and gave the library a clear record of what was [4].\n\nChoose the option for blank [4].",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：中等。what was missing 表缺少哪些。",
+          "options": {
+            "A": "miss",
+            "B": "missed it",
+            "C": "misses",
+            "D": "missing"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0593] The new sports club hired a room, but the tables had to be cleared before practice. [1] That left several smaller tables in the way. [2] The next week, all tables were in their proper places within three minutes. [3] It marked the position of two table legs on the floor. [4] By the end of the month, the club had saved time at both ends of a session. [5]\n\nChoose the option for blank [1].",
+          "answer": "C",
+          "analysis": "题型：选句填空。难度：容易。后句 That left several smaller tables 指大家都搬一张大桌。",
+          "options": {
+            "A": "Players agreed to meet in the library all term.",
+            "B": "A coach had sold the last set of shirts.",
+            "C": "At first everyone tried to move the same large table.",
+            "D": "The room was larger than the sports field."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0594] The new sports club hired a room, but the tables had to be cleared before practice. [1] That left several smaller tables in the way. [2] The next week, all tables were in their proper places within three minutes. [3] It marked the position of two table legs on the floor. [4] By the end of the month, the club had saved time at both ends of a session. [5]\n\nChoose the option for blank [2].",
+          "answer": "C",
+          "analysis": "题型：选句填空。难度：较易。分组各搬一张解决同做一件的问题。",
+          "options": {
+            "A": "The owner asked everyone to wear the same color.",
+            "B": "No one had ordered any exercise equipment.",
+            "C": "A member suggested giving each pair a different table to move.",
+            "D": "The windows looked clean after practice."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0595] The new sports club hired a room, but the tables had to be cleared before practice. [1] That left several smaller tables in the way. [2] The next week, all tables were in their proper places within three minutes. [3] It marked the position of two table legs on the floor. [4] By the end of the month, the club had saved time at both ends of a session. [5]\n\nChoose the option for blank [3].",
+          "answer": "D",
+          "analysis": "题型：选句填空。难度：较易。标记桌腿位置关联返还桌子的新难点。",
+          "options": {
+            "A": "The floor could not be used on sunny days.",
+            "B": "The club had lost all records of the players' results.",
+            "C": "The club stopped practising on its usual day.",
+            "D": "The group still needed a way to put them back quickly afterward."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0596] The new sports club hired a room, but the tables had to be cleared before practice. [1] That left several smaller tables in the way. [2] The next week, all tables were in their proper places within three minutes. [3] It marked the position of two table legs on the floor. [4] By the end of the month, the club had saved time at both ends of a session. [5]\n\nChoose the option for blank [4].",
+          "answer": "D",
+          "analysis": "题型：选句填空。难度：中等。标记的效果是无须再测量。",
+          "options": {
+            "A": "The group wrote an extra page for people who wanted to study at home.",
+            "B": "The coach put the chairs outside for the rest of the term.",
+            "C": "Several members made a list of songs for next year.",
+            "D": "Members could then return each table to its usual place without taking measurements."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0597] The new sports club hired a room, but the tables had to be cleared before practice. [1] That left several smaller tables in the way. [2] The next week, all tables were in their proper places within three minutes. [3] It marked the position of two table legs on the floor. [4] By the end of the month, the club had saved time at both ends of a session. [5]\n\nChoose the option for blank [5].",
+          "answer": "C",
+          "analysis": "题型：选句填空。难度：中等。两端省时意味着可用练习时间增加。",
+          "options": {
+            "A": "From then on, nobody was allowed inside the building.",
+            "B": "Accordingly, the floor had to be replaced every Monday.",
+            "C": "That gave it more of the booking period for actual practice.",
+            "D": "That meant the room was no longer available to the club."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0598] An art class prepared cards to explain how its prints were made. [1] Visitors who had never made a print often read only the first line. [2] Both wanted to know how the colors got onto the paper. [3] They added a small diagram above the detailed explanation. [4] A week later, the class asked another visitor to explain the process in her own words. [5]\n\nChoose the option for blank [1].",
+          "answer": "C",
+          "analysis": "题型：选句填空。难度：容易。八行术语说明后句非专业访客只读一行。",
+          "options": {
+            "A": "The last card was sold with a pair of shoes.",
+            "B": "All artists had already left before the first day.",
+            "C": "The first cards contained eight lines of technical language.",
+            "D": "The college had no plans for displaying the pictures."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0599] An art class prepared cards to explain how its prints were made. [1] Visitors who had never made a print often read only the first line. [2] Both wanted to know how the colors got onto the paper. [3] They added a small diagram above the detailed explanation. [4] A week later, the class asked another visitor to explain the process in her own words. [5]\n\nChoose the option for blank [2].",
+          "answer": "B",
+          "analysis": "题型：选句填空。难度：较易。Both 需要前面两个访客作为先行对象。",
+          "options": {
+            "A": "The visitors paid for the same painting three times.",
+            "B": "The class asked two visitors what they most wanted to know.",
+            "C": "The teacher asked everyone to stop writing notes.",
+            "D": "The museum closed its doors after the class arrived."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0600] An art class prepared cards to explain how its prints were made. [1] Visitors who had never made a print often read only the first line. [2] Both wanted to know how the colors got onto the paper. [3] They added a small diagram above the detailed explanation. [4] A week later, the class asked another visitor to explain the process in her own words. [5]\n\nChoose the option for blank [3].",
+          "answer": "C",
+          "analysis": "题型：选句填空。难度：较易。that explanation 先回应顾客最想知道的着色步骤。",
+          "options": {
+            "A": "The class removed any reference to the paper.",
+            "B": "No one asked how the colors were placed.",
+            "C": "The class put that explanation first and made the other details optional.",
+            "D": "Students expected the pictures to explain food prices."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0601] An art class prepared cards to explain how its prints were made. [1] Visitors who had never made a print often read only the first line. [2] Both wanted to know how the colors got onto the paper. [3] They added a small diagram above the detailed explanation. [4] A week later, the class asked another visitor to explain the process in her own words. [5]\n\nChoose the option for blank [4].",
+          "answer": "B",
+          "analysis": "题型：选句填空。难度：中等。上文的小图让访客决定要否继续读详情。",
+          "options": {
+            "A": "The pictures were not supposed to be in the room.",
+            "B": "People could look at the diagram before deciding how much to read.",
+            "C": "People were only allowed to read every line from the bottom.",
+            "D": "The diagram showed the price of every picture."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0602] An art class prepared cards to explain how its prints were made. [1] Visitors who had never made a print often read only the first line. [2] Both wanted to know how the colors got onto the paper. [3] They added a small diagram above the detailed explanation. [4] A week later, the class asked another visitor to explain the process in her own words. [5]\n\nChoose the option for blank [5].",
+          "answer": "A",
+          "analysis": "题型：选句填空。难度：中等。自己的话复述用来发现残余表达问题。",
+          "options": {
+            "A": "Her explanation helped the students see which steps still needed clearer language.",
+            "B": "Her reply meant that all of the cards had to be taken away.",
+            "C": "Her explanation proved that no one could enjoy pictures without reading.",
+            "D": "She was told not to read either the diagram or the cards."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0603] A youth center started a small collection of board games. [1] When a game came back, staff sometimes found that several pieces were absent. [2] A worker put a list of playing pieces inside each lid. [3] Some games contained many similar items. [4] The center later found that fewer groups returned incomplete games. [5]\n\nChoose the option for blank [1].",
+          "answer": "D",
+          "analysis": "题型：选句填空。难度：容易。引入中心借出完整桌游的目的。",
+          "options": {
+            "A": "It asked every member to design the same computer program.",
+            "B": "It had only one visitor throughout the year.",
+            "C": "It planned to sell the rooms rather than lend games.",
+            "D": "It wanted anyone to be able to borrow a complete game for a week."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0604] A youth center started a small collection of board games. [1] When a game came back, staff sometimes found that several pieces were absent. [2] A worker put a list of playing pieces inside each lid. [3] Some games contained many similar items. [4] The center later found that fewer groups returned incomplete games. [5]\n\nChoose the option for blank [2].",
+          "answer": "A",
+          "analysis": "题型：选句填空。难度：较易。缺件使检查范围超出看盒子。",
+          "options": {
+            "A": "Looking for the missing pieces took longer than checking whether the box was present.",
+            "B": "This happened because every box included a copy of the same book.",
+            "C": "Anyone could already borrow unlimited boxes for a year.",
+            "D": "The center stopped using tables in both of its rooms."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0605] A youth center started a small collection of board games. [1] When a game came back, staff sometimes found that several pieces were absent. [2] A worker put a list of playing pieces inside each lid. [3] Some games contained many similar items. [4] The center later found that fewer groups returned incomplete games. [5]\n\nChoose the option for blank [3].",
+          "answer": "A",
+          "analysis": "题型：选句填空。难度：较易。盒内清单可在借出时核对。",
+          "options": {
+            "A": "A borrower could use the list to check the game before leaving.",
+            "B": "A borrower had to change the names of all players each day.",
+            "C": "The lists were removed before staff could try the idea.",
+            "D": "The list had to be kept in an office nobody could reach."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0606] A youth center started a small collection of board games. [1] When a game came back, staff sometimes found that several pieces were absent. [2] A worker put a list of playing pieces inside each lid. [3] Some games contained many similar items. [4] The center later found that fewer groups returned incomplete games. [5]\n\nChoose the option for blank [4].",
+          "answer": "A",
+          "analysis": "题型：选句填空。难度：中等。相似部件需图示辅助区分。",
+          "options": {
+            "A": "For those games, a picture beside the list helped people tell the parts apart.",
+            "B": "The worker told borrowers to ignore the pieces in those boxes.",
+            "C": "For those games, people usually stopped counting at the same number.",
+            "D": "Every picture was replaced with a shorter list of the games' prices."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选句填空",
+          "content": "[YY-0607] A youth center started a small collection of board games. [1] When a game came back, staff sometimes found that several pieces were absent. [2] A worker put a list of playing pieces inside each lid. [3] Some games contained many similar items. [4] The center later found that fewer groups returned incomplete games. [5]\n\nChoose the option for blank [5].",
+          "answer": "B",
+          "analysis": "题型：选句填空。难度：中等。前后两次检查提高完整性可核验程度。",
+          "options": {
+            "A": "The rule had replaced the need to keep the boxes anywhere.",
+            "B": "Checking at both ends of a loan made the condition of a game easier to verify.",
+            "C": "The center decided that returning games was no longer necessary.",
+            "D": "Checking had caused the center to run out of games to lend."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0608] A local baker used to write every order on a separate piece of paper. One morning she [1] that two orders had the same pickup time. There was only one oven, [2] she asked a colleague to check each order as it arrived. They wrote the items on one large sheet [3] keeping many separate notes. The sheet included an empty space for the exact time each loaf would be [4]. On the following day the colleague warned her about a busy half hour [5] it began. Customers still waited at times, but the team could [6] its work more easily.\n\nChoose the option for blank [1].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：容易。notice that 表发现同一取货时刻。",
+          "options": {
+            "A": "ignored",
+            "B": "refused",
+            "C": "promised",
+            "D": "noticed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0609] A local baker used to write every order on a separate piece of paper. One morning she [1] that two orders had the same pickup time. There was only one oven, [2] she asked a colleague to check each order as it arrived. They wrote the items on one large sheet [3] keeping many separate notes. The sheet included an empty space for the exact time each loaf would be [4]. On the following day the colleague warned her about a busy half hour [5] it began. Customers still waited at times, but the team could [6] its work more easily.\n\nChoose the option for blank [2].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较易。只有一个烤箱引出请同事核对的结果。",
+          "options": {
+            "A": "unless",
+            "B": "although",
+            "C": "yet",
+            "D": "so"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0610] A local baker used to write every order on a separate piece of paper. One morning she [1] that two orders had the same pickup time. There was only one oven, [2] she asked a colleague to check each order as it arrived. They wrote the items on one large sheet [3] keeping many separate notes. The sheet included an empty space for the exact time each loaf would be [4]. On the following day the colleague warned her about a busy half hour [5] it began. Customers still waited at times, but the team could [6] its work more easily.\n\nChoose the option for blank [3].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较易。用一张大表代替零散便笺。",
+          "options": {
+            "A": "along with",
+            "B": "because of",
+            "C": "in spite of",
+            "D": "instead of"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0611] A local baker used to write every order on a separate piece of paper. One morning she [1] that two orders had the same pickup time. There was only one oven, [2] she asked a colleague to check each order as it arrived. They wrote the items on one large sheet [3] keeping many separate notes. The sheet included an empty space for the exact time each loaf would be [4]. On the following day the colleague warned her about a busy half hour [5] it began. Customers still waited at times, but the team could [6] its work more easily.\n\nChoose the option for blank [4].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：中等。ready 为准备好取货。",
+          "options": {
+            "A": "busy",
+            "B": "late",
+            "C": "ready",
+            "D": "alone"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0612] A local baker used to write every order on a separate piece of paper. One morning she [1] that two orders had the same pickup time. There was only one oven, [2] she asked a colleague to check each order as it arrived. They wrote the items on one large sheet [3] keeping many separate notes. The sheet included an empty space for the exact time each loaf would be [4]. On the following day the colleague warned her about a busy half hour [5] it began. Customers still waited at times, but the team could [6] its work more easily.\n\nChoose the option for blank [5].",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：中等。应在忙碌前提醒。",
+          "options": {
+            "A": "before",
+            "B": "throughout",
+            "C": "until",
+            "D": "during"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0613] A local baker used to write every order on a separate piece of paper. One morning she [1] that two orders had the same pickup time. There was only one oven, [2] she asked a colleague to check each order as it arrived. They wrote the items on one large sheet [3] keeping many separate notes. The sheet included an empty space for the exact time each loaf would be [4]. On the following day the colleague warned her about a busy half hour [5] it began. Customers still waited at times, but the team could [6] its work more easily.\n\nChoose the option for blank [6].",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：较难。整体表便于事前规划工作。",
+          "options": {
+            "A": "plan",
+            "B": "collect",
+            "C": "forget",
+            "D": "hide"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0614] The children brought a battery-operated toy to the club for [1]. They could not make it start. A volunteer showed them [2] to check the batteries. The first battery was in the [3] position, with its ends in the opposite direction. They moved it and tried again. This time the toy worked. The children made a small drawing [4] themselves how the two ends were different. When a second toy failed, they checked the batteries [5], before taking anything else apart. This helped them find the problem without [6] any unnecessary work.\n\nChoose the option for blank [1].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：容易。bring something for repair 表拿去修理。",
+          "options": {
+            "A": "arrival",
+            "B": "repair",
+            "C": "choice",
+            "D": "delivery"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0615] The children brought a battery-operated toy to the club for [1]. They could not make it start. A volunteer showed them [2] to check the batteries. The first battery was in the [3] position, with its ends in the opposite direction. They moved it and tried again. This time the toy worked. The children made a small drawing [4] themselves how the two ends were different. When a second toy failed, they checked the batteries [5], before taking anything else apart. This helped them find the problem without [6] any unnecessary work.\n\nChoose the option for blank [2].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：较易。how to check 表如何检查。",
+          "options": {
+            "A": "whether",
+            "B": "how",
+            "C": "whose",
+            "D": "which"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0616] The children brought a battery-operated toy to the club for [1]. They could not make it start. A volunteer showed them [2] to check the batteries. The first battery was in the [3] position, with its ends in the opposite direction. They moved it and tried again. This time the toy worked. The children made a small drawing [4] themselves how the two ends were different. When a second toy failed, they checked the batteries [5], before taking anything else apart. This helped them find the problem without [6] any unnecessary work.\n\nChoose the option for blank [3].",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：较易。反向装电池说明位置有误。",
+          "options": {
+            "A": "wrong",
+            "B": "same",
+            "C": "next",
+            "D": "usual"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0617] The children brought a battery-operated toy to the club for [1]. They could not make it start. A volunteer showed them [2] to check the batteries. The first battery was in the [3] position, with its ends in the opposite direction. They moved it and tried again. This time the toy worked. The children made a small drawing [4] themselves how the two ends were different. When a second toy failed, they checked the batteries [5], before taking anything else apart. This helped them find the problem without [6] any unnecessary work.\n\nChoose the option for blank [4].",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：中等。不定式表画图目的。",
+          "options": {
+            "A": "to remind",
+            "B": "reminded",
+            "C": "has reminded",
+            "D": "reminds"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0618] The children brought a battery-operated toy to the club for [1]. They could not make it start. A volunteer showed them [2] to check the batteries. The first battery was in the [3] position, with its ends in the opposite direction. They moved it and tried again. This time the toy worked. The children made a small drawing [4] themselves how the two ends were different. When a second toy failed, they checked the batteries [5], before taking anything else apart. This helped them find the problem without [6] any unnecessary work.\n\nChoose the option for blank [5].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：中等。before taking... 指先做电池检查。",
+          "options": {
+            "A": "less",
+            "B": "alone",
+            "C": "first",
+            "D": "later"
+          }
+        }
+      ]
+    }
+  ]
+}

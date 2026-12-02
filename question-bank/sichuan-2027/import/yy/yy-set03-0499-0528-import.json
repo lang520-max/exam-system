@@ -1,0 +1,466 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0499 至 YY-0528",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0499] A: Would you like a bowl of rice now? B: _____ I'll have some after the soup.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：容易。用餐顺序说明现在暂时不要。",
+          "options": {
+            "A": "That isn't my bowl.",
+            "B": "Not just yet, thanks.",
+            "C": "I had lunch at twelve.",
+            "D": "Rice is my favorite."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0500] A: You look worried. Did the presentation go badly? B: _____ I'm waiting for a call from my sister.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：容易。B 将担心归因到另一个事件。",
+          "options": {
+            "A": "The presentation was fine.",
+            "B": "It was much worse than usual.",
+            "C": "Yes, I knew all the answers.",
+            "D": "My sister can't give a talk."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0501] A: My bag is too large for this locker. B: _____ The ones downstairs are twice as wide.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较易。建议利用楼下更宽的储物柜。",
+          "options": {
+            "A": "Try a locker on the lower floor.",
+            "B": "Ask for a smaller key first.",
+            "C": "Choose one of these narrow shelves.",
+            "D": "Leave it inside the same locker."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0502] A: Shall I put both names on the poster? B: _____ Only Mei is giving the talk.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：较易。only 明确海报只应保留 Mei。",
+          "options": {
+            "A": "I can't decide which day to use.",
+            "B": "Use both of them in large letters.",
+            "C": "Remove the title and keep both names.",
+            "D": "Please put Mei's name on it."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0503] A: Your meal contains nuts, right? B: _____ I checked the ingredients because I can't eat them.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较易。理由支持确认食物没有坚果。",
+          "options": {
+            "A": "Yes, I added them myself.",
+            "B": "I forgot what it contained.",
+            "C": "No, there aren't any in it.",
+            "D": "I always order extra nuts."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0504] A: Did you copy the file to the new folder? B: _____ I moved it there, so it has disappeared from the original folder.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较易。移动与复制不同。",
+          "options": {
+            "A": "No, I deleted both folders.",
+            "B": "Yes, I left two copies.",
+            "C": "Not quite.",
+            "D": "Certainly, it is still in both places."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0505] A: These flowers haven't grown much this week. B: _____ They were planted only three days ago.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较易。种下时间短，建议再等等。",
+          "options": {
+            "A": "They should have grown last month.",
+            "B": "Take them all out this afternoon.",
+            "C": "Give them a little more time.",
+            "D": "Buy them from the shop today."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0506] A: Could you pick up the visitor at the front gate? B: _____ I'll wear a red coat so she can find me.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较易。第二句描述见面时让访客认出的准备。",
+          "options": {
+            "A": "Certainly, I'll meet her there.",
+            "B": "Only if someone else goes instead.",
+            "C": "No, she has already arrived at my house.",
+            "D": "I'd rather wait at the back door."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0507] A: The poster says the talk is open to the public. Do I need to be a student? B: _____ Anyone can come if there is room.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：较易。anyone 排除身份限制。",
+          "options": {
+            "A": "Yes, the door is open now.",
+            "B": "No, you don't.",
+            "C": "Yes, you must show a student card.",
+            "D": "No, the talk is only for staff."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0508] A: Would you like the whole amount back in cash? B: _____ Could you return it to the card I used?",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较易。后句说明退款方式偏好。",
+          "options": {
+            "A": "I'll pay the whole amount in cash.",
+            "B": "That is the wrong receipt.",
+            "C": "I'd prefer a card refund.",
+            "D": "Please keep the money for me."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0509] A: Should I turn off the lights before I leave? B: _____ The cleaner is still in the room.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：较易。房间仍有人，保留照明。",
+          "options": {
+            "A": "Take them home with you.",
+            "B": "No, the cleaner has gone for the day.",
+            "C": "Yes, turn them all off at once.",
+            "D": "Just leave them on for now."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0510] A: I've finished the drawing, but I can't find the envelope. B: _____ I put the paper supplies in the top drawer.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较易。提示应从桌上抽屉找。",
+          "options": {
+            "A": "Try looking in the top drawer.",
+            "B": "Open the envelope at the gate.",
+            "C": "Leave the paper in your own bag.",
+            "D": "Give the drawing to a different class."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0511] A: Is there any way to try this bicycle before buying it? B: _____ Put on a helmet before you take it outside.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：较易。戴盔出门的指令以允许试骑为前提。",
+          "options": {
+            "A": "No, our bicycles can never leave the shop.",
+            "B": "Yes, you may take it for a short ride.",
+            "C": "It will be delivered after you pay.",
+            "D": "Take the helmet home and leave the bicycle."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0512] A: Your gloves are still in the hall. B: _____ I thought I'd lost them on the way here.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：较易。对告知遗失物位置作感谢。",
+          "options": {
+            "A": "I bought these at the hall.",
+            "B": "Please don't look for them.",
+            "C": "I'm sorry you lost yours.",
+            "D": "Thanks for telling me."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0513] A: We have only two copies of the list. B: _____ We can make more when the office opens.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：较易。当前是临时共用，后续再补印。",
+          "options": {
+            "A": "Throw them away before anyone sees them.",
+            "B": "Everyone should take a copy home now.",
+            "C": "The office has just made more copies.",
+            "D": "Let's share these for now."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0514] A: The room is booked for nine. When do you want help setting out the tables? B: _____ That gives us fifteen minutes before the booking starts.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：较易。九点前十五分钟即八点四十五。",
+          "options": {
+            "A": "When the meeting ends.",
+            "B": "At a quarter to nine, please.",
+            "C": "At a quarter past nine, please.",
+            "D": "At half past nine, please."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0515] A: Could I return this coat without the receipt? B: _____ It will help us find the sale in the system.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较易。第二句提到查询销售记录，支付凭据是有用线索。",
+          "options": {
+            "A": "How many coats are left on the shelf?",
+            "B": "Did you wear it during the holiday?",
+            "C": "Do you have the card you used to pay?",
+            "D": "Have you found a cheaper coat next door?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0516] A: Would it help if I took notes while you interview the visitors? B: _____ Then I can give the speakers my full attention.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较易。允许A做笔记才能专心访谈。",
+          "options": {
+            "A": "Yes, that would be helpful.",
+            "B": "No, I prefer to take notes myself.",
+            "C": "I'd like you to interview everyone alone.",
+            "D": "The visitors won't be here today."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0517] A: Can you finish the first part by Wednesday? B: _____ I'll send it then, but I'll need until Friday for the figures.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：中等。前半接受第一部分期限，后面说明另有例外。",
+          "options": {
+            "A": "All the figures are already complete.",
+            "B": "Everything will be ready on Tuesday.",
+            "C": "I can't do any work until Friday.",
+            "D": "The first part should be ready."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0518] A: The door will not lock when I pull it. B: _____ You don't need to push it any harder.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：中等。B 提出另一种操作来代替用力拉。",
+          "options": {
+            "A": "Leave the key inside the door overnight.",
+            "B": "Pull on it again using both hands.",
+            "C": "Wait here until the room closes itself.",
+            "D": "Try lifting the handle before turning the key."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0519] A: We're out of the purple paint. Shall I order more? B: _____ We have enough red and blue to finish the sign.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：中等。现有两色可混成所需颜色。",
+          "options": {
+            "A": "Let's mix the colors we already have.",
+            "B": "Throw away the red and blue paint.",
+            "C": "Order another purple brush first.",
+            "D": "We should leave the sign blank."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0520] A: Did the team agree with the whole proposal? B: _____ They liked the timetable but asked us to change the cost estimate.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：中等。同时有认同和修改意见。",
+          "options": {
+            "A": "Not a single person liked it.",
+            "B": "They have not read it yet.",
+            "C": "Without any reservations.",
+            "D": "Only in part."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0521] A: Are we supposed to bring a printed copy of the plan? B: _____ Please still send the file to everyone before the meeting.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：中等。still 表示纸质可以省去但电子版要发。",
+          "options": {
+            "A": "Bring two copies and do not send the file.",
+            "B": "A printed copy isn't necessary.",
+            "C": "Don't send any copies to the group.",
+            "D": "Print the plan after the meeting starts."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0522] A: We can't use this room after three. B: _____ There's another class coming in at half past.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：中等。场地冲突，合理响应是转移后续会议。",
+          "options": {
+            "A": "Let's move the last part of the meeting elsewhere.",
+            "B": "Ask the other class to start here at two.",
+            "C": "Leave the materials here all afternoon.",
+            "D": "Let's plan to use this room until five."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0523] A: You said you had accepted the new hours. B: _____ I agreed to try them for one week.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：中等。区分试用一周与永久更改。",
+          "options": {
+            "A": "I never tried the new hours.",
+            "B": "I'll miss a week of work altogether.",
+            "C": "I didn't agree to a permanent change.",
+            "D": "I agreed to change them for the whole year."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0524] A: You've sent me the wrong drawing. B: _____ I attached last week's version by mistake.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：中等。承认误发旧版，提出补发。",
+          "options": {
+            "A": "I haven't made any changes since last week.",
+            "B": "Please print it as the final version.",
+            "C": "I'll send the current version right away.",
+            "D": "There is no difference between the two versions."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0525] A: Does the permit let us take photos anywhere in the building? B: _____ The archive room has its own rules.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：中等。说明许可范围和档案室例外。",
+          "options": {
+            "A": "Only in the public rooms.",
+            "B": "You must take pictures of every room.",
+            "C": "Yes, even in the archive room.",
+            "D": "The permit applies to videos only."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0526] A: Can you meet me at six to discuss the interview? B: _____ I finish work then and need ten minutes to get there.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：中等。结束工作还需路程时间，六点十五可行。",
+          "options": {
+            "A": "Six is the earliest I can leave the meeting place.",
+            "B": "Let's begin at ten to six.",
+            "C": "I won't be at work today.",
+            "D": "Could we make it six fifteen?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0527] A: Have you understood why we need to keep the old labels? B: _____ They allow us to identify items in photos taken before the change.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：中等。旧标签负责历史照片的对应。",
+          "options": {
+            "A": "No, the labels should contain new names only.",
+            "B": "Yes, we can throw them away now.",
+            "C": "Yes, they still connect to earlier records.",
+            "D": "I thought the labels were for future photos alone."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0528] A: Could you make the explanation shorter? B: _____ I'll give one example now and put the extra details in the notes.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：中等。B 缩短口头说明，将额外内容留给书面材料。",
+          "options": {
+            "A": "I'll keep the main point and move the rest out of the talk.",
+            "B": "I can add examples to each of the five sections.",
+            "C": "I'll remove the main point and keep all the details.",
+            "D": "I'll read the notes out at the same time."
+          }
+        }
+      ]
+    }
+  ]
+}

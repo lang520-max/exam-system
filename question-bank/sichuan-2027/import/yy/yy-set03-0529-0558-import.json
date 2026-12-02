@@ -1,0 +1,466 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0529 至 YY-0558",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0529] A: Should I reserve an extra seat for Wei? B: _____ She said she'd come only if her shift ends early.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：中等。她未确定出席，临时预留再确认。",
+          "options": {
+            "A": "Give her ticket to another person before checking.",
+            "B": "Keep one free for now, but check with her later.",
+            "C": "There's no point in asking her again.",
+            "D": "Tell her the event is not taking place."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0530] A: Can I use your notes to prepare for the quiz? B: _____ I left out the final topic because I already knew it.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：中等。笔记可用但缺最后一专题。",
+          "options": {
+            "A": "Yes, but check the last topic in the book too.",
+            "B": "Only the last topic is covered in my notes.",
+            "C": "Yes, you won't need anything else.",
+            "D": "No, the notes cover every topic in detail."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0531] A: So you'd like me to rewrite the instructions? B: _____ Just tell me which step first caused confusion.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较难。后句请求反馈，不要求重写。",
+          "options": {
+            "A": "I only want feedback at this stage.",
+            "B": "Use a different font and keep the same text.",
+            "C": "Yes, replace all of the steps.",
+            "D": "Please write the instructions before reading them."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0532] A: Does a higher number of clicks mean that users found the new page easier? B: _____ They might have clicked several times because something was hard to locate.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较难。同一数量可对应不同操作。",
+          "options": {
+            "A": "We should remove every button to improve access.",
+            "B": "The number of clicks tells us which user was fastest.",
+            "C": "It depends on what those clicks were for.",
+            "D": "Yes, every extra click proves the page was clearer."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0533] A: The first group answered much faster. Should they be called the better group? B: _____ They also had fewer items to deal with.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：较难。比较前先控制工作量差异。",
+          "options": {
+            "A": "The second group had the same number of items.",
+            "B": "Both results must be thrown away immediately.",
+            "C": "Yes, time is the only thing worth measuring.",
+            "D": "We should compare similar tasks first."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0534] A: Can we say the new route works for everybody? B: _____ We have tested it with only two regular visitors so far.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较难。证据只支持已观察的两人，不能直接推广。",
+          "options": {
+            "A": "The trial tells us nothing about those two visitors.",
+            "B": "Everybody has already tried both routes.",
+            "C": "We can report what the trial showed for those two people.",
+            "D": "We'll know the result before checking anyone else."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0535] A: We tried your method and still missed the first deadline. B: _____ Let's look at the record and see which part actually took longer.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较难。先查超时环节，避免立即断定单一原因。",
+          "options": {
+            "A": "The missed deadline may have more than one cause.",
+            "B": "Then the method must always fail.",
+            "C": "There is no need to look at the record.",
+            "D": "You should simply set the same deadline again."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0536] A: May I tell people their places in the course are confirmed? B: _____ We've received the requests, but the room size isn't fixed yet.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：较难。区分收件与正式确认。",
+          "options": {
+            "A": "Confirm every place but change the date to next week.",
+            "B": "Say that the requests have been received, and wait to confirm the places.",
+            "C": "Tell everyone that the number of places cannot change.",
+            "D": "Cancel the requests instead of replying to them."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0537] A: Do we need to fix every small problem before showing the first version? B: _____ The parts that people will rely on should work when they try it.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较难。按使用影响确定优先级。",
+          "options": {
+            "A": "Leave the first version unopened until next year.",
+            "B": "Remove the tasks that people will try first.",
+            "C": "Deal with the problems that affect normal use first.",
+            "D": "Change the colors before testing any task."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0538] The market is closed this morning, so we will go there _____ the afternoon.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：容易。一天中的下午通常用 in the afternoon。",
+          "options": {
+            "A": "by",
+            "B": "at",
+            "C": "in",
+            "D": "on"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0539] Is this _____ umbrella? I found it under your chair.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：容易。在名词前用形容词性物主代词。",
+          "options": {
+            "A": "you",
+            "B": "yourself",
+            "C": "your",
+            "D": "yours"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0540] Please buy a _____ of bread before the shop closes.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。a loaf of bread 表示一条面包。",
+          "options": {
+            "A": "pair",
+            "B": "sheet",
+            "C": "bowl",
+            "D": "loaf"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0541] The picture hangs _____ the main door, so look up when you come in.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：容易。look up 提示位置高于门。",
+          "options": {
+            "A": "between",
+            "B": "under",
+            "C": "above",
+            "D": "along"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0542] Jack needs _____ for the poster because the title has to be much larger.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：容易。这里的 space 表未划分的空间，以 more 修饰。",
+          "options": {
+            "A": "many spaces of",
+            "B": "another places",
+            "C": "more space",
+            "D": "much places"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0543] The librarian will _____ your book for three more days if nobody else needs it.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：较易。renew a book 可表示续借。",
+          "options": {
+            "A": "renew",
+            "B": "return",
+            "C": "remove",
+            "D": "reduce"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0544] I found a pair of gloves, but one of _____ is wet.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。one of 后用复数宾格。",
+          "options": {
+            "A": "it",
+            "B": "them",
+            "C": "they",
+            "D": "their"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0545] We haven't _____ where to meet tomorrow, so don't print the directions yet.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。现在完成时用 have＋过去分词。",
+          "options": {
+            "A": "decide",
+            "B": "decided",
+            "C": "deciding",
+            "D": "decides"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0546] Please write your answers on a separate _____ of paper.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。常用搭配 a sheet of paper。",
+          "options": {
+            "A": "pair",
+            "B": "sheet",
+            "C": "box",
+            "D": "bottle"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0547] Ms. Wang is away today. Mr. Yu will run the meeting _____.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。instead 表由别人代替主持。",
+          "options": {
+            "A": "as well as",
+            "B": "instead",
+            "C": "together",
+            "D": "perhaps not"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0548] Could I borrow your pencil? _____ has just broken.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：较易。需要独立主语，Mine 指 my pencil。",
+          "options": {
+            "A": "Myself",
+            "B": "Me",
+            "C": "My",
+            "D": "Mine"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0549] The organizers ______ enough chairs unless another class lends us some before noon.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：中等。unless 从句用一般现在时表将来，主句用 will。",
+          "options": {
+            "A": "did not have",
+            "B": "will not have",
+            "C": "have not having",
+            "D": "would not have had"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0550] The wind was strong enough _____ the empty box across the yard.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。enough to do 表达到产生结果的程度。",
+          "options": {
+            "A": "blew",
+            "B": "blow",
+            "C": "blowing",
+            "D": "to blow"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0551] Neither reply was clear, so I asked both people to _____ what they meant.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：中等。explain what they meant 表说明真实含义。",
+          "options": {
+            "A": "extend",
+            "B": "explain",
+            "C": "exchange",
+            "D": "expect"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0552] A message _____ while we were away, but the office kept it until we returned.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：中等。过去时间明确，arrive 不用于普通被动。",
+          "options": {
+            "A": "arrived",
+            "B": "was arrived",
+            "C": "has arriving",
+            "D": "is arriving tomorrow"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0553] The assistant checked the records _____, without calling anyone to help her.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：中等。后半句说明她独自核对。",
+          "options": {
+            "A": "on her own",
+            "B": "by the way",
+            "C": "for the first time",
+            "D": "in her place"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0554] The poster that _____ to the main entrance last night has already been moved.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：中等。过去时间 last night，告示被张贴。",
+          "options": {
+            "A": "had been fixing",
+            "B": "is fixing",
+            "C": "was fixed",
+            "D": "has fixed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0555] The group would have finished on time _____ the last bus had not been canceled.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：较难。主句为对过去的假设结果，条件为 if＋过去完成时。",
+          "options": {
+            "A": "as though",
+            "B": "while",
+            "C": "if",
+            "D": "unless"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0556] No sooner _____ my notes than the teacher asked us to stay for another task.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较难。no sooner ... than 置于句首，前句用过去完成时并倒装。",
+          "options": {
+            "A": "I had packed",
+            "B": "had I packed",
+            "C": "did I packed",
+            "D": "have I packed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0557] Word bank: break, weight, strong, stronger, height, broke, shape, heavy, breaking, weightless, shaped, weigh, broken, strongly, strength.\n\nThe team put the last box on the scale and wrote down its [1]. They wanted a box that was light but also [2] enough to hold several books. One corner of the first box [3] during the test, so they made the bottom thicker. The final box held every book without changing its [4].\n\nChoose the option for blank [1].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：容易。货箱放在秤上测重量，应用名词 weight。",
+          "options": {
+            "A": "weigh",
+            "B": "weight",
+            "C": "height",
+            "D": "heavy"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0558] Word bank: break, weight, strong, stronger, height, broke, shape, heavy, breaking, weightless, shaped, weigh, broken, strongly, strength.\n\nThe team put the last box on the scale and wrote down its [1]. They wanted a box that was light but also [2] enough to hold several books. One corner of the first box [3] during the test, so they made the bottom thicker. The final box held every book without changing its [4].\n\nChoose the option for blank [2].",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：较易。形容词 strong 接 enough 表足以结实。",
+          "options": {
+            "A": "strongly",
+            "B": "stronger",
+            "C": "strength",
+            "D": "strong"
+          }
+        }
+      ]
+    }
+  ]
+}
