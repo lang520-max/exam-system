@@ -1,6 +1,7 @@
 package com.exam;
 
 import com.exam.common.constant.RecordStatus;
+import com.exam.common.utils.JwtUtil;
 import com.exam.entity.Exam;
 import com.exam.entity.ExamRecord;
 import com.exam.entity.User;
@@ -12,7 +13,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -22,7 +22,6 @@ import java.time.LocalDateTime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
@@ -46,7 +45,8 @@ class DashboardMyStatsTest extends BaseIntegrationTest {
     @Autowired
     private ExamRecordMapper recordMapper;
 
-    private static final String PASSWORD = "123456";
+    @Autowired
+    private JwtUtil jwtUtil;
 
     @Test
     @DisplayName("超时(3)与考试中(0)都不算已交卷，待判分(1)算")
@@ -110,11 +110,22 @@ class DashboardMyStatsTest extends BaseIntegrationTest {
                 .as("把待判分的 null 当成 0 分会让平均分腰斩").isEqualTo(88.0);
     }
 
+    @Test
+    void pendingPartialScoreDoesNotBecomeFirstPersonalResult() throws Exception {
+        addRecord(newExam(100, 60), student, 35, RecordStatus.PENDING_GRADE);
+        JsonNode data = fetchStats(student);
+        assertThat(data.path("submittedCount").asInt()).isEqualTo(1);
+        assertThat(data.path("gradedCount").asInt()).isZero();
+        assertThat(data.path("maxScore").asInt()).isZero();
+        addRecord(newExam(100, 60), student, 0, RecordStatus.GRADED);
+        assertThat(fetchStats(student).path("gradedCount").asInt()).isOne();
+    }
+
     // ==================== 辅助 ====================
 
     private JsonNode fetchStats(User who) throws Exception {
         MvcResult result = mockMvc.perform(get("/api/dashboard/my-stats")
-                        .header("Authorization", "Bearer " + tokenOf(who.getUsername())))
+                        .header("Authorization", "Bearer " + jwtUtil.generateAccessToken(who.getId(), who.getUsername(), who.getRole())))
                 .andExpect(status().isOk())
                 .andReturn();
         return objectMapper
@@ -144,16 +155,5 @@ class DashboardMyStatsTest extends BaseIntegrationTest {
         r.setScore(score == null ? null : BigDecimal.valueOf(score));
         r.setStatus(status);
         recordMapper.insert(r);
-    }
-
-    /** 走真实登录换 JWT：与浏览器里跑的链路一致 */
-    private String tokenOf(String username) throws Exception {
-        MvcResult result = mockMvc.perform(post("/api/auth/login")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"" + username + "\",\"password\":\"" + PASSWORD + "\"}"))
-                .andExpect(status().isOk())
-                .andReturn();
-        return objectMapper.readTree(result.getResponse().getContentAsString(StandardCharsets.UTF_8))
-                .path("data").path("accessToken").asText();
     }
 }

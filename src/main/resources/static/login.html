@@ -54,7 +54,7 @@
       </div>
       <p class="aside-foot">
         四川专升本 · 高等数学 / 英语 / 计算机基础<br>
-        教学演示版本 · 演示账号仅限内网使用
+        <span data-demo-note hidden>教学演示版本</span>
       </p>
     </div>
   </aside>
@@ -143,49 +143,10 @@
         <button type="submit" class="btn btn-block" id="btn-register">注 册</button>
       </form>
 
-      <!-- 演示账号一键填入。
-       ★ 这段脚本刻意放在按钮**之前**、且**不依赖 /js/api.js**：
-       按钮一被解析出来就是可点的，而 api.js（在页面底部）这时可能还在下载，
-       中间那段窗口里的点击会静默丢失 —— 旧写法把监听挂在底部脚本里，
-       实测「刚打开页面就点」6 次里有 1 次没反应（Bug 5）。
-       这里只碰 DOM，不调用任何外部依赖，所以不存在时序窗口。 -->
-  <script>
-    window.fillDemoAccount = function (chip) {
-      var user = chip.getAttribute('data-user') || '';
-      var u = document.getElementById('lg-username');
-      var p = document.getElementById('lg-password');
-      if (u) { u.value = user; }
-      if (p) { p.value = '123456'; }
-      // 切回登录页签（同时点两个页签的样式，不依赖底部脚本里的 tabLogin）
-      var tabLogin = document.getElementById('tab-login');
-      var tabReg = document.getElementById('tab-register');
-      var formLogin = document.getElementById('form-login');
-      var formReg = document.getElementById('form-register');
-      if (tabLogin && tabReg) { tabLogin.classList.add('active'); tabReg.classList.remove('active'); }
-      if (formLogin) { formLogin.style.display = ''; }
-      if (formReg) { formReg.style.display = 'none'; }
-      // 清掉残留的字段级报错与服务端错误条（不能调 clearAllErrors：
-      // 那个函数在页面底部才定义，这一段必须自给自足）
-      Array.prototype.forEach.call(document.querySelectorAll('.form-row.invalid'), function (row) {
-        row.classList.remove('invalid');
-      });
-      var box = document.getElementById('login-error');
-      if (box) { box.style.display = 'none'; }
-      var btn = document.getElementById('btn-login');
-      if (btn && btn.focus) { btn.focus(); }
-    };
-  </script>
-
-  <div class="demo-hint">
-    <div class="demo-hint-title">演示账号 · 口令均为 <code>123456</code></div>
-    <div class="demo-chips">
-      <button type="button" class="demo-chip" data-user="admin" onclick="window.fillDemoAccount(this)"><b>admin</b><span>管理员</span></button>
-      <button type="button" class="demo-chip" data-user="teacher1" onclick="window.fillDemoAccount(this)"><b>teacher1</b><span>教师</span></button>
-      <button type="button" class="demo-chip" data-user="student01" onclick="window.fillDemoAccount(this)"><b>student01</b><span>学生</span></button>
-      <button type="button" class="demo-chip" data-user="student02" onclick="window.fillDemoAccount(this)"><b>student02</b><span>学生</span></button>
-    </div>
-    <div class="demo-hint-tip">点击任一账号可自动填入下方表单</div>
-  </div>
+      <section id="demo-accounts" class="demo-hint" hidden>
+        <div class="demo-hint-title">演示账号</div>
+        <div class="demo-chips"></div>
+      </section>
     </div>
   </main>
 
@@ -379,10 +340,27 @@
     } catch (e) { /* 隐私模式忽略 */ }
   }
 
-  /* ---------------------------------------------------- 演示账号：一键填入 */
-  // 填充逻辑在**标记里那段脚本**（`window.fillDemoAccount`，放在按钮之前）：
-  // 它必须早于 /js/api.js 可用，否则「刚打开页面就点」会丢点击（Bug 5）。
-  // 这里不再挂监听，避免同一动作被处理两次。
+  fetch('/api/auth/demo-accounts', {cache: 'no-store'}).then(function (res) {
+    return res.ok ? res.json() : null;
+  }).then(function (res) {
+    if (!res || !res.data || !Array.isArray(res.data.users) || !res.data.users.length) { return; }
+    var panel = document.getElementById('demo-accounts');
+    res.data.users.forEach(function (name) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'demo-chip';
+      button.textContent = name;
+      button.addEventListener('click', function () {
+        document.getElementById('tab-login').click();
+        document.getElementById('lg-username').value = name;
+        document.getElementById('lg-password').value = res.data.password;
+        document.getElementById('btn-login').focus();
+      });
+      panel.querySelector('.demo-chips').appendChild(button);
+    });
+    panel.hidden = false;
+    document.querySelector('[data-demo-note]').hidden = false;
+  }).catch(function () { /* 登录表单始终可用 */ });
 
   /* ---------------------------------------------------- 提交状态 */
   function setBusy(btn, busy, busyText, idleText) {

@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 async function test() {
-  const browser = await chromium.launch({channel: 'chrome', headless: true});
+  const browser = await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {channel: 'chrome'}), headless: true});
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
     const root = path.resolve(__dirname, '../src/main/resources/static');
     let answerSent;
     let renewCount = 0;
@@ -60,10 +60,13 @@ async function test() {
     releaseDraft();
     await page.locator('[data-upload-image]:enabled').waitFor();
     assert.equal(await field.inputValue(), '刷新后输入的答案');
-    await page.waitForFunction(() => document.querySelector('#draft-status').textContent.includes('已暂存'));
+    await page.waitForFunction(() => document.querySelector('#draft-status').textContent.includes('已保存'));
     assert.deepEqual(seen, ['Bearer old-key', 'Bearer renewed-key']);
     assert.equal(renewCount, 1);
     await page.locator('#btn-submit-top').click();
+    const confirm = page.locator('.modal-text');
+    assert.match(await confirm.innerText(), /已答 1 道，未答 0 道/);
+    await page.locator('[data-act="ok"]').click();
     await page.waitForURL('**/student/scores.html?recordId=1');
     assert.equal(answerSent.answers[11], '刷新后输入的答案');
     assert.equal(answerSent.preserveOmittedAnswers, true);

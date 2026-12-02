@@ -33,9 +33,11 @@
       <div class="timer-meta" id="timer-source">倒计时连接中…</div>
       <div class="timer-meta" id="progress-text">已答 0 / 0</div>
       <!-- 自动暂存状态：让「答案已经落到服务端」这件事可见，学生才敢刷新 -->
-      <div class="timer-meta" id="draft-status">作答会自动暂存</div>
+      <div class="save-line"><span class="timer-meta" id="draft-status" role="status">自动保存</span>
+        <button type="button" class="btn-text" id="retry-draft" hidden>重试</button></div>
     </div>
-    <button class="btn btn-ghost" id="btn-submit-top">交 卷</button>
+    <div class="timer-actions"><a class="btn btn-ghost" href="#answer-sheet">答题卡</a>
+      <button class="btn" id="btn-submit-top" disabled>交卷</button></div>
     <!-- 答题进度：整行铺在计时条下方，由 renderSheet() 更新宽度 -->
     <div class="timer-progress"><i id="progress-fill"></i></div>
   </div>
@@ -46,7 +48,7 @@
     <div class="card" id="questions"></div>
 
     <!-- 答题卡：做成真实答题卡的样子（题号方格 + 已答填色，按题型分组） -->
-    <div class="answer-sheet">
+    <div class="answer-sheet" id="answer-sheet" tabindex="-1">
       <div class="sheet-panel">
         <div class="sheet-head">
           <span>答题卡</span>
@@ -57,7 +59,7 @@
           <span><i class="sheet-dot on"></i>已答</span>
           <span><i class="sheet-dot"></i>未答</span>
         </div>
-        <button class="btn btn-block" id="btn-submit" style="margin-top:16px">交 卷</button>
+        <button class="btn btn-block" id="btn-submit" disabled style="margin-top:16px">交 卷</button>
         <p class="muted" style="font-size:12px;margin:10px 0 0">
           交卷后立即判分，不能再次作答。
         </p>
@@ -95,6 +97,8 @@
   var answers = {};       // questionId -> string
   var answerImages = {};  // questionId -> 已保存的图片 ID
   var imageUpdates = {};
+  var imageErrors = {};
+  var confirming = false;
   var imageDraftReady = false;
   var waitingForImages = false;
   var editedAnswers = {};
@@ -126,6 +130,7 @@
       if (!qs) { return; }
       questions = qs || [];
       renderQuestions();
+      setButtonsDisabled(false);
       renderSheet();
       startCountdown();
       // 回填上次暂存的作答（刷新 / 断线重连后不该白答）
@@ -238,7 +243,7 @@
   }
 
   function hasAnswer(question) {
-    return Boolean(answers[question.id] || (answerImages[question.id] || []).length);
+    return Boolean((answers[question.id] || '').trim() || (answerImages[question.id] || []).length);
   }
 
   function refreshImageControls() {
@@ -260,12 +265,14 @@
   function trackImageUpdate(host, message, success, operation) {
     var qid = host.dataset.imageQuestion;
     var status = host.querySelector('[role="status"]');
+    delete imageErrors[qid];
     status.textContent = message;
     status.classList.remove('text-danger');
     imageUpdates[qid] = operation.then(function () {
       status.textContent = success;
       return true;
     }).catch(function (err) {
+      imageErrors[qid] = true;
       status.textContent = '图片操作失败：' + err.message;
       status.classList.add('text-danger');
       return false;
@@ -491,37 +498,38 @@
   }
 
   function doSubmit(isAuto) {
-    if (submitted || (waitingForImages && !isAuto)) { return; }
+    if (submitted || (!isAuto && (confirming || waitingForImages))) { return; }
     var pending = Object.values(imageUpdates);
-    if (pending.length) {
+    function finishAfterUploads() {
+      if (submitted || (!isAuto && autoSubmitting)) { return; }
       waitingForImages = true;
       setButtonsDisabled(true);
       refreshImageControls();
-      Promise.all(pending).then(function (saved) {
+      Promise.all(pending).then(function (outcomes) {
         if (!isAuto && autoSubmitting) { return; }
         waitingForImages = false;
-        setButtonsDisabled(false);
-        refreshImageControls();
-        if (isAuto || saved.every(Boolean)) { doSubmit(isAuto); }
-        else { UI.toast('部分图片操作失败，请检查后再交卷', 'warn'); }
+        if (isAuto || outcomes.every(Boolean)) { reallySubmit(); }
+        else {
+          setButtonsDisabled(false);
+          refreshImageControls();
+          UI.toast('图片操作失败，请检查作答后再交卷', 'warn');
+        }
       });
-      return;
     }
-    if (!isAuto) {
-      var unanswered = questions.filter(function (q) { return !hasAnswer(q); }).length;
-      if (unanswered > 0) {
-        // 交卷不可逆 —— 用应用内的确认弹窗（原生 confirm 不在 DOM 里，
-        // 自动化探测/读屏都看不到，会被误判成「没有确认就直接交卷」）
-        UI.confirm({
-          title: '确认交卷',
-          text: '还有 ' + unanswered + ' 道题未作答，交卷后不能再修改，确定交卷吗？',
-          okText: '交卷',
-          danger: true
-        }).then(function (ok) { if (ok && !autoSubmitting) { reallySubmit(); } });
-        return;
-      }
-    }
-    reallySubmit();
+    if (isAuto) { finishAfterUploads(); return; }
+
+    var answered = questions.filter(hasAnswer).length;
+    var uploaded = Object.values(answerImages).reduce(function (n, ids) { return n + ids.length; }, 0);
+    var images = '已上传 ' + uploaded + ' 张图片';
+    if (pending.length) { images += '，' + pending.length + ' 道题的图片正在处理，处理完成后交卷'; }
+    if (!imageDraftReady) { images += '，上次保存的作答还在读取'; }
+    if (Object.keys(imageErrors).length) { images += '，有图片操作失败，请确认已上传的内容'; }
+    confirming = true;
+    UI.confirm({
+      title: '确认交卷',
+      text: '已答 ' + answered + ' 道，未答 ' + (questions.length - answered) + ' 道。' + images + '。',
+      okText: '确认交卷', cancelText: '继续答题', danger: true
+    }).then(function (ok) { confirming = false; if (ok) { finishAfterUploads(); } });
   }
 
   function reallySubmit() {
@@ -605,6 +613,7 @@
 
   function markDraftDirty(qid) {
     draftDirty[qid] = true;
+    setDraftStatus('等待保存');
     if (draftTimer) { return; }
     // 连续输入合并成一次请求：点选项时不会每点一下打一个接口
     draftTimer = setTimeout(function () { draftTimer = null; flushDraft(false); }, 1500);
@@ -615,6 +624,7 @@
     if (!el) { return; }
     el.textContent = text;
     el.style.color = tone || '';
+    document.getElementById('retry-draft').hidden = !tone || !Object.keys(draftDirty).length;
   }
 
   function clockNow() {
@@ -635,16 +645,16 @@
 
     // 先清标记再发请求：请求期间新产生的改动会被重新标记，不会被这次成功误清
     draftDirty = {};
-    setDraftStatus('暂存中…');
+    setDraftStatus('保存中…');
 
     draftInFlight = true;
     API.post('/api/exams/records/' + recordId + '/draft', {answers: sent}, {
       keepalive: useKeepalive, preservePage: true, timeoutMs: 15000
     }).then(function () {
-      setDraftStatus('已暂存 ' + clockNow());
+      setDraftStatus(Object.keys(draftDirty).length ? '等待保存' : '已保存 ' + clockNow());
     }).catch(function () {
       ids.forEach(function (qid) { draftDirty[qid] = true; });
-      setDraftStatus('暂存失败，稍后重试', 'var(--danger)');
+      setDraftStatus('保存失败', 'var(--danger)');
     }).finally(function () { draftInFlight = false; });
   }
 
@@ -676,7 +686,7 @@
       var restored = questions.filter(hasAnswer).length;
       if (restored > 0) {
         renderSheet();
-        setDraftStatus('已恢复 ' + restored + ' 道题的暂存作答');
+        if (!Object.keys(draftDirty).length && !draftInFlight) { setDraftStatus('已恢复 ' + restored + ' 道'); }
       }
       return true;
     }).catch(function () {
@@ -694,6 +704,7 @@
     });
   }
 
+  document.getElementById('retry-draft').addEventListener('click', function () { flushDraft(false); });
   setInterval(function () { flushDraft(false); }, 30000);
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') { flushDraft(true); }

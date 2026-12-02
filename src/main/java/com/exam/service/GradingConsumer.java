@@ -67,6 +67,12 @@ public class GradingConsumer {
         }
 
         try {
+            Object queuedAt = message.getMessageProperties().getHeaders().get("retriedAt");
+            if (queuedAt == null) { queuedAt = task.get("queuedAt"); }
+            if (queuedAt instanceof Number timestamp) {
+                log.info("gradingQueue recordId={} retry={} waitMs={}", recordId, retryCountOf(message),
+                        Math.max(0, System.currentTimeMillis() - timestamp.longValue()));
+            }
             gradingEngine.grade(recordId);
             channel.basicAck(deliveryTag, false);
         } catch (Exception e) {
@@ -95,6 +101,7 @@ public class GradingConsumer {
                     task,
                     msg -> {
                         msg.getMessageProperties().setHeader(RETRY_HEADER, retry + 1);
+                        msg.getMessageProperties().setHeader("retriedAt", System.currentTimeMillis());
                         return msg;
                     });
             // 重投成功才 ack 原消息（顺序不能反：先 ack 再投，投失败就真的丢了）

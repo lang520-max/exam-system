@@ -120,6 +120,7 @@ services:
       # 这一整段此前是漏的：容器里 app.ai.enabled 永远取默认值 false，
       # 于是「在 .env 里开了 AI_ENABLED=true」实际不生效（静默配置失效，
       # 主观题会一律停在待复核，而部署者以为 AI 已经开了）。
+      LEARNING_ENABLED: ${LEARNING_ENABLED:-false}
       AI_ENABLED: ${AI_ENABLED:-false}
       AI_API_KEY: ${AI_API_KEY:-}
       AI_BASE_URL: ${AI_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
