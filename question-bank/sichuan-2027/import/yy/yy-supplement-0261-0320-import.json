@@ -1,0 +1,780 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0261 至 YY-0290",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0261] A place for extra lunch\n\nA student canteen wanted to reduce the number of unused meals it threw away. An early plan was to give all extra meals away at closing time. This sounded easy, but the manager noticed an important problem. By the time volunteers arrived, they could not always tell when a meal had been prepared. Some food had also been on display for much of the afternoon. The group therefore decided to work with meals that staff had placed in sealed boxes before the end of lunch service.\n\nFor a week, staff wrote the time and the name of the dish on each box. A small board near the stairs showed the number of boxes remaining. Students who wanted a meal could go there after their lessons. Staff fixed a clear pickup period and removed the food at the end of that period. On the first two days several students asked where to stand in line. Other students said they had missed the information because they usually left from a side door.\n\nThe team moved the board to a place visible from both exits. They also changed what it showed. In addition to the number of meals still available, it had a short message explaining the pickup point and period. Every afternoon a volunteer noted how many boxes had been placed out, collected, or returned. The last count was useful because seeing fewer boxes on the shelf did not reveal the reason they had disappeared.\n\nAt the end of the month, there were fewer sealed boxes left over and fewer questions about where to collect them. The project did not eliminate all food waste, since open dishes still had to be handled by staff under the usual rules. The manager plans to keep the time labels and train a new group of volunteers. She said that a clear handover between kitchen staff and volunteers was the part that made the service possible.\n\nWhat did the team add to the number displayed on the board?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第三段说明增加领取地点和领取时间。",
+          "options": {
+            "A": "Instructions for putting meals in sealed boxes.",
+            "B": "Details of where and when to collect a meal.",
+            "C": "A list of volunteers and their phone numbers.",
+            "D": "A schedule of the students' lessons."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0262] A place for extra lunch\n\nA student canteen wanted to reduce the number of unused meals it threw away. An early plan was to give all extra meals away at closing time. This sounded easy, but the manager noticed an important problem. By the time volunteers arrived, they could not always tell when a meal had been prepared. Some food had also been on display for much of the afternoon. The group therefore decided to work with meals that staff had placed in sealed boxes before the end of lunch service.\n\nFor a week, staff wrote the time and the name of the dish on each box. A small board near the stairs showed the number of boxes remaining. Students who wanted a meal could go there after their lessons. Staff fixed a clear pickup period and removed the food at the end of that period. On the first two days several students asked where to stand in line. Other students said they had missed the information because they usually left from a side door.\n\nThe team moved the board to a place visible from both exits. They also changed what it showed. In addition to the number of meals still available, it had a short message explaining the pickup point and period. Every afternoon a volunteer noted how many boxes had been placed out, collected, or returned. The last count was useful because seeing fewer boxes on the shelf did not reveal the reason they had disappeared.\n\nAt the end of the month, there were fewer sealed boxes left over and fewer questions about where to collect them. The project did not eliminate all food waste, since open dishes still had to be handled by staff under the usual rules. The manager plans to keep the time labels and train a new group of volunteers. She said that a clear handover between kitchen staff and volunteers was the part that made the service possible.\n\nWhat can the count of returned boxes help staff understand?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：中等。货架上的盒子减少可能是学生领取，也可能是回收。",
+          "options": {
+            "A": "Whether any boxes were taken back without being collected by students.",
+            "B": "Exactly when each student finished eating a meal.",
+            "C": "Why one dish cost more than another to make.",
+            "D": "Whether the height of the board was correct."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0263] A place for extra lunch\n\nA student canteen wanted to reduce the number of unused meals it threw away. An early plan was to give all extra meals away at closing time. This sounded easy, but the manager noticed an important problem. By the time volunteers arrived, they could not always tell when a meal had been prepared. Some food had also been on display for much of the afternoon. The group therefore decided to work with meals that staff had placed in sealed boxes before the end of lunch service.\n\nFor a week, staff wrote the time and the name of the dish on each box. A small board near the stairs showed the number of boxes remaining. Students who wanted a meal could go there after their lessons. Staff fixed a clear pickup period and removed the food at the end of that period. On the first two days several students asked where to stand in line. Other students said they had missed the information because they usually left from a side door.\n\nThe team moved the board to a place visible from both exits. They also changed what it showed. In addition to the number of meals still available, it had a short message explaining the pickup point and period. Every afternoon a volunteer noted how many boxes had been placed out, collected, or returned. The last count was useful because seeing fewer boxes on the shelf did not reveal the reason they had disappeared.\n\nAt the end of the month, there were fewer sealed boxes left over and fewer questions about where to collect them. The project did not eliminate all food waste, since open dishes still had to be handled by staff under the usual rules. The manager plans to keep the time labels and train a new group of volunteers. She said that a clear handover between kitchen staff and volunteers was the part that made the service possible.\n\nWhat was the manager's main point about running this service?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较难。末段明确将服务的可行性归功于交接清楚。",
+          "options": {
+            "A": "The count of leftovers mattered more than having time labels.",
+            "B": "The group should begin by giving away every kind of dish.",
+            "C": "Kitchen staff and volunteers needed to transfer responsibility clearly.",
+            "D": "A larger kitchen would automatically prevent all food waste."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0264] The field notes nobody read\n\nStudents taking a water science course were asked to keep notes during four visits to a stream. They had to record not only the numbers they measured, but also anything nearby that might help explain them. In the past, teams could write in any style. Teachers later had difficulty judging whether an empty line meant a detail had been forgotten or simply did not apply. This became important when two teams reported very different readings at the same place.\n\nA group of students helped design a one-page sheet. It asked for the place, time, weather and level of the stream. At the bottom it offered space for observations that did not fit a fixed box. Users could also mark “not measured” next to a reading when their tool failed. The teachers wanted to see whether the sheet improved the notes without making the students spend most of their visit writing.\n\nAt first the new sheets had a problem. A student who thought she had nothing unusual to add simply left the final space empty. Another student added that a truck had crossed the stream just before the first reading, but she wrote it in a small corner where it was easy to miss. The group made a small change. It moved the space for unexpected events to the top, where students read it before beginning work. It provided brief examples of the kind of observation to record and asked students to mark “none” if they had seen nothing unusual.\n\nTwo weeks later the teachers compared sheets from visits made before and after this change. More of the new ones clearly said whether any event had occurred. The difference did not prove that the numbers themselves were more accurate. It meant the teachers could ask better questions about how those numbers had been obtained. The class decided to keep one copy of the final sheet in each field bag so that teams would have the same way to begin.\n\nWhere did the students collect their data?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：容易。首句明确课程安排了四次溪流调查。",
+          "options": {
+            "A": "At a bus station.",
+            "B": "At a stream.",
+            "C": "At a sports ground.",
+            "D": "At a public swimming pool."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0265] The field notes nobody read\n\nStudents taking a water science course were asked to keep notes during four visits to a stream. They had to record not only the numbers they measured, but also anything nearby that might help explain them. In the past, teams could write in any style. Teachers later had difficulty judging whether an empty line meant a detail had been forgotten or simply did not apply. This became important when two teams reported very different readings at the same place.\n\nA group of students helped design a one-page sheet. It asked for the place, time, weather and level of the stream. At the bottom it offered space for observations that did not fit a fixed box. Users could also mark “not measured” next to a reading when their tool failed. The teachers wanted to see whether the sheet improved the notes without making the students spend most of their visit writing.\n\nAt first the new sheets had a problem. A student who thought she had nothing unusual to add simply left the final space empty. Another student added that a truck had crossed the stream just before the first reading, but she wrote it in a small corner where it was easy to miss. The group made a small change. It moved the space for unexpected events to the top, where students read it before beginning work. It provided brief examples of the kind of observation to record and asked students to mark “none” if they had seen nothing unusual.\n\nTwo weeks later the teachers compared sheets from visits made before and after this change. More of the new ones clearly said whether any event had occurred. The difference did not prove that the numbers themselves were more accurate. It meant the teachers could ask better questions about how those numbers had been obtained. The class decided to keep one copy of the final sheet in each field bag so that teams would have the same way to begin.\n\nWhat could students write if their tool failed?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。第二段规定未能读取时可标注 not measured。",
+          "options": {
+            "A": "Same as last time.",
+            "B": "None, regardless of what they saw.",
+            "C": "Not measured.",
+            "D": "The number from a neighboring team."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0266] The field notes nobody read\n\nStudents taking a water science course were asked to keep notes during four visits to a stream. They had to record not only the numbers they measured, but also anything nearby that might help explain them. In the past, teams could write in any style. Teachers later had difficulty judging whether an empty line meant a detail had been forgotten or simply did not apply. This became important when two teams reported very different readings at the same place.\n\nA group of students helped design a one-page sheet. It asked for the place, time, weather and level of the stream. At the bottom it offered space for observations that did not fit a fixed box. Users could also mark “not measured” next to a reading when their tool failed. The teachers wanted to see whether the sheet improved the notes without making the students spend most of their visit writing.\n\nAt first the new sheets had a problem. A student who thought she had nothing unusual to add simply left the final space empty. Another student added that a truck had crossed the stream just before the first reading, but she wrote it in a small corner where it was easy to miss. The group made a small change. It moved the space for unexpected events to the top, where students read it before beginning work. It provided brief examples of the kind of observation to record and asked students to mark “none” if they had seen nothing unusual.\n\nTwo weeks later the teachers compared sheets from visits made before and after this change. More of the new ones clearly said whether any event had occurred. The difference did not prove that the numbers themselves were more accurate. It meant the teachers could ask better questions about how those numbers had been obtained. The class decided to keep one copy of the final sheet in each field bag so that teams would have the same way to begin.\n\nWhat change did the designers make after the first attempt?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。第三段说明出人意料的事件栏移到第一页顶部。",
+          "options": {
+            "A": "They required each group to invent a different sheet.",
+            "B": "They moved the date into the final blank space.",
+            "C": "They put the space for unusual events at the top of the sheet.",
+            "D": "They removed all examples from the sheet."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0267] The field notes nobody read\n\nStudents taking a water science course were asked to keep notes during four visits to a stream. They had to record not only the numbers they measured, but also anything nearby that might help explain them. In the past, teams could write in any style. Teachers later had difficulty judging whether an empty line meant a detail had been forgotten or simply did not apply. This became important when two teams reported very different readings at the same place.\n\nA group of students helped design a one-page sheet. It asked for the place, time, weather and level of the stream. At the bottom it offered space for observations that did not fit a fixed box. Users could also mark “not measured” next to a reading when their tool failed. The teachers wanted to see whether the sheet improved the notes without making the students spend most of their visit writing.\n\nAt first the new sheets had a problem. A student who thought she had nothing unusual to add simply left the final space empty. Another student added that a truck had crossed the stream just before the first reading, but she wrote it in a small corner where it was easy to miss. The group made a small change. It moved the space for unexpected events to the top, where students read it before beginning work. It provided brief examples of the kind of observation to record and asked students to mark “none” if they had seen nothing unusual.\n\nTwo weeks later the teachers compared sheets from visits made before and after this change. More of the new ones clearly said whether any event had occurred. The difference did not prove that the numbers themselves were more accurate. It meant the teachers could ask better questions about how those numbers had been obtained. The class decided to keep one copy of the final sheet in each field bag so that teams would have the same way to begin.\n\nThe report of a truck crossing the stream is mainly an example of what?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：中等。车辆经过是测量背景中可能影响读数的意外事件。",
+          "options": {
+            "A": "A reason for leaving the location off the form.",
+            "B": "An instruction for measuring the water level.",
+            "C": "A measurement tool carried in a field bag.",
+            "D": "A nearby event that might explain a reading."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0268] The field notes nobody read\n\nStudents taking a water science course were asked to keep notes during four visits to a stream. They had to record not only the numbers they measured, but also anything nearby that might help explain them. In the past, teams could write in any style. Teachers later had difficulty judging whether an empty line meant a detail had been forgotten or simply did not apply. This became important when two teams reported very different readings at the same place.\n\nA group of students helped design a one-page sheet. It asked for the place, time, weather and level of the stream. At the bottom it offered space for observations that did not fit a fixed box. Users could also mark “not measured” next to a reading when their tool failed. The teachers wanted to see whether the sheet improved the notes without making the students spend most of their visit writing.\n\nAt first the new sheets had a problem. A student who thought she had nothing unusual to add simply left the final space empty. Another student added that a truck had crossed the stream just before the first reading, but she wrote it in a small corner where it was easy to miss. The group made a small change. It moved the space for unexpected events to the top, where students read it before beginning work. It provided brief examples of the kind of observation to record and asked students to mark “none” if they had seen nothing unusual.\n\nTwo weeks later the teachers compared sheets from visits made before and after this change. More of the new ones clearly said whether any event had occurred. The difference did not prove that the numbers themselves were more accurate. It meant the teachers could ask better questions about how those numbers had been obtained. The class decided to keep one copy of the final sheet in each field bag so that teams would have the same way to begin.\n\nWhat improvement could the teachers conclude from the changed forms?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较难。第四段区分了记录更清楚与测量数字更准确。",
+          "options": {
+            "A": "Every measured number was more accurate than before.",
+            "B": "All differences in readings could be explained immediately.",
+            "C": "The students no longer needed to use their own tools.",
+            "D": "The circumstances of measurements became clearer."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0269] When the workshop moved online\n\nA community tailor offered to teach a free sewing class during the winter break. Her plan was to show participants how to repair a torn pocket using a piece of cloth and a few stitches. The room she had booked then had to close for repairs. Several participants suggested canceling the class, but others had already bought materials. The tailor decided to hold the first meeting online and offer short face-to-face sessions when the room reopened.\n\nShe first set the camera on a desk directly in front of her. During a test call, two volunteers could see her face clearly, but part of the pocket was hidden every time she turned it. They suggested placing the camera above her hands and using a dark piece of cloth with light thread. The tailor also put the tools in the same positions for each step. Viewers could then see which tool she reached for without waiting for her to repeat its name.\n\nDuring the online meeting, participants spent most of the time following the demonstration. Some completed the entire repair, while others stopped before attaching the cloth. The tailor had asked them to take two photos, one before sewing and one after the final step. She found the first photos especially useful: they showed whether a person had put the patch behind the pocket or on top of it. When the room opened again, she invited those with unfinished work to bring it. They needed less help than she had expected, because they could point to the stage they had reached.\n\nIn the end the online class did not replace meeting in person. It gave everyone a common starting point and helped the tailor decide which parts to demonstrate again. Next winter she plans to send participants a link to the first demonstration before the workshop. That way people can watch the movements more than once and arrive with more specific questions.\n\nWhy did the first sewing meeting take place online?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：容易。第一段说明原场地需要维修。",
+          "options": {
+            "A": "The room was closed for repairs.",
+            "B": "The participants had already finished their repairs.",
+            "C": "The tailor received no applications.",
+            "D": "The materials were not available near the room."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0270] When the workshop moved online\n\nA community tailor offered to teach a free sewing class during the winter break. Her plan was to show participants how to repair a torn pocket using a piece of cloth and a few stitches. The room she had booked then had to close for repairs. Several participants suggested canceling the class, but others had already bought materials. The tailor decided to hold the first meeting online and offer short face-to-face sessions when the room reopened.\n\nShe first set the camera on a desk directly in front of her. During a test call, two volunteers could see her face clearly, but part of the pocket was hidden every time she turned it. They suggested placing the camera above her hands and using a dark piece of cloth with light thread. The tailor also put the tools in the same positions for each step. Viewers could then see which tool she reached for without waiting for her to repeat its name.\n\nDuring the online meeting, participants spent most of the time following the demonstration. Some completed the entire repair, while others stopped before attaching the cloth. The tailor had asked them to take two photos, one before sewing and one after the final step. She found the first photos especially useful: they showed whether a person had put the patch behind the pocket or on top of it. When the room opened again, she invited those with unfinished work to bring it. They needed less help than she had expected, because they could point to the stage they had reached.\n\nIn the end the online class did not replace meeting in person. It gave everyone a common starting point and helped the tailor decide which parts to demonstrate again. Next winter she plans to send participants a link to the first demonstration before the workshop. That way people can watch the movements more than once and arrive with more specific questions.\n\nWhat was hard to see during the test call?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较易。第二段指出翻动口袋时会遮挡部分画面。",
+          "options": {
+            "A": "The tailor's face when she spoke.",
+            "B": "The color of the volunteers' shirts.",
+            "C": "The name printed on the camera.",
+            "D": "Part of the pocket as it was turned."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0271] When the workshop moved online\n\nA community tailor offered to teach a free sewing class during the winter break. Her plan was to show participants how to repair a torn pocket using a piece of cloth and a few stitches. The room she had booked then had to close for repairs. Several participants suggested canceling the class, but others had already bought materials. The tailor decided to hold the first meeting online and offer short face-to-face sessions when the room reopened.\n\nShe first set the camera on a desk directly in front of her. During a test call, two volunteers could see her face clearly, but part of the pocket was hidden every time she turned it. They suggested placing the camera above her hands and using a dark piece of cloth with light thread. The tailor also put the tools in the same positions for each step. Viewers could then see which tool she reached for without waiting for her to repeat its name.\n\nDuring the online meeting, participants spent most of the time following the demonstration. Some completed the entire repair, while others stopped before attaching the cloth. The tailor had asked them to take two photos, one before sewing and one after the final step. She found the first photos especially useful: they showed whether a person had put the patch behind the pocket or on top of it. When the room opened again, she invited those with unfinished work to bring it. They needed less help than she had expected, because they could point to the stage they had reached.\n\nIn the end the online class did not replace meeting in person. It gave everyone a common starting point and helped the tailor decide which parts to demonstrate again. Next winter she plans to send participants a link to the first demonstration before the workshop. That way people can watch the movements more than once and arrive with more specific questions.\n\nWhat did participants need to photograph before sewing began?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。第一张照片在缝纫之前拍摄，用来核对补丁位置。",
+          "options": {
+            "A": "Their work before the stitches were added.",
+            "B": "The reopened room from outside.",
+            "C": "The screen at the end of the meeting.",
+            "D": "The tools after being taken home."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0272] When the workshop moved online\n\nA community tailor offered to teach a free sewing class during the winter break. Her plan was to show participants how to repair a torn pocket using a piece of cloth and a few stitches. The room she had booked then had to close for repairs. Several participants suggested canceling the class, but others had already bought materials. The tailor decided to hold the first meeting online and offer short face-to-face sessions when the room reopened.\n\nShe first set the camera on a desk directly in front of her. During a test call, two volunteers could see her face clearly, but part of the pocket was hidden every time she turned it. They suggested placing the camera above her hands and using a dark piece of cloth with light thread. The tailor also put the tools in the same positions for each step. Viewers could then see which tool she reached for without waiting for her to repeat its name.\n\nDuring the online meeting, participants spent most of the time following the demonstration. Some completed the entire repair, while others stopped before attaching the cloth. The tailor had asked them to take two photos, one before sewing and one after the final step. She found the first photos especially useful: they showed whether a person had put the patch behind the pocket or on top of it. When the room opened again, she invited those with unfinished work to bring it. They needed less help than she had expected, because they could point to the stage they had reached.\n\nIn the end the online class did not replace meeting in person. It gave everyone a common starting point and helped the tailor decide which parts to demonstrate again. Next winter she plans to send participants a link to the first demonstration before the workshop. That way people can watch the movements more than once and arrive with more specific questions.\n\nHow did the first meeting make later face-to-face help easier?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：中等。第三段说明他们能指给老师看进行到哪一步，因此帮助更有针对性。",
+          "options": {
+            "A": "Participants could identify the point in the task where they had stopped.",
+            "B": "The tailor could use a lighter thread in every case.",
+            "C": "Everyone had to pass an online test before returning.",
+            "D": "The room remained closed until everyone learned to sew from a video."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0273] When the workshop moved online\n\nA community tailor offered to teach a free sewing class during the winter break. Her plan was to show participants how to repair a torn pocket using a piece of cloth and a few stitches. The room she had booked then had to close for repairs. Several participants suggested canceling the class, but others had already bought materials. The tailor decided to hold the first meeting online and offer short face-to-face sessions when the room reopened.\n\nShe first set the camera on a desk directly in front of her. During a test call, two volunteers could see her face clearly, but part of the pocket was hidden every time she turned it. They suggested placing the camera above her hands and using a dark piece of cloth with light thread. The tailor also put the tools in the same positions for each step. Viewers could then see which tool she reached for without waiting for her to repeat its name.\n\nDuring the online meeting, participants spent most of the time following the demonstration. Some completed the entire repair, while others stopped before attaching the cloth. The tailor had asked them to take two photos, one before sewing and one after the final step. She found the first photos especially useful: they showed whether a person had put the patch behind the pocket or on top of it. When the room opened again, she invited those with unfinished work to bring it. They needed less help than she had expected, because they could point to the stage they had reached.\n\nIn the end the online class did not replace meeting in person. It gave everyone a common starting point and helped the tailor decide which parts to demonstrate again. Next winter she plans to send participants a link to the first demonstration before the workshop. That way people can watch the movements more than once and arrive with more specific questions.\n\nWhat is the main reason for sending the demonstration in advance next year?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较难。最后一句明确可反复观看并准备更具体的问题。",
+          "options": {
+            "A": "The volunteers can decide whether the room needs repairs again.",
+            "B": "The tailor can check that everyone has paid for the event.",
+            "C": "Viewers can finish the class without asking for any help.",
+            "D": "People can review the process and bring better-focused questions."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0274] Word bank: clear, clearly, distance, distant, available, availability, delay, scale.\nAt the market, visitors could hear the announcements [1] near the entrance. A list of food stalls was [2] outside the office, but visitors in the second building could not see it. Staff measured the walking [3] from the second building to the office and decided to put up another list. This reduced the [4] between a visitor's question and the answer. After that change, nobody had to wait long for directions.\n\nWhich word fits blank [1]?",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：容易。该空修饰 hear，应用副词 clearly。",
+          "options": {
+            "A": "clearly",
+            "B": "clear",
+            "C": "distance",
+            "D": "available"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0275] Word bank: clear, clearly, distance, distant, available, availability, delay, scale.\nAt the market, visitors could hear the announcements [1] near the entrance. A list of food stalls was [2] outside the office, but visitors in the second building could not see it. Staff measured the walking [3] from the second building to the office and decided to put up another list. This reduced the [4] between a visitor's question and the answer. After that change, nobody had to wait long for directions.\n\nWhich word fits blank [2]?",
+          "answer": "C",
+          "analysis": "题型：选词填空。难度：较易。was 后用形容词，语境是名单可在办公室外获取。",
+          "options": {
+            "A": "availability",
+            "B": "distance",
+            "C": "available",
+            "D": "scale"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0276] Word bank: clear, clearly, distance, distant, available, availability, delay, scale.\nAt the market, visitors could hear the announcements [1] near the entrance. A list of food stalls was [2] outside the office, but visitors in the second building could not see it. Staff measured the walking [3] from the second building to the office and decided to put up another list. This reduced the [4] between a visitor's question and the answer. After that change, nobody had to wait long for directions.\n\nWhich word fits blank [3]?",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：较易。from 和 to 界定实际路程，walking distance 为常见搭配。",
+          "options": {
+            "A": "distant",
+            "B": "clear",
+            "C": "delay",
+            "D": "distance"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0277] Word bank: clear, clearly, distance, distant, available, availability, delay, scale.\nAt the market, visitors could hear the announcements [1] near the entrance. A list of food stalls was [2] outside the office, but visitors in the second building could not see it. Staff measured the walking [3] from the second building to the office and decided to put up another list. This reduced the [4] between a visitor's question and the answer. After that change, nobody had to wait long for directions.\n\nWhich word fits blank [4]?",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：中等。提问到答复之间的时间延迟可用 delay。",
+          "options": {
+            "A": "distant",
+            "B": "distance",
+            "C": "availability",
+            "D": "delay"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0278] A bike club asked students to bring the tools they owned to its first meeting. Several members brought the same kind of pump. [1] The group made a list and asked everyone to put their name next to the things they could share. [2] When a member later needed to change a tire, she checked the list before buying another tool. [3] The club decided to keep the list open throughout the term.\n\nWhich sentence fits blank [1]?",
+          "answer": "C",
+          "analysis": "题型：选句填空。难度：较易。承接重复的工具并引出盘点时关注的缺口。",
+          "options": {
+            "A": "Everyone had already sold their bicycles.",
+            "B": "The pumps were returned before the club was founded.",
+            "C": "Other tools, such as a large wrench, were harder to find.",
+            "D": "The members met because nobody owned any tools."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0279] A bike club asked students to bring the tools they owned to its first meeting. Several members brought the same kind of pump. [1] The group made a list and asked everyone to put their name next to the things they could share. [2] When a member later needed to change a tire, she checked the list before buying another tool. [3] The club decided to keep the list open throughout the term.\n\nWhich sentence fits blank [2]?",
+          "answer": "A",
+          "analysis": "题型：选句填空。难度：中等。后文可以查看此清单，上句应说明名单供大家查阅。",
+          "options": {
+            "A": "The list was then placed where all the members could read it.",
+            "B": "Each person kept their information on a form only they could see.",
+            "C": "At this point the club asked members to buy identical tools.",
+            "D": "The notes were hidden until all repairs were finished."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空与选句填空",
+          "content": "[YY-0280] A bike club asked students to bring the tools they owned to its first meeting. Several members brought the same kind of pump. [1] The group made a list and asked everyone to put their name next to the things they could share. [2] When a member later needed to change a tire, she checked the list before buying another tool. [3] The club decided to keep the list open throughout the term.\n\nWhich sentence fits blank [3]?",
+          "answer": "C",
+          "analysis": "题型：选句填空。难度：中等。承接先查看后借到工具，解释为何之后保留名单。",
+          "options": {
+            "A": "Her name was taken off the list for the whole term.",
+            "B": "She replaced her tire before joining the club.",
+            "C": "She borrowed the right one from another member that evening.",
+            "D": "She did not expect the school to have a cycling group."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0281] Three classmates wanted to give a short tour of the school garden. Before making posters, they walked around the beds to find a route [1] everyone could follow. One part of the path was too [2] for two people to walk side by side. They decided to stop before it and let one student [3] the plants while the others listened. To keep the group together, they asked visitors to wait [4] the speaker had finished before moving to the next bed.\n\nWhich word or phrase fits blank [1]?",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较易。关系代词 that 指代 route，在从句里作 follow 的宾语。",
+          "options": {
+            "A": "whose",
+            "B": "whom",
+            "C": "why",
+            "D": "that"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0282] Three classmates wanted to give a short tour of the school garden. Before making posters, they walked around the beds to find a route [1] everyone could follow. One part of the path was too [2] for two people to walk side by side. They decided to stop before it and let one student [3] the plants while the others listened. To keep the group together, they asked visitors to wait [4] the speaker had finished before moving to the next bed.\n\nWhich word or phrase fits blank [2]?",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：容易。无法两人并排行走时，表示路太窄。",
+          "options": {
+            "A": "dry",
+            "B": "wide",
+            "C": "bright",
+            "D": "narrow"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0283] Three classmates wanted to give a short tour of the school garden. Before making posters, they walked around the beds to find a route [1] everyone could follow. One part of the path was too [2] for two people to walk side by side. They decided to stop before it and let one student [3] the plants while the others listened. To keep the group together, they asked visitors to wait [4] the speaker had finished before moving to the next bed.\n\nWhich word or phrase fits blank [3]?",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：较易。let someone do something 的动词使用原形。",
+          "options": {
+            "A": "describe",
+            "B": "described",
+            "C": "to describe",
+            "D": "describing"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0284] Three classmates wanted to give a short tour of the school garden. Before making posters, they walked around the beds to find a route [1] everyone could follow. One part of the path was too [2] for two people to walk side by side. They decided to stop before it and let one student [3] the plants while the others listened. To keep the group together, they asked visitors to wait [4] the speaker had finished before moving to the next bed.\n\nWhich word or phrase fits blank [4]?",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：中等。等待持续到讲解结束，用 until。",
+          "options": {
+            "A": "until",
+            "B": "because",
+            "C": "unless",
+            "D": "although"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0285] During an indoor sports day, a gym ran out of clean towels. A worker first asked a volunteer to bring some [1] a nearby classroom. The volunteer checked but found only water bottles. [2] wasting more time looking in every room, she called the building office. Someone there knew where the towels had been [3]. The next week the worker put a note on the storage door, [4] anyone on duty could find the towels quickly.\n\nWhich word fits blank [1]?",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：较易。bring something from somewhere 表示从某地带来。",
+          "options": {
+            "A": "in",
+            "B": "over",
+            "C": "from",
+            "D": "with"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0286] During an indoor sports day, a gym ran out of clean towels. A worker first asked a volunteer to bring some [1] a nearby classroom. The volunteer checked but found only water bottles. [2] wasting more time looking in every room, she called the building office. Someone there knew where the towels had been [3]. The next week the worker put a note on the storage door, [4] anyone on duty could find the towels quickly.\n\nWhich phrase fits blank [2]?",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：中等。志愿者决定打电话代替逐屋搜寻。",
+          "options": {
+            "A": "In spite of",
+            "B": "In addition to",
+            "C": "As a result of",
+            "D": "Instead of"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0287] During an indoor sports day, a gym ran out of clean towels. A worker first asked a volunteer to bring some [1] a nearby classroom. The volunteer checked but found only water bottles. [2] wasting more time looking in every room, she called the building office. Someone there knew where the towels had been [3]. The next week the worker put a note on the storage door, [4] anyone on duty could find the towels quickly.\n\nWhich word fits blank [3]?",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：中等。had been 后用过去分词，毛巾由别人存放。",
+          "options": {
+            "A": "stored",
+            "B": "storing",
+            "C": "stores",
+            "D": "store"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0288] During an indoor sports day, a gym ran out of clean towels. A worker first asked a volunteer to bring some [1] a nearby classroom. The volunteer checked but found only water bottles. [2] wasting more time looking in every room, she called the building office. Someone there knew where the towels had been [3]. The next week the worker put a note on the storage door, [4] anyone on duty could find the towels quickly.\n\nWhich phrase fits blank [4]?",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较难。此处从句说明贴提示的目的。",
+          "options": {
+            "A": "rather than",
+            "B": "even though",
+            "C": "as if",
+            "D": "so that"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0289] Read the paragraph and correct the one error marked in each item. Our classroom has a shelf where people leave books for others. Yesterday, a new student [1 take] three books home. He returned one of [2 they] today. A classmate asked him what the other books [3 was] about. He said that he had not finished [4 read] them yet.\n\nReplace the incorrect word marked [1].",
+          "answer": "took",
+          "analysis": "题型：短文改错。难度：容易。Yesterday 要求用一般过去时。\n评分点：写 took 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0290] Read the paragraph and correct the one error marked in each item. Our classroom has a shelf where people leave books for others. Yesterday, a new student [1 take] three books home. He returned one of [2 they] today. A classmate asked him what the other books [3 was] about. He said that he had not finished [4 read] them yet.\n\nReplace the incorrect word marked [2].",
+          "answer": "them",
+          "analysis": "题型：短文改错。难度：较易。介词 of 后，代词用宾格。\n评分点：写 them 得6分。"
+        }
+      ]
+    },
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0291 至 YY-0320",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0291] Read the paragraph and correct the one error marked in each item. Our classroom has a shelf where people leave books for others. Yesterday, a new student [1 take] three books home. He returned one of [2 they] today. A classmate asked him what the other books [3 was] about. He said that he had not finished [4 read] them yet.\n\nReplace the incorrect word marked [3].",
+          "answer": "were",
+          "analysis": "题型：短文改错。难度：较易。主语 books 为复数。\n评分点：写 were 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0292] Read the paragraph and correct the one error marked in each item. Our classroom has a shelf where people leave books for others. Yesterday, a new student [1 take] three books home. He returned one of [2 they] today. A classmate asked him what the other books [3 was] about. He said that he had not finished [4 read] them yet.\n\nReplace the incorrect word marked [4].",
+          "answer": "reading",
+          "analysis": "题型：短文改错。难度：中等。finish 后用动名词。\n评分点：写 reading 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0293] Read the paragraph and correct the one error marked in each item. Our guide told us to arrive at eight. My sister [1 arrive] earlier than anyone else. There [2 were] a small box on the desk, and she carefully wrote [3 she] name on it. Inside lay a map that helped tourists [4 found] their way to the old station.\n\nReplace the incorrect word marked [1].",
+          "answer": "arrived",
+          "analysis": "题型：短文改错。难度：容易。语境叙述过去某天的事。\n评分点：写 arrived 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0294] Read the paragraph and correct the one error marked in each item. Our guide told us to arrive at eight. My sister [1 arrive] earlier than anyone else. There [2 were] a small box on the desk, and she carefully wrote [3 she] name on it. Inside lay a map that helped tourists [4 found] their way to the old station.\n\nReplace the incorrect word marked [2].",
+          "answer": "was",
+          "analysis": "题型：短文改错。难度：较易。There be 句型根据临近的单数名词确定。\n评分点：写 was 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0295] Read the paragraph and correct the one error marked in each item. Our guide told us to arrive at eight. My sister [1 arrive] earlier than anyone else. There [2 were] a small box on the desk, and she carefully wrote [3 she] name on it. Inside lay a map that helped tourists [4 found] their way to the old station.\n\nReplace the incorrect word marked [3].",
+          "answer": "her",
+          "analysis": "题型：短文改错。难度：较易。需要形容词性物主代词修饰 name。\n评分点：写 her 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0296] Read the paragraph and correct the one error marked in each item. Our guide told us to arrive at eight. My sister [1 arrive] earlier than anyone else. There [2 were] a small box on the desk, and she carefully wrote [3 she] name on it. Inside lay a map that helped tourists [4 found] their way to the old station.\n\nReplace the incorrect word marked [4].",
+          "answer": "find",
+          "analysis": "题型：短文改错。难度：中等。help someone do something，found 是 find 的过去式。\n评分点：写 find 得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0297] Translate into Chinese: Have you left your coat in the reading room?",
+          "answer": "你是不是把外套落在阅览室了？",
+          "analysis": "题型：翻译。难度：容易。leave something in a place 在此为把东西留在某处。\n评分点：问句语气2分；外套2分；地点与动词2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0298] 译成英语：这条路在夜间很安静。",
+          "answer": "This road is quiet at night.",
+          "analysis": "题型：翻译。难度：容易。时间状语 at night，形容词 quiet 作表语。\n评分点：主语2分；系表2分；时间状语2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0299] Translate into Chinese: The hall is large enough for everyone to sit comfortably.",
+          "answer": "大厅够大，所有人都能舒服地坐下。",
+          "analysis": "题型：翻译。难度：较易。enough for someone to do 表示程度足够让某人做某事。\n评分点：大小与 enough 2分；人人可就坐2分；舒适2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0300] 译成英语：请在门关上之前把箱子搬出去。",
+          "answer": "Please take the box outside before the door closes.",
+          "analysis": "题型：翻译。难度：较易。before 引导时间从句，祈使句主句用原形。\n评分点：请搬出去2分；箱子2分；时间从句2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0301] Translate into Chinese: She was asked to show the new student where to get a bus card.",
+          "answer": "她被请去告诉新同学在哪里可以办公交卡。",
+          "analysis": "题型：翻译。难度：较易。show someone where to do 为告知办理地点。\n评分点：受请求2分；新同学2分；办理公交卡地点2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0302] 译成英语：直到读完这张地图，她才发现还有一条更短的路。",
+          "answer": "She did not realize there was a shorter route until she had finished reading the map.",
+          "analysis": "题型：翻译。难度：中等。可用 not ... until 或对应的强调结构。\n评分点：读完地图2分；发现更短路线2分；正确表达时间关系2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0303] Translate into Chinese: The equipment can be used by any group, as long as it is returned in good condition.",
+          "answer": "任何小组都可以使用这套设备，只要归还时设备完好。",
+          "analysis": "题型：翻译。难度：中等。as long as 引导使用许可的条件。\n评分点：任何小组可使用2分；归还2分；完好条件2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0304] 译成英语：如果这里有空座，请告诉那位站着的乘客。",
+          "answer": "If there is a free seat here, please tell the passenger who is standing.",
+          "analysis": "题型：翻译。难度：中等。可用 who is standing 或 the passenger standing。\n评分点：条件从句2分；祈使句2分；修饰乘客2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0305] Translate into Chinese: It took the team two weeks to find out why the machines stopped working at low temperatures.",
+          "answer": "团队花了两周才弄清机器为何在低温下停止工作。",
+          "analysis": "题型：翻译。难度：中等。it took 给出时间，why 引导宾语从句。\n评分点：时间两周2分；弄清原因2分；低温停机2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0306] 译成英语：哪怕没有人提醒，我也会在周五前把资料送到办公室。",
+          "answer": "Even if nobody reminds me, I will deliver the materials to the office before Friday.",
+          "analysis": "题型：翻译。难度：中等。even if 表示让步，时间为 before Friday。\n评分点：让步2分；送资料到办公室2分；时间2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0307] Translate into Chinese: Had the bridge been open, we would have reached the farm before the rain started.",
+          "answer": "如果当时桥是开放的，我们就能在下雨前到达农场。",
+          "analysis": "题型：翻译。难度：较难。Had the bridge been open 等于 If the bridge had been open。\n评分点：过去假设2分；到达农场2分；雨前与虚拟关系2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 6,
+          "category": "英汉互译",
+          "content": "[YY-0308] 译成英语：通知里没有说明运动会是推迟了还是取消了。",
+          "answer": "The notice did not say whether the sports meeting had been postponed or canceled.",
+          "analysis": "题型：翻译。难度：较难。whether ... or 引出二选一，并保留被动语义。\n评分点：通知没说明2分；推迟或取消2分；宾语从句及语态2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文写作",
+          "content": "[YY-0309] Write an email of at least 100 words to ask a campus club about joining its weekend workshop. Explain why you are interested, ask two specific questions, and say how the club can contact you.",
+          "answer": "Dear Workshop Team,\nI saw your poster about the weekend repair workshop outside the student center. I would like to join because I often ride to college and want to learn to look after my bicycle. I can already put air in the tires, but I have never learned how to check the brakes. Could you tell me whether I need to bring my own bicycle to the workshop? I would also like to know whether the two Saturday groups cover the same skills. If you have space in the afternoon group, please let me know by replying to this email. I can also visit the club desk after four on Thursday.\nBest wishes,\nLin",
+          "analysis": "题型：短文写作。难度：较易。按来信目的、具体提问和联系方式评分。\n评分点：目的与加入原因2分；两项具体问题2分；联系方式、格式与语言2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文写作",
+          "content": "[YY-0310] Write a notice of at least 100 words about a five-day change to the entrance of a sports hall. State the dates, describe the temporary route, and explain what visitors who need assistance should do.",
+          "answer": "NOTICE\nThe main entrance to the sports hall will close for repairs from Monday, March 8, through Friday, March 12. All classes and bookings will continue at their usual times. Please enter through the side door facing the school garden. From the bus stop, follow the path beside the football field until you see a blue sign. The temporary entrance is just beyond it. The path is outdoors, so allow a little extra time on rainy days. If you use a wheelchair or need help carrying equipment, please telephone the hall office before your visit. A member of staff can meet you at the side door.\nSports Hall Office",
+          "analysis": "题型：短文写作。难度：中等。通知的关键信息是日期、路线和帮助方式。\n评分点：日期及影响2分；路线信息2分；求助方式与表达2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文写作",
+          "content": "[YY-0311] Write a passage of at least 100 words about a time you found conflicting information. Explain what you were trying to find, how you checked the information, and what you did next.",
+          "answer": "Last spring I wanted to find the closing time of a public garden before meeting my cousin there. A travel blog said it closed at six, but a picture in our group chat showed a notice with a closing time of five. I checked when the picture had been taken. It was from the previous winter, while the blog did not give a date at all. I then opened the garden's own website and found a page listing different hours by season. To be sure, I called the number on that page. The worker confirmed that the garden closed at six in spring, and I sent the official information to my cousin.\n",
+          "analysis": "题型：短文写作。难度：中等。叙事需说明冲突、核实证据和实际决定。\n评分点：说明目标与冲突2分；核实过程2分；结果与语言2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 6,
+          "category": "短文写作",
+          "content": "[YY-0312] Write at least 100 words for the college library newsletter. Compare lending books for a longer period with offering more renewal chances. Give one benefit of each approach and recommend an option for popular textbooks.",
+          "answer": "Students sometimes need a textbook for more than a week, especially when lessons refer to several chapters at once. A longer borrowing period lets a reader plan without returning to the library too often. More chances to renew, on the other hand, give students extra time when nobody else is waiting. I would keep the normal borrowing period for popular textbooks and allow an extra week only when there is no reservation. This gives more readers a fair chance to use a small number of copies. Students could check the due date and any waiting requests on the library website. The library could also explain the rule on the receipt issued when a book is borrowed.",
+          "analysis": "题型：短文写作。难度：较难。比较两项措施的便利及资源占用，给出适用于热门教材的选择。\n评分点：分别阐明优点2分；明确建议并说明理由2分；结构与表达2分。"
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0313] My notebook has two blank pages, so I can use _____ for two different shopping lists.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：容易。两页作 use 的宾语，代词用复数宾格 them。",
+          "options": {
+            "A": "it",
+            "B": "its",
+            "C": "them",
+            "D": "they"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0314] The football match is _____ Saturday, not Sunday.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：容易。指具体星期几用 on。",
+          "options": {
+            "A": "by",
+            "B": "on",
+            "C": "at",
+            "D": "in"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0315] My train is full. There are no _____ left in this carriage.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：容易。There are 后接复数可数名词 seats，语义为座位。",
+          "options": {
+            "A": "seats",
+            "B": "seating area",
+            "C": "sits",
+            "D": "seat"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0316] He kept the door open for the woman _____ a big box.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。现在分词作后置定语，表示 woman 正搬箱子。",
+          "options": {
+            "A": "carry",
+            "B": "carries",
+            "C": "was carried",
+            "D": "carrying"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0317] We bought a _____ of bananas for the trip.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：容易。a bunch of bananas 是常见量词搭配。",
+          "options": {
+            "A": "pair",
+            "B": "slice",
+            "C": "bunch",
+            "D": "bottle"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0318] The station is only a five-minute walk from here. It is quite _____.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：容易。步行五分钟表示距离近。",
+          "options": {
+            "A": "near",
+            "B": "hard",
+            "C": "slow",
+            "D": "late"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0319] It snowed last night. The road outside looks _____ this morning.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：容易。looks 是系动词，white 作表语。",
+          "options": {
+            "A": "whiteness",
+            "B": "white",
+            "C": "whitening it",
+            "D": "whitely"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与语法结构",
+          "content": "[YY-0320] I can _____ the instructions, but the pictures are too small for me to see.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。情态动词 can 后接动词原形。",
+          "options": {
+            "A": "to read",
+            "B": "reading",
+            "C": "reads",
+            "D": "read"
+          }
+        }
+      ]
+    }
+  ]
+}

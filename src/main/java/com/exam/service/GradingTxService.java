@@ -115,7 +115,7 @@ public class GradingTxService {
         Map<Long, Question> questions = examRuleService.questionsById(examMapper.selectById(record.getExamId()),
                 () -> loadQuestions(answers));
         Set<Long> questionsWithImages = questions.values().stream()
-                .anyMatch(q -> Integer.valueOf(QuestionType.ESSAY).equals(q.getType()))
+                .anyMatch(q -> q.getType() != null && QuestionType.isSubjective(q.getType()))
                 ? answerImages.imagesByQuestion(recordId).keySet() : Set.of();
 
         BigDecimal objectiveScore = BigDecimal.ZERO;
@@ -139,7 +139,8 @@ public class GradingTxService {
                 }
                 // 主观题只登记、不评分：AI 调用必须发生在事务之外，见类注释
                 pending.add(new PendingSubjective(recordId, sa.getId(), question.getId(), fullScore,
-                        question.getContent(), question.getAnswer(), question.getAnalysis(), sa.getAnswer(), hasImages));
+                        question.getContent(), question.getAnswer(), question.getAnalysis(), sa.getAnswer(), hasImages,
+                        sa.getAiAttempts() == null ? 0 : sa.getAiAttempts()));
                 continue;
             }
 
@@ -175,7 +176,7 @@ public class GradingTxService {
     }
 
     /**
-     * 事务二（短）：把事务外拿到的 AI 分数逐题落库、汇总总分、推进记录状态。
+     * 事务二（短）：汇总已经逐题落库的分数，推进记录状态。
      *
      * @param context  事务一的产出
      * @param aiScores 事务外 AI 评分结果，key 为作答行 id；未启用 AI 或评分失败的题不在其中
@@ -185,44 +186,16 @@ public class GradingTxService {
     public GradingEngine.GradeSummary complete(GradingContext context,
                                                Map<Long, AiGradingService.FormalScore> aiScores) {
         recordMapper.selectByIdForUpdate(context.recordId());
-        List<StudentAnswer> aiUpdates = new ArrayList<>(context.pending().size());
-        BigDecimal aiScoreTotal = BigDecimal.ZERO;
-        int aiGraded = 0;
-        int pendingReview = 0;
-
-        for (PendingSubjective task : context.pending()) {
-            AiGradingService.FormalScore aiScore = aiScores.get(task.answerId());
-            if (aiScore == null) {
-                // AI 未启用或本题评分失败：不写任何评分结果。
-                // 0 分是一个「评分结论」，而未评分是「没有结论」，
-                // 混在一起会让「AI 挂了」表现成「学生全错」。
-                pendingReview++;
-                continue;
-            }
-            StudentAnswer update = new StudentAnswer();
-            update.setId(task.answerId());
-            update.setScore(aiScore.score());
-            update.setIsCorrect(aiScore.correctness());
-            update.setAiReason(aiScore.reason());
-            update.setAiModel(aiScore.model());
-            aiUpdates.add(update);
-
-            aiScoreTotal = aiScoreTotal.add(update.getScore());
-            aiGraded++;
-        }
-
-        if (!aiUpdates.isEmpty()) {
-            answerMapper.batchUpdateAiScores(aiUpdates);
-        }
+        BigDecimal aiScoreTotal = aiScores.values().stream().map(AiGradingService.FormalScore::score)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        int aiGraded = aiScores.size();
+        int pendingReview = answerMapper.countPendingByRecordId(context.recordId());
 
         // 总分由已落库的各题得分汇总：客观题自动分 + AI 主观题分
         BigDecimal totalScore = answerMapper.sumScoreByRecordId(context.recordId());
 
         // 还有题没评上（AI 未启用或失败）时才停在「待判分」，
         // 否则直接出分 —— AI 评分是自动的，学生交卷后应立即看到成绩
-        if (pendingReview > 0) {
-            pendingReview = answerMapper.countPendingByRecordId(context.recordId());
-        }
         int targetStatus = pendingReview > 0 ? PENDING_GRADE : GRADED;
         // ★ 用 compareAndSetGradingResult 而不是 compareAndSetSubmit：
         //   后者会把 end_time 置为 NOW()，而这里经常是**重复判分**（补偿任务重判、
@@ -320,7 +293,8 @@ public class GradingTxService {
                                     String referenceAnswer,
                                     String rubric,
                                     String studentAnswer,
-                                    boolean hasImages) {
+                                    boolean hasImages,
+                                    int priorAttempts) {
     }
 
     /** 事务一的产出：客观题已落库，主观题待事务外评分 */

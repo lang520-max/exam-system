@@ -229,7 +229,7 @@ public class ExamService {
         }
         List<QuestionVO> questions = QuestionVO.from(examRuleService.getExamQuestions(exam));
         if (answerImages.supportsImages(exam)) {
-            questions.forEach(q -> q.setImageAnswerEnabled(Integer.valueOf(QuestionType.ESSAY).equals(q.getType())));
+            questions.forEach(q -> q.setImageAnswerEnabled(q.getType() != null && QuestionType.isSubjective(q.getType())));
         }
         return questions;
     }
@@ -310,7 +310,7 @@ public class ExamService {
     private void dispatchGrading(ExamRecord record) {
         if (rabbitEnabled && rabbitTemplate != null) {
             Map<String, Object> task = Map.of("recordId", record.getId(),
-                    "examId", record.getExamId(), "userId", record.getUserId());
+                    "examId", record.getExamId(), "userId", record.getUserId(), "queuedAt", System.currentTimeMillis());
             AfterCommitExecutor.afterCommit(() -> sendGradingTask(task));
         } else if (asyncExamGrading) {
             AfterCommitExecutor.afterCommit(() -> gradingEngine.enqueue(record.getId()));
@@ -604,7 +604,10 @@ public class ExamService {
         vo.setExamId(record.getExamId());
         vo.setExamTitle(exam.getTitle());
         vo.setTotalScore(exam.getTotalScore());
-        vo.setScore(record.getScore());
+        vo.setScore(record.getStatus() == PENDING_GRADE
+                ? answers.stream().filter(a -> a.getGradedBy() != null && a.getScore() != null)
+                    .map(StudentAnswer::getScore).reduce(BigDecimal.ZERO, BigDecimal::add)
+                : record.getScore());
         // 只把「判对」计入答对题数；部分正确（主观题拿部分分）不计入
         vo.setCorrectCount((int) answers.stream()
                 .filter(a -> a.getIsCorrect() != null && a.getIsCorrect() == CORRECT)
@@ -647,6 +650,10 @@ public class ExamService {
                         (canUseAi && (answer.getAiAttempts() == null || answer.getAiAttempts() < 3)
                          && question.getAnswer() != null && !question.getAnswer().isBlank()));
         });
+        if (waitingForGrading && canUseAi) {
+            vo.setRetryingCount((int) answers.stream().filter(answer -> answer.getGradedBy() == null
+                    && answer.getAiAttempts() != null && answer.getAiAttempts() > 1).count());
+        }
         vo.setGradingState(record.getStatus() == GRADED ? "GRADED"
                 : record.getStatus() == TIMEOUT ? "TIMEOUT"
                 : waitingForGrading ? "GRADING" : "REVIEW");

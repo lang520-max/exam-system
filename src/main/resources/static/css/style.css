@@ -777,6 +777,15 @@ input[type=radio], input[type=checkbox] { accent-color: var(--brand); width: 15p
   color: var(--brand);
 }
 .timer-meta { font-size: 12px; color: var(--ink-2); }
+.timer-actions, .save-line { display: flex; align-items: center; gap: 6px; }
+.save-line .btn-text { min-height: 24px; padding: 0 3px; }
+#answer-sheet, .q-item { scroll-margin-top: calc(var(--topbar-h) + 92px); }
+[hidden] { display: none !important; }
+.personal-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.personal-result p { margin: 6px 0 0; color: var(--ink-2); }
+.personal-result b { color: var(--brand); }
+.grade-progress { display: inline-block; margin-top: 8px; padding: 5px 10px; border-radius: var(--radius);
+  background: var(--canvas-2); color: var(--ink-2); }
 .timer-bar.urgent { border-color: #e8c4c0; border-left-color: var(--danger); background: var(--danger-wash); }
 .timer-bar.urgent .timer-value { color: var(--danger); }
 
@@ -1381,11 +1390,10 @@ input[type=radio], input[type=checkbox] { accent-color: var(--brand); width: 15p
     padding: 10px 12px 13px;
   }
   .timer-value { font-size: 21px; }
-  /* 计时条右侧那三条小字（服务端推送中 / 已答 n / 作答会自动暂存）在手机上叠成 61px，
-     把整条撑到 98px —— 而「自动暂存 / 时限以服务端为准」在页脚 .footnote 里已有说明，
-     这里只留「已答进度」，另两条隐藏。 */
-  #timer-source, #draft-status { display: none; }
-  .timer-bar .text-right { display: flex; align-items: baseline; gap: 6px; }
+  .timer-bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
+  #timer-source { display: none; }
+  .timer-bar .text-right { text-align: left; min-width: 0; }
+  .timer-actions { gap: 5px; }
   .timer-bar .btn { min-height: 44px; padding: 8px 12px; }
   .timer-progress {
     position: absolute;
@@ -1507,3 +1515,16 @@ input[type=radio], input[type=checkbox] { accent-color: var(--brand); width: 15p
 .answer-image-dialog::backdrop { background: rgba(15, 23, 42, .65); }
 .answer-image-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .answer-image-dialog img { display: block; max-width: 100%; max-height: 75vh; margin: 12px auto 0; }
+
+
+@media (max-width: 720px) {
+  .student-records, .student-records tbody, .student-records tr { display: block; width: 100%; min-width: 0; }
+  .student-records thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .student-records tr { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .student-records tr:last-child { border: 0; }
+  .student-records td { display: block; padding: 4px 0; border: 0; white-space: normal; }
+  .student-records td:first-child:not([colspan]) { display: none; }
+  .student-records td[data-label] { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .student-records td[data-label]::before { content: attr(data-label); color: var(--ink-2); }
+  .student-records td.actions { text-align: left; margin-top: 4px; }
+}

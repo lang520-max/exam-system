@@ -18,6 +18,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.CsvSource;
+import static org.mockito.ArgumentMatchers.argThat;
+import java.util.Arrays;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -62,25 +65,26 @@ class AnswerImageTest extends BaseIntegrationTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"高等数学", "计算机基础", "英语"})
-    void acceptsImagesForEssayQuestionsOnly(String subject) throws Exception {
+    void advertisesImagesOnlyForWrittenQuestions(String subject) throws Exception {
         Paper paper = startPaper(subject);
         mvc.perform(get(paper.path() + "/questions").header("Authorization", token(student)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data[?(@.id == " + paper.essayId() + ")].imageAnswerEnabled").value(contains(true)))
+                .andExpect(jsonPath("$.data[?(@.id == " + paper.writtenId() + ")].imageAnswerEnabled").value(contains(true)))
                 .andExpect(jsonPath("$.data[?(@.id == " + paper.choiceId() + ")].imageAnswerEnabled").value(contains(false)));
-        mvc.perform(multipart(paper.uploadPath(paper.essayId())).file(image()).header("Authorization", token(student)))
+        mvc.perform(multipart(paper.uploadPath(paper.writtenId())).file(image()).header("Authorization", token(student)))
                 .andExpect(status().isOk());
         mvc.perform(multipart(paper.uploadPath(paper.choiceId())).file(image()).header("Authorization", token(student)))
                 .andExpect(status().isBadRequest());
     }
 
-    @Test
-    void preservesAnImageOnlyAnswerThroughSubmissionAndTeacherReview() throws Exception {
-        Paper paper = startPaper("高等数学");
+    @ParameterizedTest
+    @CsvSource({"4,false", "3,false", "3,true"})
+    void preservesWrittenAnswerThroughSubmissionAndTeacherReview(int type, boolean withText) throws Exception {
+        Paper paper = startPaper("高等数学", type);
         User otherStudent = createUser("image_student_" + unique(), "STUDENT", 2);
         User otherTeacher = createUser("image_teacher_" + unique(), "TEACHER", 1);
         MockMultipartFile image = image();
-        String uploadPath = paper.uploadPath(paper.essayId());
+        String uploadPath = paper.uploadPath(paper.writtenId());
 
         mvc.perform(multipart(uploadPath).file(image).header("Authorization", token(otherStudent)))
                 .andExpect(status().isForbidden());
@@ -91,7 +95,7 @@ class AnswerImageTest extends BaseIntegrationTest {
 
         mvc.perform(get(paper.path() + "/draft").header("Authorization", token(student)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.images['" + paper.essayId() + "'][0]").value((int) imageId));
+                .andExpect(jsonPath("$.data.images['" + paper.writtenId() + "'][0]").value((int) imageId));
         mvc.perform(get(viewPath).header("Authorization", token(teacher))).andExpect(status().isForbidden());
         mvc.perform(get(viewPath).header("Authorization", token(otherStudent))).andExpect(status().isForbidden());
 
@@ -100,20 +104,25 @@ class AnswerImageTest extends BaseIntegrationTest {
                 .thenReturn(new AiGradingService.FormalScore(java.math.BigDecimal.valueOf(4), 2, "步骤正确", "vision-test"));
         ExamSubmitDTO submit = new ExamSubmitDTO();
         submit.setRecordId(paper.recordId());
-        submit.setAnswers(Map.of(paper.choiceId(), "A"));
+        submit.setAnswers(withText ? Map.of(paper.choiceId(), "A", paper.writtenId(), "我的计算")
+                : Map.of(paper.choiceId(), "A"));
         examService.submitExam(submit, student.getId(), "image-submit-" + unique());
+        byte[] original = image.getBytes();
+        verify(aiGrading).gradeFormal(anyString(), anyString(), nullable(String.class), any(),
+                org.mockito.ArgumentMatchers.eq(withText ? "我的计算" : null),
+                argThat(images -> images.size() == 1 && Arrays.equals(images.get(0).getImageData(), original)));
         verify(aiGrading, never()).grade(anyString(), anyString(), anyInt(), nullable(String.class));
 
         mvc.perform(get(paper.path() + "/result").header("Authorization", token(student)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.pendingReviewCount").value(0))
-                .andExpect(jsonPath("$.data.answers[?(@.questionId == " + paper.essayId() + ")].imageIds[0]")
+                .andExpect(jsonPath("$.data.answers[?(@.questionId == " + paper.writtenId() + ")].imageIds[0]")
                         .value(contains((int) imageId)));
         mvc.perform(get("/api/exams/{examId}/review", paper.examId()).header("Authorization", token(teacher)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.records[0].answers[?(@.questionId == " + paper.essayId() + ")].pendingReview")
+                .andExpect(jsonPath("$.data.records[0].answers[?(@.questionId == " + paper.writtenId() + ")].pendingReview")
                         .value(contains(false)))
-                .andExpect(jsonPath("$.data.records[0].answers[?(@.questionId == " + paper.essayId() + ")].imageIds[0]")
+                .andExpect(jsonPath("$.data.records[0].answers[?(@.questionId == " + paper.writtenId() + ")].imageIds[0]")
                         .value(contains((int) imageId)));
         mvc.perform(get(viewPath).header("Authorization", token(teacher)))
                 .andExpect(status().isOk()).andExpect(content().contentType("image/png"))
@@ -126,7 +135,7 @@ class AnswerImageTest extends BaseIntegrationTest {
     @Test
     void enforcesFileAndCountLimitsAndAllowsRemovalUntilTheDeadline() throws Exception {
         Paper paper = startPaper("英语");
-        String path = paper.uploadPath(paper.essayId());
+        String path = paper.uploadPath(paper.writtenId());
         MockMultipartFile invalid = new MockMultipartFile("image", "wrong.png", "image/png",
                 "not a PNG".getBytes(StandardCharsets.UTF_8));
         mvc.perform(multipart(path).file(invalid).header("Authorization", token(student))).andExpect(status().isBadRequest());
@@ -155,7 +164,7 @@ class AnswerImageTest extends BaseIntegrationTest {
     @Test
     void rejectsEssaysInOtherSubjectsAndQuestionsOutsideThePaper() throws Exception {
         Paper otherSubject = startPaper("语文");
-        mvc.perform(multipart(otherSubject.uploadPath(otherSubject.essayId())).file(image())
+        mvc.perform(multipart(otherSubject.uploadPath(otherSubject.writtenId())).file(image())
                         .header("Authorization", token(student))).andExpect(status().isBadRequest());
 
         Paper english = startPaper("英语");
@@ -164,7 +173,9 @@ class AnswerImageTest extends BaseIntegrationTest {
                         .header("Authorization", token(student))).andExpect(status().isBadRequest());
     }
 
-    private Paper startPaper(String subject) {
+    private Paper startPaper(String subject) { return startPaper(subject, QuestionType.ESSAY); }
+
+    private Paper startPaper(String subject, int writtenType) {
         bank.setSubject(subject);
         bankMapper.updateById(bank);
         ExamGenerateDTO form = new ExamGenerateDTO();
@@ -172,15 +183,15 @@ class AnswerImageTest extends BaseIntegrationTest {
         form.setBankId(bank.getId());
         form.setDuration(30);
         form.setPassScore(java.math.BigDecimal.valueOf(5));
-        form.setRules(List.of(rule(QuestionType.ESSAY), rule(QuestionType.SINGLE)));
+        form.setRules(List.of(rule(writtenType), rule(QuestionType.SINGLE)));
         Exam exam = examRuleService.generateExam(form, teacher.getId());
         exam.setStatus(ExamStatus.IN_PROGRESS);
         examMapper.updateById(exam);
         ExamRecord record = examService.startExam(exam.getId(), student.getId(), "127.0.0.1");
         List<Question> questions = examRuleService.getExamQuestions(exam);
-        long essayId = questions.stream().filter(q -> q.getType() == QuestionType.ESSAY).findFirst().orElseThrow().getId();
+        long writtenId = questions.stream().filter(q -> q.getType() == writtenType).findFirst().orElseThrow().getId();
         long choiceId = questions.stream().filter(q -> q.getType() == QuestionType.SINGLE).findFirst().orElseThrow().getId();
-        return new Paper(exam.getId(), record.getId(), essayId, choiceId);
+        return new Paper(exam.getId(), record.getId(), writtenId, choiceId);
     }
 
     private ExamGenerateDTO.RuleItem rule(int type) {
@@ -202,7 +213,7 @@ class AnswerImageTest extends BaseIntegrationTest {
         return new MockMultipartFile("image", "answer.png", "image/png", bytes.toByteArray());
     }
 
-    private record Paper(long examId, long recordId, long essayId, long choiceId) {
+    private record Paper(long examId, long recordId, long writtenId, long choiceId) {
         String path() {
             return "/api/exams/records/" + recordId;
         }

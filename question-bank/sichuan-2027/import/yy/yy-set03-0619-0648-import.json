@@ -1,0 +1,436 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0619 至 YY-0648",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0619] The children brought a battery-operated toy to the club for [1]. They could not make it start. A volunteer showed them [2] to check the batteries. The first battery was in the [3] position, with its ends in the opposite direction. They moved it and tried again. This time the toy worked. The children made a small drawing [4] themselves how the two ends were different. When a second toy failed, they checked the batteries [5], before taking anything else apart. This helped them find the problem without [6] any unnecessary work.\n\nChoose the option for blank [6].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：较难。do work 为搭配，排除其它动词。",
+          "options": {
+            "A": "offering",
+            "B": "taking",
+            "C": "doing",
+            "D": "putting"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0620] The owner of a plant shop wanted to help new customers choose plants for small rooms. A staff member compared how many plants survived in different [1]. She found that a plant sold as easy to care for could still die if it [2] very little light. So the shop began by asking about the customer’s window, rather than the [3] of the shopping bag. It put two examples beside each plant, one for a bright room and another for a [4] room. Staff wrote the [5] why each plant suited a room in a short sentence. Customers could then choose a plant [6] the conditions where it would grow.\n\nChoose the option for blank [1].",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：容易。上下文比较不同地点的生长条件。",
+          "options": {
+            "A": "places",
+            "B": "pages",
+            "C": "prices",
+            "D": "pockets"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0621] The owner of a plant shop wanted to help new customers choose plants for small rooms. A staff member compared how many plants survived in different [1]. She found that a plant sold as easy to care for could still die if it [2] very little light. So the shop began by asking about the customer’s window, rather than the [3] of the shopping bag. It put two examples beside each plant, one for a bright room and another for a [4] room. Staff wrote the [5] why each plant suited a room in a short sentence. Customers could then choose a plant [6] the conditions where it would grow.\n\nChoose the option for blank [2].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较易。receive light 表接受光照。",
+          "options": {
+            "A": "replied",
+            "B": "recorded",
+            "C": "repaired",
+            "D": "received"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0622] The owner of a plant shop wanted to help new customers choose plants for small rooms. A staff member compared how many plants survived in different [1]. She found that a plant sold as easy to care for could still die if it [2] very little light. So the shop began by asking about the customer’s window, rather than the [3] of the shopping bag. It put two examples beside each plant, one for a bright room and another for a [4] room. Staff wrote the [5] why each plant suited a room in a short sentence. Customers could then choose a plant [6] the conditions where it would grow.\n\nChoose the option for blank [3].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较易。size of the shopping bag 为袋子大小。",
+          "options": {
+            "A": "sign",
+            "B": "side",
+            "C": "site",
+            "D": "size"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0623] The owner of a plant shop wanted to help new customers choose plants for small rooms. A staff member compared how many plants survived in different [1]. She found that a plant sold as easy to care for could still die if it [2] very little light. So the shop began by asking about the customer’s window, rather than the [3] of the shopping bag. It put two examples beside each plant, one for a bright room and another for a [4] room. Staff wrote the [5] why each plant suited a room in a short sentence. Customers could then choose a plant [6] the conditions where it would grow.\n\nChoose the option for blank [4].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：中等。与 bright room 对照的光线较暗。",
+          "options": {
+            "A": "cleaner",
+            "B": "longer",
+            "C": "darker",
+            "D": "closer"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0624] The owner of a plant shop wanted to help new customers choose plants for small rooms. A staff member compared how many plants survived in different [1]. She found that a plant sold as easy to care for could still die if it [2] very little light. So the shop began by asking about the customer’s window, rather than the [3] of the shopping bag. It put two examples beside each plant, one for a bright room and another for a [4] room. Staff wrote the [5] why each plant suited a room in a short sentence. Customers could then choose a plant [6] the conditions where it would grow.\n\nChoose the option for blank [5].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：中等。解释每项建议的原因。",
+          "options": {
+            "A": "lesson",
+            "B": "record",
+            "C": "reason",
+            "D": "message"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0625] The owner of a plant shop wanted to help new customers choose plants for small rooms. A staff member compared how many plants survived in different [1]. She found that a plant sold as easy to care for could still die if it [2] very little light. So the shop began by asking about the customer’s window, rather than the [3] of the shopping bag. It put two examples beside each plant, one for a bright room and another for a [4] room. Staff wrote the [5] why each plant suited a room in a short sentence. Customers could then choose a plant [6] the conditions where it would grow.\n\nChoose the option for blank [6].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：较难。根据条件选择用 according to。",
+          "options": {
+            "A": "in case of",
+            "B": "according to",
+            "C": "instead of",
+            "D": "except for"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0626] A class recorded three interviews for a show. They wanted to find out [1] each speaker remembered most clearly about the event. The first recording was made in a long room. The last words were covered by voices in the hall. They sounded less clear [2] the door to the hall was open. The next time, students asked the speaker to sit [3] to the microphone. They also wrote down the times of the most important answers. Later they could [4] a particular answer without playing the whole interview. It became easy to make a short program [5] the three recordings. They kept the original copies [6] they needed to check a detail.\n\nChoose the option for blank [1].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：容易。what 作从句宾语，问记得什么。",
+          "options": {
+            "A": "where",
+            "B": "which of",
+            "C": "what",
+            "D": "whose"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0627] A class recorded three interviews for a show. They wanted to find out [1] each speaker remembered most clearly about the event. The first recording was made in a long room. The last words were covered by voices in the hall. They sounded less clear [2] the door to the hall was open. The next time, students asked the speaker to sit [3] to the microphone. They also wrote down the times of the most important answers. Later they could [4] a particular answer without playing the whole interview. It became easy to make a short program [5] the three recordings. They kept the original copies [6] they needed to check a detail.\n\nChoose the option for blank [2].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较易。门开着是录音不清楚的原因。",
+          "options": {
+            "A": "although",
+            "B": "unless",
+            "C": "until",
+            "D": "because"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0628] A class recorded three interviews for a show. They wanted to find out [1] each speaker remembered most clearly about the event. The first recording was made in a long room. The last words were covered by voices in the hall. They sounded less clear [2] the door to the hall was open. The next time, students asked the speaker to sit [3] to the microphone. They also wrote down the times of the most important answers. Later they could [4] a particular answer without playing the whole interview. It became easy to make a short program [5] the three recordings. They kept the original copies [6] they needed to check a detail.\n\nChoose the option for blank [3].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：较易。靠近麦克风是调整空间距离。",
+          "options": {
+            "A": "more slowly",
+            "B": "closer",
+            "C": "louder",
+            "D": "close enough yesterday"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0629] A class recorded three interviews for a show. They wanted to find out [1] each speaker remembered most clearly about the event. The first recording was made in a long room. The last words were covered by voices in the hall. They sounded less clear [2] the door to the hall was open. The next time, students asked the speaker to sit [3] to the microphone. They also wrote down the times of the most important answers. Later they could [4] a particular answer without playing the whole interview. It became easy to make a short program [5] the three recordings. They kept the original copies [6] they needed to check a detail.\n\nChoose the option for blank [4].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：中等。时间标记便于找到指定片段。",
+          "options": {
+            "A": "guess",
+            "B": "make",
+            "C": "find",
+            "D": "open"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0630] A class recorded three interviews for a show. They wanted to find out [1] each speaker remembered most clearly about the event. The first recording was made in a long room. The last words were covered by voices in the hall. They sounded less clear [2] the door to the hall was open. The next time, students asked the speaker to sit [3] to the microphone. They also wrote down the times of the most important answers. Later they could [4] a particular answer without playing the whole interview. It became easy to make a short program [5] the three recordings. They kept the original copies [6] they needed to check a detail.\n\nChoose the option for blank [5].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：中等。由录音制作节目选 from。",
+          "options": {
+            "A": "under",
+            "B": "from",
+            "C": "along",
+            "D": "beyond"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0631] A class recorded three interviews for a show. They wanted to find out [1] each speaker remembered most clearly about the event. The first recording was made in a long room. The last words were covered by voices in the hall. They sounded less clear [2] the door to the hall was open. The next time, students asked the speaker to sit [3] to the microphone. They also wrote down the times of the most important answers. Later they could [4] a particular answer without playing the whole interview. It became easy to make a short program [5] the three recordings. They kept the original copies [6] they needed to check a detail.\n\nChoose the option for blank [6].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较难。保留原件以备查证，用 in case。",
+          "options": {
+            "A": "now that",
+            "B": "even though",
+            "C": "unless",
+            "D": "in case"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0632] A weekend race started in a school yard. Before the runners left, a volunteer told them to [1] the blue arrows. At the first corner some people turned too early. They had seen an arrow on a board but could not tell [2] it was meant for the race or for the usual school traffic. The club found that the two signs were at exactly the same height. It therefore moved its own to a [3] height. It added the race name above the arrow. On the next day volunteers stood nearby just long enough to [4] what people did. They left once runners could make the turn [5] their help. Putting a sign in a clear place mattered as much as making it [6].\n\nChoose the option for blank [1].",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：容易。follow the arrows 表沿箭头走。",
+          "options": {
+            "A": "follow",
+            "B": "fill",
+            "C": "find out",
+            "D": "finish"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0633] A weekend race started in a school yard. Before the runners left, a volunteer told them to [1] the blue arrows. At the first corner some people turned too early. They had seen an arrow on a board but could not tell [2] it was meant for the race or for the usual school traffic. The club found that the two signs were at exactly the same height. It therefore moved its own to a [3] height. It added the race name above the arrow. On the next day volunteers stood nearby just long enough to [4] what people did. They left once runners could make the turn [5] their help. Putting a sign in a clear place mattered as much as making it [6].\n\nChoose the option for blank [2].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：较易。whether ... or 表二选一。",
+          "options": {
+            "A": "why",
+            "B": "whether",
+            "C": "when",
+            "D": "where"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0634] A weekend race started in a school yard. Before the runners left, a volunteer told them to [1] the blue arrows. At the first corner some people turned too early. They had seen an arrow on a board but could not tell [2] it was meant for the race or for the usual school traffic. The club found that the two signs were at exactly the same height. It therefore moved its own to a [3] height. It added the race name above the arrow. On the next day volunteers stood nearby just long enough to [4] what people did. They left once runners could make the turn [5] their help. Putting a sign in a clear place mattered as much as making it [6].\n\nChoose the option for blank [3].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：较易。改变放置高度要用 different。",
+          "options": {
+            "A": "similar",
+            "B": "different",
+            "C": "difficult",
+            "D": "direct"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0635] A weekend race started in a school yard. Before the runners left, a volunteer told them to [1] the blue arrows. At the first corner some people turned too early. They had seen an arrow on a board but could not tell [2] it was meant for the race or for the usual school traffic. The club found that the two signs were at exactly the same height. It therefore moved its own to a [3] height. It added the race name above the arrow. On the next day volunteers stood nearby just long enough to [4] what people did. They left once runners could make the turn [5] their help. Putting a sign in a clear place mattered as much as making it [6].\n\nChoose the option for blank [4].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：中等。observe what people did 表观察行为。",
+          "options": {
+            "A": "obtain",
+            "B": "operate",
+            "C": "offer",
+            "D": "observe"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0636] A weekend race started in a school yard. Before the runners left, a volunteer told them to [1] the blue arrows. At the first corner some people turned too early. They had seen an arrow on a board but could not tell [2] it was meant for the race or for the usual school traffic. The club found that the two signs were at exactly the same height. It therefore moved its own to a [3] height. It added the race name above the arrow. On the next day volunteers stood nearby just long enough to [4] what people did. They left once runners could make the turn [5] their help. Putting a sign in a clear place mattered as much as making it [6].\n\nChoose the option for blank [5].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：中等。不靠志愿者帮助用 without。",
+          "options": {
+            "A": "within",
+            "B": "except",
+            "C": "during",
+            "D": "without"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0637] A weekend race started in a school yard. Before the runners left, a volunteer told them to [1] the blue arrows. At the first corner some people turned too early. They had seen an arrow on a board but could not tell [2] it was meant for the race or for the usual school traffic. The club found that the two signs were at exactly the same height. It therefore moved its own to a [3] height. It added the race name above the arrow. On the next day volunteers stood nearby just long enough to [4] what people did. They left once runners could make the turn [5] their help. Putting a sign in a clear place mattered as much as making it [6].\n\nChoose the option for blank [6].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较难。make it 后形容词作补语。",
+          "options": {
+            "A": "larger than it",
+            "B": "largely",
+            "C": "largeness",
+            "D": "large"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0638] Ming began bringing a paper list to the supermarket. She first wrote down [1] she might buy. The list soon became too long to check while walking around the shop. One evening she [2] out things she already had. She put bread and fruit [3] the top because she usually saw them first. She also left one space [4] for anything she had forgotten. The next visit took [5] time, and she bought all the important items. She still made changes to the list, but now she could [6] her shopping before the shop closed.\n\nChoose the option for blank [1].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：容易。写下可能买的所有物品。",
+          "options": {
+            "A": "anywhere",
+            "B": "everything",
+            "C": "neither",
+            "D": "nobody"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0639] Ming began bringing a paper list to the supermarket. She first wrote down [1] she might buy. The list soon became too long to check while walking around the shop. One evening she [2] out things she already had. She put bread and fruit [3] the top because she usually saw them first. She also left one space [4] for anything she had forgotten. The next visit took [5] time, and she bought all the important items. She still made changes to the list, but now she could [6] her shopping before the shop closed.\n\nChoose the option for blank [2].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：较易。cross out 为划掉。",
+          "options": {
+            "A": "came",
+            "B": "crossed",
+            "C": "carried",
+            "D": "closed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0640] Ming began bringing a paper list to the supermarket. She first wrote down [1] she might buy. The list soon became too long to check while walking around the shop. One evening she [2] out things she already had. She put bread and fruit [3] the top because she usually saw them first. She also left one space [4] for anything she had forgotten. The next visit took [5] time, and she bought all the important items. She still made changes to the list, but now she could [6] her shopping before the shop closed.\n\nChoose the option for blank [3].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较易。near the top 表靠近顶部。",
+          "options": {
+            "A": "among",
+            "B": "from",
+            "C": "across",
+            "D": "near"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0641] Ming began bringing a paper list to the supermarket. She first wrote down [1] she might buy. The list soon became too long to check while walking around the shop. One evening she [2] out things she already had. She put bread and fruit [3] the top because she usually saw them first. She also left one space [4] for anything she had forgotten. The next visit took [5] time, and she bought all the important items. She still made changes to the list, but now she could [6] her shopping before the shop closed.\n\nChoose the option for blank [4].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：中等。leave something empty 为留空。",
+          "options": {
+            "A": "emptily",
+            "B": "empty",
+            "C": "emptiness",
+            "D": "emptied it"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0642] Ming began bringing a paper list to the supermarket. She first wrote down [1] she might buy. The list soon became too long to check while walking around the shop. One evening she [2] out things she already had. She put bread and fruit [3] the top because she usually saw them first. She also left one space [4] for anything she had forgotten. The next visit took [5] time, and she bought all the important items. She still made changes to the list, but now she could [6] her shopping before the shop closed.\n\nChoose the option for blank [5].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：中等。time 不可数，用 less。",
+          "options": {
+            "A": "few",
+            "B": "fewer",
+            "C": "least",
+            "D": "less"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "完形填空",
+          "content": "[YY-0643] Ming began bringing a paper list to the supermarket. She first wrote down [1] she might buy. The list soon became too long to check while walking around the shop. One evening she [2] out things she already had. She put bread and fruit [3] the top because she usually saw them first. She also left one space [4] for anything she had forgotten. The next visit took [5] time, and she bought all the important items. She still made changes to the list, but now she could [6] her shopping before the shop closed.\n\nChoose the option for blank [6].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较难。finish her shopping 表完成购物。",
+          "options": {
+            "A": "complete with",
+            "B": "begin to forget",
+            "C": "keep it",
+            "D": "finish"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0644] Replace the marked words to correct the errors.\n\nLast Saturday a student group [1: visit] a town library. Two [2: guide] met them at the entrance. The guides spoke [3: slow] while showing the group how to borrow a book. One student asked [4: what] she could find a map, because she wanted to know its location. The answer [5: were] on a sign above the desk.\n\nWhat is the correction for item [1]?",
+          "answer": "visited",
+          "analysis": "题型：短文改错。难度：容易。明确过去时间，用 visited。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0645] Replace the marked words to correct the errors.\n\nLast Saturday a student group [1: visit] a town library. Two [2: guide] met them at the entrance. The guides spoke [3: slow] while showing the group how to borrow a book. One student asked [4: what] she could find a map, because she wanted to know its location. The answer [5: were] on a sign above the desk.\n\nWhat is the correction for item [2]?",
+          "answer": "guides",
+          "analysis": "题型：短文改错。难度：较易。two 后用可数名词复数。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0646] Replace the marked words to correct the errors.\n\nLast Saturday a student group [1: visit] a town library. Two [2: guide] met them at the entrance. The guides spoke [3: slow] while showing the group how to borrow a book. One student asked [4: what] she could find a map, because she wanted to know its location. The answer [5: were] on a sign above the desk.\n\nWhat is the correction for item [3]?",
+          "answer": "slowly",
+          "analysis": "题型：短文改错。难度：较易。用副词修饰 spoke。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0647] Replace the marked words to correct the errors.\n\nLast Saturday a student group [1: visit] a town library. Two [2: guide] met them at the entrance. The guides spoke [3: slow] while showing the group how to borrow a book. One student asked [4: what] she could find a map, because she wanted to know its location. The answer [5: were] on a sign above the desk.\n\nWhat is the correction for item [4]?",
+          "answer": "where",
+          "analysis": "题型：短文改错。难度：中等。提问重点为位置，应用 where。\n评分点：按标示范围改正得6分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 6,
+          "category": "短文改错",
+          "content": "[YY-0648] Replace the marked words to correct the errors.\n\nLast Saturday a student group [1: visit] a town library. Two [2: guide] met them at the entrance. The guides spoke [3: slow] while showing the group how to borrow a book. One student asked [4: what] she could find a map, because she wanted to know its location. The answer [5: were] on a sign above the desk.\n\nWhat is the correction for item [5]?",
+          "answer": "was",
+          "analysis": "题型：短文改错。难度：中等。answer 单数，过去式 was。\n评分点：按标示范围改正得6分。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1396 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0101 至 YY-0200",
+      "description": "原创专项训练材料。题型、难度和评分点见各题解析。",
+      "duration": 120,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0101] 《D · An ordered meal》 A: My meal came with chips, but I asked for rice. / B: [1] I'll ask the kitchen to change that. / A: [2] / B: It should only take five minutes.\n\nChoose the line for blank [1].",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：容易。服务员道歉并承诺更换。",
+          "options": {
+            "A": "Please don't order anything next week.",
+            "B": "I don't know last year's prices.",
+            "C": "I'm sorry about that.",
+            "D": "The rice has never been served here."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0102] 《D · An ordered meal》 A: My meal came with chips, but I asked for rice. / B: [1] I'll ask the kitchen to change that. / A: [2] / B: It should only take five minutes.\n\nChoose the line for blank [2].",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：较易。答句给等待时长。",
+          "options": {
+            "A": "When did the shop open last year?",
+            "B": "Which table is outside?",
+            "C": "How long will it take?",
+            "D": "How often does this happen to you?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0103] 《D · Moving a class》 A: Did you get the message about the room change? / B: [1] I only read the old timetable. / A: [2] / B: Thanks. I'll go to Room 308.\n\nChoose the line for blank [1].",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：容易。只读旧表，说明没有收到变更消息。",
+          "options": {
+            "A": "The old timetable starts tomorrow.",
+            "B": "I finished reading the new notice twice.",
+            "C": "No, I didn't.",
+            "D": "Yes, I sent the new room number."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0104] 《D · Moving a class》 A: Did you get the message about the room change? / B: [1] I only read the old timetable. / A: [2] / B: Thanks. I'll go to Room 308.\n\nChoose the line for blank [2].",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：较易。答句确认新教室。",
+          "options": {
+            "A": "It's in Room 308 today.",
+            "B": "They will print it when class is over.",
+            "C": "You should ask for your money back.",
+            "D": "I saw the number on a bus ticket."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0105] 《D · A borrowed umbrella》 A: It has started raining, and I left my umbrella at home. / B: [1] I won't need mine until this evening. / A: [2] / B: That would be fine.\n\nChoose the line for blank [1].",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：容易。自己暂时不用，因而提出借伞。",
+          "options": {
+            "A": "You can borrow mine.",
+            "B": "Your umbrella has a broken handle.",
+            "C": "I haven't seen any rain today.",
+            "D": "Please buy a ticket before you leave."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0106] 《D · A borrowed umbrella》 A: It has started raining, and I left my umbrella at home. / B: [1] I won't need mine until this evening. / A: [2] / B: That would be fine.\n\nChoose the line for blank [2].",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：较易。答句同意，前句应是具体归还提议。",
+          "options": {
+            "A": "Does it rain often in this town?",
+            "B": "Did you lose a pen on the bus?",
+            "C": "Have you ever bought a blue coat?",
+            "D": "Can I bring it back at four?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0107] 《D · Lost card》 A: I left my library card on a table yesterday. / B: [1] We found two cards after closing. / A: [2] / B: Yes, that's the name on one of them.\n\nChoose the line for blank [1].",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：容易。捡到两张，因此可能仍在手中。",
+          "options": {
+            "A": "We may have it here.",
+            "B": "The library has no tables.",
+            "C": "You cannot read books tomorrow.",
+            "D": "Today's card was sent by email."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0108] 《D · Lost card》 A: I left my library card on a table yesterday. / B: [1] We found two cards after closing. / A: [2] / B: Yes, that's the name on one of them.\n\nChoose the line for blank [2].",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：较易。答句核对卡片姓名。",
+          "options": {
+            "A": "Is there a chair near the door?",
+            "B": "Can I borrow two books at once?",
+            "C": "Did the library close at six?",
+            "D": "Is one of them in the name of Ben Hill?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0109] 《D · Planning a walk》 A: [1] / B: Let's leave at half past eight to catch the first bus. / A: [2] / B: A bottle of water and a light coat should be enough.\n\nChoose the line for blank [1].",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：容易。答句给出出发时间。",
+          "options": {
+            "A": "Which of these books do you prefer?",
+            "B": "What time should we set off on Saturday?",
+            "C": "Where did you leave your coat yesterday?",
+            "D": "How long did you wait last Friday?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0110] 《D · Planning a walk》 A: [1] / B: Let's leave at half past eight to catch the first bus. / A: [2] / B: A bottle of water and a light coat should be enough.\n\nChoose the line for blank [2].",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：中等。答句列出携带物品。",
+          "options": {
+            "A": "How much did your coat cost?",
+            "B": "Could you write down the bus number after the trip?",
+            "C": "What should I take with me?",
+            "D": "Do we have to return at half past eight?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "物主代词",
+          "content": "[YY-0111] The child washed _____ hands before eating.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：容易。名词 hands 前用形容词性物主代词。",
+          "options": {
+            "A": "his",
+            "B": "he",
+            "C": "himself",
+            "D": "him"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "原因状语从句",
+          "content": "[YY-0112] I bought a new lamp _____ the room was too dark to read in.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。后面的从句解释买灯原因。",
+          "options": {
+            "A": "before",
+            "B": "though",
+            "C": "unless",
+            "D": "because"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "地点介词",
+          "content": "[YY-0113] Our apartment is _____ the third floor.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：容易。具体楼层用 on。",
+          "options": {
+            "A": "into",
+            "B": "on",
+            "C": "to",
+            "D": "at"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "一般现在时",
+          "content": "[YY-0114] She usually _____ her notes in a small blue bag.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：容易。usually 与一般现在时搭配，she 后用第三人称单数。",
+          "options": {
+            "A": "keeps",
+            "B": "kept",
+            "C": "keep",
+            "D": "keeping"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "固定搭配",
+          "content": "[YY-0115] We arrived just _____ time to catch the last train.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。in time to do 表示及时赶上做某事。",
+          "options": {
+            "A": "on",
+            "B": "out",
+            "C": "by",
+            "D": "in"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "形容词比较级",
+          "content": "[YY-0116] This problem is _____ to solve with a map.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。easier 是 easy 的比较级，句中比较的另一种条件可以省略。",
+          "options": {
+            "A": "more easy",
+            "B": "easiest than",
+            "C": "easily than",
+            "D": "easier"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "一般过去时",
+          "content": "[YY-0117] I am sorry that I _____ not return the book yesterday.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：容易。yesterday 指过去，否定句用 did not 加原形。",
+          "options": {
+            "A": "have",
+            "B": "do",
+            "C": "will",
+            "D": "did"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "时间状语从句",
+          "content": "[YY-0118] Wait here until the teacher _____.",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：较易。表示未来的时间状语从句用一般现在时。",
+          "options": {
+            "A": "returns",
+            "B": "returned",
+            "C": "has returning",
+            "D": "will return"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "副词",
+          "content": "[YY-0119] Sofia speaks _____ when she talks to new students.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：容易。slowly 修饰行为动词 speaks；此处没有 than 的比较对象。",
+          "options": {
+            "A": "slowing",
+            "B": "slowly",
+            "C": "slower than",
+            "D": "slowness"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "疑问代词",
+          "content": "[YY-0120] Can you tell me _____ bus goes to the museum?",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：较易。空格修饰 bus，which bus 询问哪一路车。",
+          "options": {
+            "A": "whom",
+            "B": "whose of",
+            "C": "how much",
+            "D": "which"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "现在完成时",
+          "content": "[YY-0121] My uncle _____ this cafe since 2022.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：较易。since 2022 表示从过去延续至今。",
+          "options": {
+            "A": "will own",
+            "B": "is owning",
+            "C": "has owned",
+            "D": "owned last year"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "情态动词被动语态",
+          "content": "[YY-0122] The table must _____ before the meeting starts.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较易。主语是清洁动作的承受者，情态动词后用 be＋过去分词。",
+          "options": {
+            "A": "have cleaning",
+            "B": "be cleaned",
+            "C": "clean",
+            "D": "be cleaning"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "动名词",
+          "content": "[YY-0123] I am looking forward to _____ your new project.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：较易。look forward to 中的 to 是介词。",
+          "options": {
+            "A": "saw",
+            "B": "see",
+            "C": "seen",
+            "D": "seeing"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "一般过去时",
+          "content": "[YY-0124] Tom _____ to the window and checked the weather.",
+          "answer": "C",
+          "analysis": "题型：词汇与语法结构。难度：较易。与并列谓语 checked 同用一般过去时。",
+          "options": {
+            "A": "walking",
+            "B": "will walking",
+            "C": "walked",
+            "D": "has walk"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "定语从句",
+          "content": "[YY-0125] The boy _____ father is a teacher lives next door.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：中等。关系词限定 father，whose 表示所属关系。",
+          "options": {
+            "A": "which",
+            "B": "whose",
+            "C": "what",
+            "D": "who"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "非限制性定语从句",
+          "content": "[YY-0126] The key, _____ I found under the chair, belongs to my sister.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。非限制性从句指物，用 which 作 found 的宾语。",
+          "options": {
+            "A": "who",
+            "B": "where",
+            "C": "that",
+            "D": "which"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "动名词",
+          "content": "[YY-0127] Would you mind _____ the music down a little?",
+          "answer": "A",
+          "analysis": "题型：词汇与语法结构。难度：较易。mind 后可接动名词。",
+          "options": {
+            "A": "turning",
+            "B": "to turn",
+            "C": "turned",
+            "D": "turn"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "条件状语从句",
+          "content": "[YY-0128] We can't finish the job _____ everyone helps.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：中等。这里表示只有人人帮忙才可能完成，unless 等于 if not。",
+          "options": {
+            "A": "so that",
+            "B": "while",
+            "C": "because",
+            "D": "unless"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "过去完成时",
+          "content": "[YY-0129] Before my bus arrived, the office _____ for the day.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：中等。办公室关门发生在过去的抵达之前。",
+          "options": {
+            "A": "is closing",
+            "B": "had closed",
+            "C": "will close",
+            "D": "close"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "将来进行时",
+          "content": "[YY-0130] At this time next week, I _____ on a train to Chengdu.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：中等。未来明确时点正在发生的动作使用将来进行时。",
+          "options": {
+            "A": "sat",
+            "B": "will be sitting",
+            "C": "was sitting",
+            "D": "have sat"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "现在完成时",
+          "content": "[YY-0131] It is the second time that I _____ this exhibition.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：中等。It is the second time that... 表截至现在的经历，使用现在完成时。",
+          "options": {
+            "A": "visited yesterday",
+            "B": "have visited",
+            "C": "am visiting tomorrow",
+            "D": "will visit"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "比较级关联句式",
+          "content": "[YY-0132] The more slowly you read, _____ it is to notice small mistakes.",
+          "answer": "D",
+          "analysis": "题型：词汇与语法结构。难度：较难。the＋比较级，the＋比较级表示联动关系。",
+          "options": {
+            "A": "more easy",
+            "B": "the easiest",
+            "C": "easier than",
+            "D": "the easier"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "方式状语从句",
+          "content": "[YY-0133] The old map showed the town _____ it looked fifty years ago.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较难。as 引导方式或样态，表示当年的面貌。",
+          "options": {
+            "A": "although",
+            "B": "as",
+            "C": "until",
+            "D": "unless"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "一般过去时",
+          "content": "[YY-0134] He cannot be at home now. He _____ for the station less than five minutes ago.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：容易。ago 标明确定的过去时点。",
+          "options": {
+            "A": "leaves next week",
+            "B": "left",
+            "C": "will leave",
+            "D": "has leaving"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "虚拟条件句倒装",
+          "content": "[YY-0135] Had she read my message earlier, she _____ the address before the meeting.",
+          "answer": "B",
+          "analysis": "题型：词汇与语法结构。难度：较难。Had she read 相当于 If she had read，主句用 would have＋过去分词。",
+          "options": {
+            "A": "knows",
+            "B": "would have known",
+            "C": "will know",
+            "D": "has known"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "直接信息定位",
+          "content": "[YY-0136] 《Small signs on a walking route》 A town made a walking route between the railway station and the river. It hoped that people arriving by train would stay for an hour and visit the shops on the way. The first signs were placed at the station and on the river wall. Several visitors later told the town office that they had started the walk but had turned back at the old post office. Two streets left that corner, and there was no sign to show which one led to the river. People who asked at the post office could find the way, but its doors were closed on Sunday. The town office asked a group of volunteers to walk the route in pairs. One person knew the way and followed a few steps behind. The other had never tried it and stopped whenever they were unsure. The pairs noted places where the route was difficult to follow, even if the next street was correct. They found that visitors needed a sign not only at large corners but also just after a turn. At a long crossing, for example, they could not see the river and wanted to know that they were still going the right way. The town put up small signs at four points identified by the walkers. The new signs shortened the walk for most test visitors without changing the route itself. Shop owners had asked for one large sign listing all stores, but the test showed that too much information at a corner was hard to read. The town added a separate shop list to a resting place by the river, where people could take their time. It also kept the station map for visitors who preferred planning before they set off. The office will ask shop owners again after the holiday season, because shorter travel time alone does not show whether the shops gain more visitors. It has learned to judge each sign by the decision it helps a person make.\n\n Why did some visitors turn back at the post office?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：容易。首段指出在分岔路缺少指示。",
+          "options": {
+            "A": "The town had closed both streets to visitors.",
+            "B": "The post office had moved near the station.",
+            "C": "They could not tell which of two streets led to the river.",
+            "D": "The shop list promised that there was nothing to see."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "信息与细节核对",
+          "content": "[YY-0137] 《Small signs on a walking route》 A town made a walking route between the railway station and the river. It hoped that people arriving by train would stay for an hour and visit the shops on the way. The first signs were placed at the station and on the river wall. Several visitors later told the town office that they had started the walk but had turned back at the old post office. Two streets left that corner, and there was no sign to show which one led to the river. People who asked at the post office could find the way, but its doors were closed on Sunday. The town office asked a group of volunteers to walk the route in pairs. One person knew the way and followed a few steps behind. The other had never tried it and stopped whenever they were unsure. The pairs noted places where the route was difficult to follow, even if the next street was correct. They found that visitors needed a sign not only at large corners but also just after a turn. At a long crossing, for example, they could not see the river and wanted to know that they were still going the right way. The town put up small signs at four points identified by the walkers. The new signs shortened the walk for most test visitors without changing the route itself. Shop owners had asked for one large sign listing all stores, but the test showed that too much information at a corner was hard to read. The town added a separate shop list to a resting place by the river, where people could take their time. It also kept the station map for visitors who preferred planning before they set off. The office will ask shop owners again after the holiday season, because shorter travel time alone does not show whether the shops gain more visitors. It has learned to judge each sign by the decision it helps a person make.\n\n What did the person who already knew the route do?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：容易。第二段说明知路者跟随观察，未提前引导。",
+          "options": {
+            "A": "Gave directions before each turn.",
+            "B": "Asked the post office to open on Sunday.",
+            "C": "Followed a short distance behind the first-time walker.",
+            "D": "Counted every open shop on the way."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "语境推断",
+          "content": "[YY-0138] 《Small signs on a walking route》 A town made a walking route between the railway station and the river. It hoped that people arriving by train would stay for an hour and visit the shops on the way. The first signs were placed at the station and on the river wall. Several visitors later told the town office that they had started the walk but had turned back at the old post office. Two streets left that corner, and there was no sign to show which one led to the river. People who asked at the post office could find the way, but its doors were closed on Sunday. The town office asked a group of volunteers to walk the route in pairs. One person knew the way and followed a few steps behind. The other had never tried it and stopped whenever they were unsure. The pairs noted places where the route was difficult to follow, even if the next street was correct. They found that visitors needed a sign not only at large corners but also just after a turn. At a long crossing, for example, they could not see the river and wanted to know that they were still going the right way. The town put up small signs at four points identified by the walkers. The new signs shortened the walk for most test visitors without changing the route itself. Shop owners had asked for one large sign listing all stores, but the test showed that too much information at a corner was hard to read. The town added a separate shop list to a resting place by the river, where people could take their time. It also kept the station map for visitors who preferred planning before they set off. The office will ask shop owners again after the holiday season, because shorter travel time alone does not show whether the shops gain more visitors. It has learned to judge each sign by the decision it helps a person make.\n\n What did the test reveal about signs just after a turn?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：中等。看不见河时，转弯后指示可确认方向。",
+          "options": {
+            "A": "They were useful only if they listed every shop.",
+            "B": "They always caused visitors to take a different street.",
+            "C": "They had to replace the map at the station.",
+            "D": "They could reassure visitors that they were still on the route."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "事实或条件辨析",
+          "content": "[YY-0139] 《Small signs on a walking route》 A town made a walking route between the railway station and the river. It hoped that people arriving by train would stay for an hour and visit the shops on the way. The first signs were placed at the station and on the river wall. Several visitors later told the town office that they had started the walk but had turned back at the old post office. Two streets left that corner, and there was no sign to show which one led to the river. People who asked at the post office could find the way, but its doors were closed on Sunday. The town office asked a group of volunteers to walk the route in pairs. One person knew the way and followed a few steps behind. The other had never tried it and stopped whenever they were unsure. The pairs noted places where the route was difficult to follow, even if the next street was correct. They found that visitors needed a sign not only at large corners but also just after a turn. At a long crossing, for example, they could not see the river and wanted to know that they were still going the right way. The town put up small signs at four points identified by the walkers. The new signs shortened the walk for most test visitors without changing the route itself. Shop owners had asked for one large sign listing all stores, but the test showed that too much information at a corner was hard to read. The town added a separate shop list to a resting place by the river, where people could take their time. It also kept the station map for visitors who preferred planning before they set off. The office will ask shop owners again after the holiday season, because shorter travel time alone does not show whether the shops gain more visitors. It has learned to judge each sign by the decision it helps a person make.\n\n Why did the town put the shop list at a resting place?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：中等。路口的信息太多难以读完，休息处适合慢看。",
+          "options": {
+            "A": "The list had to be hidden from train passengers.",
+            "B": "All shops had moved to the river wall.",
+            "C": "The signs at four corners already listed every store.",
+            "D": "Visitors there could take time to read extra information."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "主旨与推断",
+          "content": "[YY-0140] 《Small signs on a walking route》 A town made a walking route between the railway station and the river. It hoped that people arriving by train would stay for an hour and visit the shops on the way. The first signs were placed at the station and on the river wall. Several visitors later told the town office that they had started the walk but had turned back at the old post office. Two streets left that corner, and there was no sign to show which one led to the river. People who asked at the post office could find the way, but its doors were closed on Sunday. The town office asked a group of volunteers to walk the route in pairs. One person knew the way and followed a few steps behind. The other had never tried it and stopped whenever they were unsure. The pairs noted places where the route was difficult to follow, even if the next street was correct. They found that visitors needed a sign not only at large corners but also just after a turn. At a long crossing, for example, they could not see the river and wanted to know that they were still going the right way. The town put up small signs at four points identified by the walkers. The new signs shortened the walk for most test visitors without changing the route itself. Shop owners had asked for one large sign listing all stores, but the test showed that too much information at a corner was hard to read. The town added a separate shop list to a resting place by the river, where people could take their time. It also kept the station map for visitors who preferred planning before they set off. The office will ask shop owners again after the holiday season, because shorter travel time alone does not show whether the shops gain more visitors. It has learned to judge each sign by the decision it helps a person make.\n\n What still needed to be checked?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较难。末段强调步行更快还不能证明商铺客流增加。",
+          "options": {
+            "A": "Whether the walking route went to the river at all.",
+            "B": "Whether the signs made the test walkers faster.",
+            "C": "Whether the change brought more visitors to shops.",
+            "D": "Whether the signs could be found at four points."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "直接信息定位",
+          "content": "[YY-0141] 《A window seat for study》 The East Library used to let students sit anywhere on the second floor. During the afternoon, the seats near the windows filled first, even though they were far from the power points. Students said they liked the daylight and the space to read paper books. By evening, the same floor worked differently. Many readers arrived with laptops and wanted to use a power point. A few tried to run long leads across the floor. The librarian worried that other people could trip over them, so she asked staff to move some tables closer to the walls. Moving all the tables would have removed the quiet reading spaces near the windows. The librarian tried a smaller change for two weeks. Six tables by the walls were marked for laptop work, while window tables were kept available for any reader. Chairs were left in the same places. Staff counted free seats at fixed times and asked people who had stood waiting what kind of desk they needed. They also wrote down any long leads they saw. The notes showed that waiting was mostly an evening problem and that people sometimes sat at laptop tables without using a computer because there was no clear sign. The librarian kept the trial arrangement but changed the sign above the wall tables. It now asks people to leave these seats for laptop users after five in the evening, when demand is greater. During the afternoon, all readers may sit there. The library also found a floor plan that shows where power points are and put a copy near the stairs. The number of long leads on the floor went down during the trial. However, the library has no reason to think that fewer people needed power. Instead, the evidence shows that more of them could find a suitable table. The librarian wants to repeat the seat count during examination week, when the floor may be crowded throughout the day. She said that a useful rule must answer a real need at the time that need appears.\n\n Why were long leads a concern?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：容易。首段指出可能绊倒人。",
+          "options": {
+            "A": "People could trip over them.",
+            "B": "They blocked the daylight at the windows.",
+            "C": "They made the paper books hard to read.",
+            "D": "They stopped the floor plan from being printed."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "信息与细节核对",
+          "content": "[YY-0142] 《A window seat for study》 The East Library used to let students sit anywhere on the second floor. During the afternoon, the seats near the windows filled first, even though they were far from the power points. Students said they liked the daylight and the space to read paper books. By evening, the same floor worked differently. Many readers arrived with laptops and wanted to use a power point. A few tried to run long leads across the floor. The librarian worried that other people could trip over them, so she asked staff to move some tables closer to the walls. Moving all the tables would have removed the quiet reading spaces near the windows. The librarian tried a smaller change for two weeks. Six tables by the walls were marked for laptop work, while window tables were kept available for any reader. Chairs were left in the same places. Staff counted free seats at fixed times and asked people who had stood waiting what kind of desk they needed. They also wrote down any long leads they saw. The notes showed that waiting was mostly an evening problem and that people sometimes sat at laptop tables without using a computer because there was no clear sign. The librarian kept the trial arrangement but changed the sign above the wall tables. It now asks people to leave these seats for laptop users after five in the evening, when demand is greater. During the afternoon, all readers may sit there. The library also found a floor plan that shows where power points are and put a copy near the stairs. The number of long leads on the floor went down during the trial. However, the library has no reason to think that fewer people needed power. Instead, the evidence shows that more of them could find a suitable table. The librarian wants to repeat the seat count during examination week, when the floor may be crowded throughout the day. She said that a useful rule must answer a real need at the time that need appears.\n\n What information did staff gather from people waiting?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第二段说明向等待者询问桌位类型。",
+          "options": {
+            "A": "Which library they visited first as children.",
+            "B": "What kind of desk they needed.",
+            "C": "How many books they owned.",
+            "D": "Whether their laptops were new."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "语境推断",
+          "content": "[YY-0143] 《A window seat for study》 The East Library used to let students sit anywhere on the second floor. During the afternoon, the seats near the windows filled first, even though they were far from the power points. Students said they liked the daylight and the space to read paper books. By evening, the same floor worked differently. Many readers arrived with laptops and wanted to use a power point. A few tried to run long leads across the floor. The librarian worried that other people could trip over them, so she asked staff to move some tables closer to the walls. Moving all the tables would have removed the quiet reading spaces near the windows. The librarian tried a smaller change for two weeks. Six tables by the walls were marked for laptop work, while window tables were kept available for any reader. Chairs were left in the same places. Staff counted free seats at fixed times and asked people who had stood waiting what kind of desk they needed. They also wrote down any long leads they saw. The notes showed that waiting was mostly an evening problem and that people sometimes sat at laptop tables without using a computer because there was no clear sign. The librarian kept the trial arrangement but changed the sign above the wall tables. It now asks people to leave these seats for laptop users after five in the evening, when demand is greater. During the afternoon, all readers may sit there. The library also found a floor plan that shows where power points are and put a copy near the stairs. The number of long leads on the floor went down during the trial. However, the library has no reason to think that fewer people needed power. Instead, the evidence shows that more of them could find a suitable table. The librarian wants to repeat the seat count during examination week, when the floor may be crowded throughout the day. She said that a useful rule must answer a real need at the time that need appears.\n\n Who may use the wall tables in the afternoon under the final rule?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：中等。末段明确下午仍向所有读者开放。",
+          "options": {
+            "A": "Only people who cannot sit by a window.",
+            "B": "Any reader.",
+            "C": "Only staff members.",
+            "D": "Only readers using a laptop."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "事实或条件辨析",
+          "content": "[YY-0144] 《A window seat for study》 The East Library used to let students sit anywhere on the second floor. During the afternoon, the seats near the windows filled first, even though they were far from the power points. Students said they liked the daylight and the space to read paper books. By evening, the same floor worked differently. Many readers arrived with laptops and wanted to use a power point. A few tried to run long leads across the floor. The librarian worried that other people could trip over them, so she asked staff to move some tables closer to the walls. Moving all the tables would have removed the quiet reading spaces near the windows. The librarian tried a smaller change for two weeks. Six tables by the walls were marked for laptop work, while window tables were kept available for any reader. Chairs were left in the same places. Staff counted free seats at fixed times and asked people who had stood waiting what kind of desk they needed. They also wrote down any long leads they saw. The notes showed that waiting was mostly an evening problem and that people sometimes sat at laptop tables without using a computer because there was no clear sign. The librarian kept the trial arrangement but changed the sign above the wall tables. It now asks people to leave these seats for laptop users after five in the evening, when demand is greater. During the afternoon, all readers may sit there. The library also found a floor plan that shows where power points are and put a copy near the stairs. The number of long leads on the floor went down during the trial. However, the library has no reason to think that fewer people needed power. Instead, the evidence shows that more of them could find a suitable table. The librarian wants to repeat the seat count during examination week, when the floor may be crowded throughout the day. She said that a useful rule must answer a real need at the time that need appears.\n\n What do the notes support about the trial?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。长电线减少能说明座位更匹配，不能推出用电需求下降。",
+          "options": {
+            "A": "More users found suitable tables without running long leads.",
+            "B": "Every reader chose a seat by the window.",
+            "C": "Moving all tables immediately solved the problem.",
+            "D": "The library had fewer laptop users than in the previous year."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "主旨与推断",
+          "content": "[YY-0145] 《A window seat for study》 The East Library used to let students sit anywhere on the second floor. During the afternoon, the seats near the windows filled first, even though they were far from the power points. Students said they liked the daylight and the space to read paper books. By evening, the same floor worked differently. Many readers arrived with laptops and wanted to use a power point. A few tried to run long leads across the floor. The librarian worried that other people could trip over them, so she asked staff to move some tables closer to the walls. Moving all the tables would have removed the quiet reading spaces near the windows. The librarian tried a smaller change for two weeks. Six tables by the walls were marked for laptop work, while window tables were kept available for any reader. Chairs were left in the same places. Staff counted free seats at fixed times and asked people who had stood waiting what kind of desk they needed. They also wrote down any long leads they saw. The notes showed that waiting was mostly an evening problem and that people sometimes sat at laptop tables without using a computer because there was no clear sign. The librarian kept the trial arrangement but changed the sign above the wall tables. It now asks people to leave these seats for laptop users after five in the evening, when demand is greater. During the afternoon, all readers may sit there. The library also found a floor plan that shows where power points are and put a copy near the stairs. The number of long leads on the floor went down during the trial. However, the library has no reason to think that fewer people needed power. Instead, the evidence shows that more of them could find a suitable table. The librarian wants to repeat the seat count during examination week, when the floor may be crowded throughout the day. She said that a useful rule must answer a real need at the time that need appears.\n\n Why does the librarian want to count seats again during examination week?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：中等。考周全天都可能拥挤，需要再检查规则适用性。",
+          "options": {
+            "A": "The second floor is closed every afternoon.",
+            "B": "Students bring only paper books in that week.",
+            "C": "Power points are turned off in examination week.",
+            "D": "Demand may be high throughout the day then."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "直接信息定位",
+          "content": "[YY-0146] 《An extra practice shift》 A training restaurant asked new workers to spend three days learning to serve lunch. They watched two experienced workers, read a short guide and took a test about safety. Most passed on the first try. However, the manager saw that when real guests arrived, new workers often forgot the order in which tasks should be done. They tried to answer questions, bring water and note changes to a meal at the same time. A worker who had remembered every page of the guide still found it hard to decide which task came first. The manager added one practice shift before the restaurant opened. Two staff members played guests and made ordinary requests at different times. The new workers could stop once to ask what they should do next. After the first round, the manager asked them to name one thing that had worked and one thing that had caused a delay. They then repeated the shift with two changes, such as a guest arriving late or an order being sent back. The safety test stayed in place. The manager said the shift and the test answered different questions about the same job. After a month, experienced workers said that new staff needed fewer reminders during their first real lunch. They did not think that a single practice shift could replace weeks of work. The manager also noticed that a few learners did well in the practice but had trouble when the room was noisier. The next practice will include some ordinary restaurant sounds, with the option to start more quietly for anyone who needs it. The team plans to keep collecting examples of what new workers find hard, instead of adding a fixed list of every problem that might happen. It also changed the written guide to place the most important first steps on one page. Learners can then study details after they have understood the order in which a normal table is served.\n\n What difficulty did the manager notice after the tests?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。首段说真实场景里难以排任务顺序。",
+          "options": {
+            "A": "New staff had lost the addresses of the experienced workers.",
+            "B": "New staff had trouble deciding the order of tasks with real guests.",
+            "C": "Most workers refused to serve lunch after passing.",
+            "D": "The written guide contained no pages about safety."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "信息与细节核对",
+          "content": "[YY-0147] 《An extra practice shift》 A training restaurant asked new workers to spend three days learning to serve lunch. They watched two experienced workers, read a short guide and took a test about safety. Most passed on the first try. However, the manager saw that when real guests arrived, new workers often forgot the order in which tasks should be done. They tried to answer questions, bring water and note changes to a meal at the same time. A worker who had remembered every page of the guide still found it hard to decide which task came first. The manager added one practice shift before the restaurant opened. Two staff members played guests and made ordinary requests at different times. The new workers could stop once to ask what they should do next. After the first round, the manager asked them to name one thing that had worked and one thing that had caused a delay. They then repeated the shift with two changes, such as a guest arriving late or an order being sent back. The safety test stayed in place. The manager said the shift and the test answered different questions about the same job. After a month, experienced workers said that new staff needed fewer reminders during their first real lunch. They did not think that a single practice shift could replace weeks of work. The manager also noticed that a few learners did well in the practice but had trouble when the room was noisier. The next practice will include some ordinary restaurant sounds, with the option to start more quietly for anyone who needs it. The team plans to keep collecting examples of what new workers find hard, instead of adding a fixed list of every problem that might happen. It also changed the written guide to place the most important first steps on one page. Learners can then study details after they have understood the order in which a normal table is served.\n\n What could workers do once during the first practice?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。第二段写到有一次暂停询问下一步的机会。",
+          "options": {
+            "A": "Stop to ask what to do next.",
+            "B": "Read the whole guide aloud.",
+            "C": "Send all the guests home.",
+            "D": "Change places with the manager."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "语境推断",
+          "content": "[YY-0148] 《An extra practice shift》 A training restaurant asked new workers to spend three days learning to serve lunch. They watched two experienced workers, read a short guide and took a test about safety. Most passed on the first try. However, the manager saw that when real guests arrived, new workers often forgot the order in which tasks should be done. They tried to answer questions, bring water and note changes to a meal at the same time. A worker who had remembered every page of the guide still found it hard to decide which task came first. The manager added one practice shift before the restaurant opened. Two staff members played guests and made ordinary requests at different times. The new workers could stop once to ask what they should do next. After the first round, the manager asked them to name one thing that had worked and one thing that had caused a delay. They then repeated the shift with two changes, such as a guest arriving late or an order being sent back. The safety test stayed in place. The manager said the shift and the test answered different questions about the same job. After a month, experienced workers said that new staff needed fewer reminders during their first real lunch. They did not think that a single practice shift could replace weeks of work. The manager also noticed that a few learners did well in the practice but had trouble when the room was noisier. The next practice will include some ordinary restaurant sounds, with the option to start more quietly for anyone who needs it. The team plans to keep collecting examples of what new workers find hard, instead of adding a fixed list of every problem that might happen. It also changed the written guide to place the most important first steps on one page. Learners can then study details after they have understood the order in which a normal table is served.\n\n Why was the safety test kept?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。两种验收关注不同能力。",
+          "options": {
+            "A": "It was required to find out which drinks guests preferred.",
+            "B": "A person who passed it could leave before practice.",
+            "C": "It checked a different part of being ready for the job.",
+            "D": "The practice shift replaced every other form of training."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "事实或条件辨析",
+          "content": "[YY-0149] 《An extra practice shift》 A training restaurant asked new workers to spend three days learning to serve lunch. They watched two experienced workers, read a short guide and took a test about safety. Most passed on the first try. However, the manager saw that when real guests arrived, new workers often forgot the order in which tasks should be done. They tried to answer questions, bring water and note changes to a meal at the same time. A worker who had remembered every page of the guide still found it hard to decide which task came first. The manager added one practice shift before the restaurant opened. Two staff members played guests and made ordinary requests at different times. The new workers could stop once to ask what they should do next. After the first round, the manager asked them to name one thing that had worked and one thing that had caused a delay. They then repeated the shift with two changes, such as a guest arriving late or an order being sent back. The safety test stayed in place. The manager said the shift and the test answered different questions about the same job. After a month, experienced workers said that new staff needed fewer reminders during their first real lunch. They did not think that a single practice shift could replace weeks of work. The manager also noticed that a few learners did well in the practice but had trouble when the room was noisier. The next practice will include some ordinary restaurant sounds, with the option to start more quietly for anyone who needs it. The team plans to keep collecting examples of what new workers find hard, instead of adding a fixed list of every problem that might happen. It also changed the written guide to place the most important first steps on one page. Learners can then study details after they have understood the order in which a normal table is served.\n\n What change is planned for the next practice?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：中等。末段明确计划增加常见声响并保留较安静选项。",
+          "options": {
+            "A": "Include normal restaurant sounds with a quieter starting option.",
+            "B": "Give every learner the same fixed set of mistakes.",
+            "C": "Ban questions during the first round.",
+            "D": "Move the whole shift to an outdoor garden."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "主旨与推断",
+          "content": "[YY-0150] 《An extra practice shift》 A training restaurant asked new workers to spend three days learning to serve lunch. They watched two experienced workers, read a short guide and took a test about safety. Most passed on the first try. However, the manager saw that when real guests arrived, new workers often forgot the order in which tasks should be done. They tried to answer questions, bring water and note changes to a meal at the same time. A worker who had remembered every page of the guide still found it hard to decide which task came first. The manager added one practice shift before the restaurant opened. Two staff members played guests and made ordinary requests at different times. The new workers could stop once to ask what they should do next. After the first round, the manager asked them to name one thing that had worked and one thing that had caused a delay. They then repeated the shift with two changes, such as a guest arriving late or an order being sent back. The safety test stayed in place. The manager said the shift and the test answered different questions about the same job. After a month, experienced workers said that new staff needed fewer reminders during their first real lunch. They did not think that a single practice shift could replace weeks of work. The manager also noticed that a few learners did well in the practice but had trouble when the room was noisier. The next practice will include some ordinary restaurant sounds, with the option to start more quietly for anyone who needs it. The team plans to keep collecting examples of what new workers find hard, instead of adding a fixed list of every problem that might happen. It also changed the written guide to place the most important first steps on one page. Learners can then study details after they have understood the order in which a normal table is served.\n\n What is the best title for the passage?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较难。文章主线是通过模拟班次练习真实任务的顺序。",
+          "options": {
+            "A": "Practising the work before the first real lunch",
+            "B": "Writing a meal guide for every customer",
+            "C": "How to invite more guests to a new restaurant",
+            "D": "A safety test that replaces all training"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "直接信息定位",
+          "content": "[YY-0151] 《Rain at the school fair》 A school usually held its spring fair in a field behind the gym. The plan put the food tables near the entrance and games farther away. One year, rain was forecast on the morning of the fair, so the organizers decided to move inside. They had kept a list of indoor rooms for this purpose, but the rooms were smaller than the field. A long line at a single door could keep many families from reaching a room. One teacher suggested placing all of the food in the gym. Another teacher pointed out that this would put almost every visitor in the same place at lunch. The organizers kept the games in the gym and put food in two large classrooms near opposite ends of the hall. Each family received a small card showing all three rooms and the times when food would be available. There was no charge to visit a room, but hot food had to stay where it could be kept safely. To learn whether the new arrangement worked, two older students stood at different points in the hall and counted people passing for five minutes at a time. They also looked for places where one group stopped another from walking. The count showed heavy traffic as soon as the fair opened, since many families entered together. Later the two food rooms were both busy, but neither line lasted as long as the organizers had feared. One sign had been too low to see over people's heads, so students moved it higher. At the end of the day, teachers asked families what they had missed. Some had not found a short music show because its time was printed only on a notice inside the gym. The school kept the indoor food plan for another year but decided to put the time of any short event on the card. The organizers concluded that an indoor plan needed separate arrangements for food safety, movement and sharing information.\n\n What made the school use its indoor plan?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。首段明确是因为预报下雨。",
+          "options": {
+            "A": "Most families asked the school to cancel all games.",
+            "B": "The field had been sold to a different school.",
+            "C": "Rain was expected on the day of the fair.",
+            "D": "Two classrooms were closed for repairs."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "信息与细节核对",
+          "content": "[YY-0152] 《Rain at the school fair》 A school usually held its spring fair in a field behind the gym. The plan put the food tables near the entrance and games farther away. One year, rain was forecast on the morning of the fair, so the organizers decided to move inside. They had kept a list of indoor rooms for this purpose, but the rooms were smaller than the field. A long line at a single door could keep many families from reaching a room. One teacher suggested placing all of the food in the gym. Another teacher pointed out that this would put almost every visitor in the same place at lunch. The organizers kept the games in the gym and put food in two large classrooms near opposite ends of the hall. Each family received a small card showing all three rooms and the times when food would be available. There was no charge to visit a room, but hot food had to stay where it could be kept safely. To learn whether the new arrangement worked, two older students stood at different points in the hall and counted people passing for five minutes at a time. They also looked for places where one group stopped another from walking. The count showed heavy traffic as soon as the fair opened, since many families entered together. Later the two food rooms were both busy, but neither line lasted as long as the organizers had feared. One sign had been too low to see over people's heads, so students moved it higher. At the end of the day, teachers asked families what they had missed. Some had not found a short music show because its time was printed only on a notice inside the gym. The school kept the indoor food plan for another year but decided to put the time of any short event on the card. The organizers concluded that an indoor plan needed separate arrangements for food safety, movement and sharing information.\n\n Why was putting all the food in the gym rejected?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。顾虑是午餐客流集中。",
+          "options": {
+            "A": "No family could see the gym from the field.",
+            "B": "The gym had no rooms for people to leave coats.",
+            "C": "It could draw almost everyone to one place at lunch.",
+            "D": "All food was prepared before the fair opened."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "语境推断",
+          "content": "[YY-0153] 《Rain at the school fair》 A school usually held its spring fair in a field behind the gym. The plan put the food tables near the entrance and games farther away. One year, rain was forecast on the morning of the fair, so the organizers decided to move inside. They had kept a list of indoor rooms for this purpose, but the rooms were smaller than the field. A long line at a single door could keep many families from reaching a room. One teacher suggested placing all of the food in the gym. Another teacher pointed out that this would put almost every visitor in the same place at lunch. The organizers kept the games in the gym and put food in two large classrooms near opposite ends of the hall. Each family received a small card showing all three rooms and the times when food would be available. There was no charge to visit a room, but hot food had to stay where it could be kept safely. To learn whether the new arrangement worked, two older students stood at different points in the hall and counted people passing for five minutes at a time. They also looked for places where one group stopped another from walking. The count showed heavy traffic as soon as the fair opened, since many families entered together. Later the two food rooms were both busy, but neither line lasted as long as the organizers had feared. One sign had been too low to see over people's heads, so students moved it higher. At the end of the day, teachers asked families what they had missed. Some had not found a short music show because its time was printed only on a notice inside the gym. The school kept the indoor food plan for another year but decided to put the time of any short event on the card. The organizers concluded that an indoor plan needed separate arrangements for food safety, movement and sharing information.\n\n What did the older students do?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：中等。第二段写了计数并观察通行冲突。",
+          "options": {
+            "A": "Sold tickets for each room near the entrance.",
+            "B": "Counted traffic and watched for places where people blocked each other.",
+            "C": "Moved every food table outside after lunch.",
+            "D": "Inspected all hot food with the teachers."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "事实或条件辨析",
+          "content": "[YY-0154] 《Rain at the school fair》 A school usually held its spring fair in a field behind the gym. The plan put the food tables near the entrance and games farther away. One year, rain was forecast on the morning of the fair, so the organizers decided to move inside. They had kept a list of indoor rooms for this purpose, but the rooms were smaller than the field. A long line at a single door could keep many families from reaching a room. One teacher suggested placing all of the food in the gym. Another teacher pointed out that this would put almost every visitor in the same place at lunch. The organizers kept the games in the gym and put food in two large classrooms near opposite ends of the hall. Each family received a small card showing all three rooms and the times when food would be available. There was no charge to visit a room, but hot food had to stay where it could be kept safely. To learn whether the new arrangement worked, two older students stood at different points in the hall and counted people passing for five minutes at a time. They also looked for places where one group stopped another from walking. The count showed heavy traffic as soon as the fair opened, since many families entered together. Later the two food rooms were both busy, but neither line lasted as long as the organizers had feared. One sign had been too low to see over people's heads, so students moved it higher. At the end of the day, teachers asked families what they had missed. Some had not found a short music show because its time was printed only on a notice inside the gym. The school kept the indoor food plan for another year but decided to put the time of any short event on the card. The organizers concluded that an indoor plan needed separate arrangements for food safety, movement and sharing information.\n\n Why did some families miss the music show?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：中等。末段指出活动时间没有印上家庭卡。",
+          "options": {
+            "A": "The time was only posted inside the gym.",
+            "B": "The show did not take place because of rain.",
+            "C": "The room was locked before all families could arrive.",
+            "D": "The food rooms arranged a second show at the same time."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "主旨与推断",
+          "content": "[YY-0155] 《Rain at the school fair》 A school usually held its spring fair in a field behind the gym. The plan put the food tables near the entrance and games farther away. One year, rain was forecast on the morning of the fair, so the organizers decided to move inside. They had kept a list of indoor rooms for this purpose, but the rooms were smaller than the field. A long line at a single door could keep many families from reaching a room. One teacher suggested placing all of the food in the gym. Another teacher pointed out that this would put almost every visitor in the same place at lunch. The organizers kept the games in the gym and put food in two large classrooms near opposite ends of the hall. Each family received a small card showing all three rooms and the times when food would be available. There was no charge to visit a room, but hot food had to stay where it could be kept safely. To learn whether the new arrangement worked, two older students stood at different points in the hall and counted people passing for five minutes at a time. They also looked for places where one group stopped another from walking. The count showed heavy traffic as soon as the fair opened, since many families entered together. Later the two food rooms were both busy, but neither line lasted as long as the organizers had feared. One sign had been too low to see over people's heads, so students moved it higher. At the end of the day, teachers asked families what they had missed. Some had not found a short music show because its time was printed only on a notice inside the gym. The school kept the indoor food plan for another year but decided to put the time of any short event on the card. The organizers concluded that an indoor plan needed separate arrangements for food safety, movement and sharing information.\n\n What would be added to the family card next time?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较难。末段有明确改进措施。",
+          "options": {
+            "A": "The times of short events.",
+            "B": "A list of teachers who cooked the food.",
+            "C": "Directions to the outdoor field only.",
+            "D": "The cost of running each food room."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "直接信息定位",
+          "content": "[YY-0156] 《A late bus and a shared plan》 A group of evening students relied on a bus that left ten minutes after their last class. For most of the term the time was enough, but when the college building moved its main exit, several students began missing the bus. They could still reach home later, yet the next ride was fifty minutes away. At first, some asked their teacher to finish every class earlier. The teacher explained that the class already had little time for group work, and a permanent early finish would affect students who did not use the bus. A student suggested writing down how long the walk took on different days. The group found that the usual route took seven minutes. On two days a side gate was locked, and going around the building added six more. The students shared the record with a college worker, who found that the gate closed early while a delivery was being moved. The worker agreed to put up a short notice whenever the gate needed to close. The college also drew a second route on a small map near the classrooms. It used a different crossing and took only eight minutes. The students did not ask the bus company to wait every day. They tried the map for a week and found that most people could reach the bus even when the gate was shut. The teacher kept the class end time but put an optional question period after it for students who had time to stay. Two people still had trouble when the classroom was changed to another floor. The college agreed to include evening bus information in messages about room changes. The group now plans to send a short report to new students before the next term. It will explain which route normally works and how to check for changes instead of promising that a bus will always be easy to catch. The project showed that accurate information about a small delay could help different parts of the college agree on a solution.\n\n What prompted students to begin missing the bus?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。首段将主出口变化与错过巴士联系起来。",
+          "options": {
+            "A": "The class began taking breaks at a railway station.",
+            "B": "All evening students moved to another town.",
+            "C": "The college changed the building’s main exit.",
+            "D": "The company cancelled the last ride home."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "信息与细节核对",
+          "content": "[YY-0157] 《A late bus and a shared plan》 A group of evening students relied on a bus that left ten minutes after their last class. For most of the term the time was enough, but when the college building moved its main exit, several students began missing the bus. They could still reach home later, yet the next ride was fifty minutes away. At first, some asked their teacher to finish every class earlier. The teacher explained that the class already had little time for group work, and a permanent early finish would affect students who did not use the bus. A student suggested writing down how long the walk took on different days. The group found that the usual route took seven minutes. On two days a side gate was locked, and going around the building added six more. The students shared the record with a college worker, who found that the gate closed early while a delivery was being moved. The worker agreed to put up a short notice whenever the gate needed to close. The college also drew a second route on a small map near the classrooms. It used a different crossing and took only eight minutes. The students did not ask the bus company to wait every day. They tried the map for a week and found that most people could reach the bus even when the gate was shut. The teacher kept the class end time but put an optional question period after it for students who had time to stay. Two people still had trouble when the classroom was changed to another floor. The college agreed to include evening bus information in messages about room changes. The group now plans to send a short report to new students before the next term. It will explain which route normally works and how to check for changes instead of promising that a bus will always be easy to catch. The project showed that accurate information about a small delay could help different parts of the college agree on a solution.\n\n Why was an earlier end for every class a concern?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。教师提到本来就缺少小组活动时间。",
+          "options": {
+            "A": "Most students wanted a second bus fifty minutes later.",
+            "B": "The bus company required classes to last longer.",
+            "C": "It would cut into limited group work time.",
+            "D": "The teacher had planned to change the building exit."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "语境推断",
+          "content": "[YY-0158] 《A late bus and a shared plan》 A group of evening students relied on a bus that left ten minutes after their last class. For most of the term the time was enough, but when the college building moved its main exit, several students began missing the bus. They could still reach home later, yet the next ride was fifty minutes away. At first, some asked their teacher to finish every class earlier. The teacher explained that the class already had little time for group work, and a permanent early finish would affect students who did not use the bus. A student suggested writing down how long the walk took on different days. The group found that the usual route took seven minutes. On two days a side gate was locked, and going around the building added six more. The students shared the record with a college worker, who found that the gate closed early while a delivery was being moved. The worker agreed to put up a short notice whenever the gate needed to close. The college also drew a second route on a small map near the classrooms. It used a different crossing and took only eight minutes. The students did not ask the bus company to wait every day. They tried the map for a week and found that most people could reach the bus even when the gate was shut. The teacher kept the class end time but put an optional question period after it for students who had time to stay. Two people still had trouble when the classroom was changed to another floor. The college agreed to include evening bus information in messages about room changes. The group now plans to send a short report to new students before the next term. It will explain which route normally works and how to check for changes instead of promising that a bus will always be easy to catch. The project showed that accurate information about a small delay could help different parts of the college agree on a solution.\n\n When was the side gate closed early?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：中等。第二段明确给出锁门的原因和场景。",
+          "options": {
+            "A": "Only on holidays when no bus ran.",
+            "B": "During every evening class.",
+            "C": "Whenever the teachers needed a longer question period.",
+            "D": "While a delivery was being moved."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "事实或条件辨析",
+          "content": "[YY-0159] 《A late bus and a shared plan》 A group of evening students relied on a bus that left ten minutes after their last class. For most of the term the time was enough, but when the college building moved its main exit, several students began missing the bus. They could still reach home later, yet the next ride was fifty minutes away. At first, some asked their teacher to finish every class earlier. The teacher explained that the class already had little time for group work, and a permanent early finish would affect students who did not use the bus. A student suggested writing down how long the walk took on different days. The group found that the usual route took seven minutes. On two days a side gate was locked, and going around the building added six more. The students shared the record with a college worker, who found that the gate closed early while a delivery was being moved. The worker agreed to put up a short notice whenever the gate needed to close. The college also drew a second route on a small map near the classrooms. It used a different crossing and took only eight minutes. The students did not ask the bus company to wait every day. They tried the map for a week and found that most people could reach the bus even when the gate was shut. The teacher kept the class end time but put an optional question period after it for students who had time to stay. Two people still had trouble when the classroom was changed to another floor. The college agreed to include evening bus information in messages about room changes. The group now plans to send a short report to new students before the next term. It will explain which route normally works and how to check for changes instead of promising that a bus will always be easy to catch. The project showed that accurate information about a small delay could help different parts of the college agree on a solution.\n\n Which statement describes the result of trying the second route?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：中等。用备用路线后，多数人在关门时也能赶上。",
+          "options": {
+            "A": "Most students still caught the bus when the side gate was closed.",
+            "B": "The students no longer needed information about room changes.",
+            "C": "The bus began leaving from a different station.",
+            "D": "The college shortened every class by six minutes."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "主旨与推断",
+          "content": "[YY-0160] 《A late bus and a shared plan》 A group of evening students relied on a bus that left ten minutes after their last class. For most of the term the time was enough, but when the college building moved its main exit, several students began missing the bus. They could still reach home later, yet the next ride was fifty minutes away. At first, some asked their teacher to finish every class earlier. The teacher explained that the class already had little time for group work, and a permanent early finish would affect students who did not use the bus. A student suggested writing down how long the walk took on different days. The group found that the usual route took seven minutes. On two days a side gate was locked, and going around the building added six more. The students shared the record with a college worker, who found that the gate closed early while a delivery was being moved. The worker agreed to put up a short notice whenever the gate needed to close. The college also drew a second route on a small map near the classrooms. It used a different crossing and took only eight minutes. The students did not ask the bus company to wait every day. They tried the map for a week and found that most people could reach the bus even when the gate was shut. The teacher kept the class end time but put an optional question period after it for students who had time to stay. Two people still had trouble when the classroom was changed to another floor. The college agreed to include evening bus information in messages about room changes. The group now plans to send a short report to new students before the next term. It will explain which route normally works and how to check for changes instead of promising that a bus will always be easy to catch. The project showed that accurate information about a small delay could help different parts of the college agree on a solution.\n\n What principle does the project illustrate?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较难。文章以测量找到延误来源，并兼顾教学和出行。",
+          "options": {
+            "A": "The only useful solution is always to change the class timetable.",
+            "B": "The longest available route is generally the safest solution.",
+            "C": "Measuring a delay can guide a change that meets several needs.",
+            "D": "A bus schedule should be ignored if it causes problems."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词性与语篇搭配",
+          "content": "[YY-0161] 《G · Keeping a record》 Word bank: details / notice / improve / carefully / received / built. Use each word at most once. Our team asked visitors to leave a short note after each event. We [1] thirty notes in the first month. Before making a plan, we read them [2]. Small [3], such as a door that was hard to open, often appeared in more than one note. The team hopes to [4] its next event by dealing with those problems first. It will put a [5] near the door to explain the changes.\n\nChoose the best word for [1].",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：容易。received thirty notes 意为收到三十条反馈。",
+          "options": {
+            "A": "improve",
+            "B": "built",
+            "C": "notice",
+            "D": "received"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词性与语篇搭配",
+          "content": "[YY-0162] 《G · Keeping a record》 Word bank: details / notice / improve / carefully / received / built. Use each word at most once. Our team asked visitors to leave a short note after each event. We [1] thirty notes in the first month. Before making a plan, we read them [2]. Small [3], such as a door that was hard to open, often appeared in more than one note. The team hopes to [4] its next event by dealing with those problems first. It will put a [5] near the door to explain the changes.\n\nChoose the best word for [2].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：较易。carefully 修饰 read。",
+          "options": {
+            "A": "carefully",
+            "B": "details",
+            "C": "notice",
+            "D": "received"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词性与语篇搭配",
+          "content": "[YY-0163] 《G · Keeping a record》 Word bank: details / notice / improve / carefully / received / built. Use each word at most once. Our team asked visitors to leave a short note after each event. We [1] thirty notes in the first month. Before making a plan, we read them [2]. Small [3], such as a door that was hard to open, often appeared in more than one note. The team hopes to [4] its next event by dealing with those problems first. It will put a [5] near the door to explain the changes.\n\nChoose the best word for [3].",
+          "answer": "C",
+          "analysis": "题型：选词填空。难度：容易。举关门困难为小细节，前后语义一致。",
+          "options": {
+            "A": "built",
+            "B": "notice",
+            "C": "details",
+            "D": "carefully"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词性与语篇搭配",
+          "content": "[YY-0164] 《G · Keeping a record》 Word bank: details / notice / improve / carefully / received / built. Use each word at most once. Our team asked visitors to leave a short note after each event. We [1] thirty notes in the first month. Before making a plan, we read them [2]. Small [3], such as a door that was hard to open, often appeared in more than one note. The team hopes to [4] its next event by dealing with those problems first. It will put a [5] near the door to explain the changes.\n\nChoose the best word for [4].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：较易。hope to 后接原形；处理问题有助于改进活动。",
+          "options": {
+            "A": "improve",
+            "B": "received",
+            "C": "carefully",
+            "D": "built"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词性与语篇搭配",
+          "content": "[YY-0165] 《G · Keeping a record》 Word bank: details / notice / improve / carefully / received / built. Use each word at most once. Our team asked visitors to leave a short note after each event. We [1] thirty notes in the first month. Before making a plan, we read them [2]. Small [3], such as a door that was hard to open, often appeared in more than one note. The team hopes to [4] its next event by dealing with those problems first. It will put a [5] near the door to explain the changes.\n\nChoose the best word for [5].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：容易。a notice 对应放在门旁说明变动的告示。",
+          "options": {
+            "A": "notice",
+            "B": "received",
+            "C": "details",
+            "D": "improve"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "段落衔接与逻辑",
+          "content": "[YY-0166] 《G · Small steps after practice》 After a practice session, choose one result to review. [1] Next, explain why that result matters. [2] Select one small change to try in the next session. [3] During that session, record the same kind of result again. [4] Finally, share what you found with the group. [5]\n\nChoose the best sentence for [1].",
+          "answer": "D",
+          "analysis": "题型：选句填空。难度：较易。顺承选择一个结果后先记录。",
+          "options": {
+            "A": "Buy a different chair for the next meeting.",
+            "B": "Choose a new group name before you go home.",
+            "C": "Wait by the gate until the school closes.",
+            "D": "Write the result down before you forget it."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "段落衔接与逻辑",
+          "content": "[YY-0167] 《G · Small steps after practice》 After a practice session, choose one result to review. [1] Next, explain why that result matters. [2] Select one small change to try in the next session. [3] During that session, record the same kind of result again. [4] Finally, share what you found with the group. [5]\n\nChoose the best sentence for [2].",
+          "answer": "A",
+          "analysis": "题型：选句填空。难度：中等。it 指所选结果，用它定位具体困难。",
+          "options": {
+            "A": "It might show which step caused the longest delay.",
+            "B": "Do not compare any results from practice.",
+            "C": "The winter break begins on Monday.",
+            "D": "A long walk can make your shoes dirty."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "段落衔接与逻辑",
+          "content": "[YY-0168] 《G · Small steps after practice》 After a practice session, choose one result to review. [1] Next, explain why that result matters. [2] Select one small change to try in the next session. [3] During that session, record the same kind of result again. [4] Finally, share what you found with the group. [5]\n\nChoose the best sentence for [3].",
+          "answer": "A",
+          "analysis": "题型：选句填空。难度：中等。解释下一次只改一处的理由。",
+          "options": {
+            "A": "If you change several things at once, it is harder to tell what helped.",
+            "B": "Do not write down the size of the room.",
+            "C": "The street lights were turned off at noon.",
+            "D": "Half the class chose a new textbook."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "段落衔接与逻辑",
+          "content": "[YY-0169] 《G · Small steps after practice》 After a practice session, choose one result to review. [1] Next, explain why that result matters. [2] Select one small change to try in the next session. [3] During that session, record the same kind of result again. [4] Finally, share what you found with the group. [5]\n\nChoose the best sentence for [4].",
+          "answer": "A",
+          "analysis": "题型：选句填空。难度：中等。用相同方式记录以支持前后比较。",
+          "options": {
+            "A": "Then you can compare it fairly with the earlier record.",
+            "B": "Tell the manager that the old door is too short.",
+            "C": "Collect a different kind of information every minute.",
+            "D": "Put the finished record somewhere you cannot find it."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "段落衔接与逻辑",
+          "content": "[YY-0170] 《G · Small steps after practice》 After a practice session, choose one result to review. [1] Next, explain why that result matters. [2] Select one small change to try in the next session. [3] During that session, record the same kind of result again. [4] Finally, share what you found with the group. [5]\n\nChoose the best sentence for [5].",
+          "answer": "C",
+          "analysis": "题型：选句填空。难度：较难。把结果分享给小组，帮助他人决定可以尝试的做法。",
+          "options": {
+            "A": "Set off before the bus arrives at the station.",
+            "B": "A large group always has enough chairs.",
+            "C": "Your example can help others decide what to try.",
+            "D": "Leave the room and turn the lights off at once."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0171] 《C · A different meeting point》 Our class was going to visit an old factory. The notice told us to meet at the front gate, but a worker said that the gate was [1] for repair. A teacher asked everyone to come to the side door [2]. One student had not seen the message and was still waiting at the [3] gate. We called him, gave him directions and [4] until he arrived. Afterward we agreed to check that everyone had [5] important changes.\n\nChoose the best word for [1].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：容易。for repair 说明关闭维修。",
+          "options": {
+            "A": "filled",
+            "B": "printed",
+            "C": "closed",
+            "D": "borrowed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0172] 《C · A different meeting point》 Our class was going to visit an old factory. The notice told us to meet at the front gate, but a worker said that the gate was [1] for repair. A teacher asked everyone to come to the side door [2]. One student had not seen the message and was still waiting at the [3] gate. We called him, gave him directions and [4] until he arrived. Afterward we agreed to check that everyone had [5] important changes.\n\nChoose the best word for [2].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：容易。改去侧门，用 instead。",
+          "options": {
+            "A": "yet",
+            "B": "once",
+            "C": "instead",
+            "D": "ago"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0173] 《C · A different meeting point》 Our class was going to visit an old factory. The notice told us to meet at the front gate, but a worker said that the gate was [1] for repair. A teacher asked everyone to come to the side door [2]. One student had not seen the message and was still waiting at the [3] gate. We called him, gave him directions and [4] until he arrived. Afterward we agreed to check that everyone had [5] important changes.\n\nChoose the best word for [3].",
+          "answer": "C",
+          "analysis": "题型：完形填空。难度：较易。学生未见变更，仍按原告示在正门。",
+          "options": {
+            "A": "second classroom",
+            "B": "side",
+            "C": "front",
+            "D": "newly built side"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0174] 《C · A different meeting point》 Our class was going to visit an old factory. The notice told us to meet at the front gate, but a worker said that the gate was [1] for repair. A teacher asked everyone to come to the side door [2]. One student had not seen the message and was still waiting at the [3] gate. We called him, gave him directions and [4] until he arrived. Afterward we agreed to check that everyone had [5] important changes.\n\nChoose the best word for [4].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：较易。until he arrived 提示在原地等待。",
+          "options": {
+            "A": "ran away",
+            "B": "forgot",
+            "C": "stopped calling forever",
+            "D": "waited"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0175] 《C · A different meeting point》 Our class was going to visit an old factory. The notice told us to meet at the front gate, but a worker said that the gate was [1] for repair. A teacher asked everyone to come to the side door [2]. One student had not seen the message and was still waiting at the [3] gate. We called him, gave him directions and [4] until he arrived. Afterward we agreed to check that everyone had [5] important changes.\n\nChoose the best word for [5].",
+          "answer": "A",
+          "analysis": "题型：完形填空。难度：容易。确认所有人收到重要变更消息。",
+          "options": {
+            "A": "received",
+            "B": "traded",
+            "C": "invented",
+            "D": "broken"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0176] 《C · Keeping a new habit》 Anna decided to read a page in English every night. At first she chose a long book and often [1] before finishing a page. A friend told her to try something [2]. She borrowed a set of short stories and started with the easiest one. For a week, she wrote a short [3] of each page in her own words. With extra time on each page, her notes showed that she understood more when she read [4]. She now chooses a slightly harder story only [5] she can follow the current one.\n\nChoose the best word for [1].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：容易。before finishing 表明中途停止。",
+          "options": {
+            "A": "read twice",
+            "B": "stopped",
+            "C": "completed the book",
+            "D": "laughed loudly"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0177] 《C · Keeping a new habit》 Anna decided to read a page in English every night. At first she chose a long book and often [1] before finishing a page. A friend told her to try something [2]. She borrowed a set of short stories and started with the easiest one. For a week, she wrote a short [3] of each page in her own words. With extra time on each page, her notes showed that she understood more when she read [4]. She now chooses a slightly harder story only [5] she can follow the current one.\n\nChoose the best word for [2].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：较易。次句换成短篇故事，说明建议缩短材料。",
+          "options": {
+            "A": "more expensive",
+            "B": "shorter",
+            "C": "heavier to carry",
+            "D": "very late"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0178] 《C · Keeping a new habit》 Anna decided to read a page in English every night. At first she chose a long book and often [1] before finishing a page. A friend told her to try something [2]. She borrowed a set of short stories and started with the easiest one. For a week, she wrote a short [3] of each page in her own words. With extra time on each page, her notes showed that she understood more when she read [4]. She now chooses a slightly harder story only [5] she can follow the current one.\n\nChoose the best word for [3].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：中等。用自己的话写简要内容是 summary。",
+          "options": {
+            "A": "ticket",
+            "B": "summary",
+            "C": "question mark",
+            "D": "stamp"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0179] 《C · Keeping a new habit》 Anna decided to read a page in English every night. At first she chose a long book and often [1] before finishing a page. A friend told her to try something [2]. She borrowed a set of short stories and started with the easiest one. For a week, she wrote a short [3] of each page in her own words. With extra time on each page, her notes showed that she understood more when she read [4]. She now chooses a slightly harder story only [5] she can follow the current one.\n\nChoose the best word for [4].",
+          "answer": "B",
+          "analysis": "题型：完形填空。难度：中等。题首困难是读不完或理解不了，slowly 符合聚焦阅读速度的语境。",
+          "options": {
+            "A": "outdoors",
+            "B": "slowly",
+            "C": "aloud to a large crowd",
+            "D": "upstairs"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "词汇与上下文",
+          "content": "[YY-0180] 《C · Keeping a new habit》 Anna decided to read a page in English every night. At first she chose a long book and often [1] before finishing a page. A friend told her to try something [2]. She borrowed a set of short stories and started with the easiest one. For a week, she wrote a short [3] of each page in her own words. With extra time on each page, her notes showed that she understood more when she read [4]. She now chooses a slightly harder story only [5] she can follow the current one.\n\nChoose the best word for [5].",
+          "answer": "D",
+          "analysis": "题型：完形填空。难度：中等。用 when 引导时间条件。",
+          "options": {
+            "A": "which",
+            "B": "who",
+            "C": "what",
+            "D": "when"
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "短文词法与句法",
+          "content": "[YY-0181] 《A bus journey》 [1] Does this bus goes to the park? [2] The driver said us to wait near the blue sign. [3] There was three large bags beside the seat. [4] We found the walk much easiest than expected.\n\nRewrite sentence [1] correctly.",
+          "answer": "Does this bus go to the park?",
+          "analysis": "题型：短文改错。难度：容易。does 后的实义动词用原形。\n评分点：定位要改之处1分。改正后意思与语法正确1分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 2,
+          "category": "短文词法与句法",
+          "content": "[YY-0182] 《A bus journey》 [1] Does this bus goes to the park? [2] The driver said us to wait near the blue sign. [3] There was three large bags beside the seat. [4] We found the walk much easiest than expected.\n\nReplace said with a verb that correctly takes the pattern “someone to do” in sentence [2].",
+          "answer": "The driver told us to wait near the blue sign.",
+          "analysis": "题型：短文改错。难度：中等。tell sb. to do sth. 表示告诉人做某事；asked 亦可。\n评分点：定位要改之处1分。改正后意思与语法正确1分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "短文词法与句法",
+          "content": "[YY-0183] 《A bus journey》 [1] Does this bus goes to the park? [2] The driver said us to wait near the blue sign. [3] There was three large bags beside the seat. [4] We found the walk much easiest than expected.\n\nRewrite sentence [3] correctly.",
+          "answer": "There were three large bags beside the seat.",
+          "analysis": "题型：短文改错。难度：容易。在该句中 nearest noun phrase 为复数。\n评分点：定位要改之处1分。改正后意思与语法正确1分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "短文词法与句法",
+          "content": "[YY-0184] 《A bus journey》 [1] Does this bus goes to the park? [2] The driver said us to wait near the blue sign. [3] There was three large bags beside the seat. [4] We found the walk much easiest than expected.\n\nRewrite sentence [4] correctly.",
+          "answer": "We found the walk much easier than expected.",
+          "analysis": "题型：短文改错。难度：容易。than 提示比较级，much 可修饰比较级。\n评分点：定位要改之处1分。改正后意思与语法正确1分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "短文词法与句法",
+          "content": "[YY-0185] 《Before a sale》 [1] If the shop will open early, we will go before class. [2] The notice, that is on the wall, gives the time. [3] Maria suggested to check the price online first. [4] We have not saw the new list yet.\n\nRewrite sentence [1] correctly.",
+          "answer": "If the shop opens early, we will go before class.",
+          "analysis": "题型：短文改错。难度：容易。真实条件句从句用一般现在时。\n评分点：定位要改之处1分。改正后意思与语法正确1分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "短文词法与句法",
+          "content": "[YY-0186] 《Before a sale》 [1] If the shop will open early, we will go before class. [2] The notice, that is on the wall, gives the time. [3] Maria suggested to check the price online first. [4] We have not saw the new list yet.\n\nRewrite sentence [2] correctly.",
+          "answer": "The notice, which is on the wall, gives the time.",
+          "analysis": "题型：短文改错。难度：较易。非限制性定语从句指物，用 which。\n评分点：定位要改之处1分。改正后意思与语法正确1分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "短文词法与句法",
+          "content": "[YY-0187] 《Before a sale》 [1] If the shop will open early, we will go before class. [2] The notice, that is on the wall, gives the time. [3] Maria suggested to check the price online first. [4] We have not saw the new list yet.\n\nRewrite sentence [3] correctly.",
+          "answer": "Maria suggested checking the price online first.",
+          "analysis": "题型：短文改错。难度：较易。suggest 后可接动名词。\n评分点：定位要改之处1分。改正后意思与语法正确1分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 2,
+          "category": "短文词法与句法",
+          "content": "[YY-0188] 《Before a sale》 [1] If the shop will open early, we will go before class. [2] The notice, that is on the wall, gives the time. [3] Maria suggested to check the price online first. [4] We have not saw the new list yet.\n\nRewrite sentence [4] correctly.",
+          "answer": "We have not seen the new list yet.",
+          "analysis": "题型：短文改错。难度：中等。现在完成时用过去分词 seen。\n评分点：定位要改之处1分。改正后意思与语法正确1分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "英汉信息与句法转换",
+          "content": "[YY-0189] Translate into Chinese: The notice was removed because the visit had been moved to another day.",
+          "answer": "由于参观改到另一天举行，那份通知被撤下了。",
+          "analysis": "题型：英译汉。难度：容易。两个被动动作先后发生，because 给出撤通知的原因。\n评分点：核心信息准确1分。句法、时态与表达通顺1分。等义译法可得分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "英汉信息与句法转换",
+          "content": "[YY-0190] Translate into Chinese: I would have answered sooner if I had seen your message before lunch.",
+          "answer": "如果我在午饭前看到你的消息，我本来会更早回复。",
+          "analysis": "题型：英译汉。难度：较易。第三条件句，反映与过去事实相反的情况。\n评分点：核心信息准确1分。句法、时态与表达通顺1分。等义译法可得分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 2,
+          "category": "英汉信息与句法转换",
+          "content": "[YY-0191] Translate into Chinese: What surprised us was that fewer people asked for help after the guide was shortened.",
+          "answer": "让我们吃惊的是，指南缩短后，求助的人反而少了。",
+          "analysis": "题型：英译汉。难度：中等。what 引导主语从句，that 引导表语从句。\n评分点：核心信息准确1分。句法、时态与表达通顺1分。等义译法可得分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 2,
+          "category": "英汉信息与句法转换",
+          "content": "[YY-0192] Translate into Chinese: The more examples you compare, the easier it becomes to see why the two methods give different results.",
+          "answer": "你比较的例子越多，就越容易看出这两种方法为什么产生不同的结果。",
+          "analysis": "题型：英译汉。难度：中等。连续两个 the＋比较级表示同步变化。\n评分点：核心信息准确1分。句法、时态与表达通顺1分。等义译法可得分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "汉英情境表达",
+          "content": "[YY-0193] 译成英语：如果你需要帮助，可以给办公室打电话。",
+          "answer": "If you need help, you can call the office.",
+          "analysis": "题型：汉译英。难度：容易。need help 与 call the office 为常用表达。\n评分点：核心信息准确1分。句法、时态与表达通顺1分。等义译法可得分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 2,
+          "category": "汉英情境表达",
+          "content": "[YY-0194] 译成英语：我昨天发现的这个错误可以用另一种方法修正。",
+          "answer": "The mistake I found yesterday can be corrected in another way.",
+          "analysis": "题型：汉译英。难度：较易。过去时间放入定语从句，主句情态动词用被动语态。\n评分点：核心信息准确1分。句法、时态与表达通顺1分。等义译法可得分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 2,
+          "category": "汉英情境表达",
+          "content": "[YY-0195] 译成英语：等客人到齐后，我们就开始介绍。",
+          "answer": "We will start the introduction when all the guests have arrived.",
+          "analysis": "题型：汉译英。难度：中等。此处现在完成时强调到齐后再开始，也接受 when all the guests arrive。\n评分点：核心信息准确1分。句法、时态与表达通顺1分。等义译法可得分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 2,
+          "category": "汉英情境表达",
+          "content": "[YY-0196] 译成英语：如果他们事先核对过日期，就不会错过那次会议。",
+          "answer": "If they had checked the date in advance, they would not have missed the meeting.",
+          "analysis": "题型：汉译英。难度：较难。过去反事实用过去完成时从句和 would have 结构。\n评分点：核心信息准确1分。句法、时态与表达通顺1分。等义译法可得分，共2分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 9,
+          "category": "应用写作与情境表达",
+          "content": "[YY-0197] Write an email of at least 100 words to a classmate who missed your group meeting. Explain what was decided, give the person one clear task, and provide a deadline and a way to ask questions.",
+          "answer": "Dear Mei,\nWe met after class today to plan our display about local shops. The group decided to compare the opening hours of three shops near the bus station. Jie will visit the shops, and I will draw the map. Could you make a simple table that shows the weekday hours for each place? I will send you the notes by Wednesday evening. Please put the names in the first column and use one line for each shop. We need the table by Friday at four so that we can print the display on time. If any note is unclear, send me a message rather than guessing. We can discuss it together after Thursday's class.\nBest wishes,\nLi Hua",
+          "analysis": "题型：短文写作。难度：中等。任务可执行，截止时间和提问方式明确，邮件语气礼貌。\n评分点：回应题设各项要求4分。段落连贯2分。语言准确清楚2分。格式及至少100词1分，共9分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 9,
+          "category": "应用写作与情境表达",
+          "content": "[YY-0198] Write at least 100 words about a time when you helped a new student find their way around. Explain the difficulty, the steps you took and one improvement the school could make.",
+          "answer": "On the first day of term, a new student asked me how to reach the science building. He had a map, but the map showed a gate that had been closed during the summer. I first asked which room he needed. Then I walked with him to the main hall and showed him the path behind the sports center. At the next corner I pointed out the large blue sign, so he could find the building by himself the following day. We arrived before class began. The school could improve the map by marking temporary gate changes with a date. It could also place a copy near the bus stop, where many new students enter the campus.",
+          "analysis": "题型：短文写作。难度：中等。叙述包含起因、行动、结果与校方改进建议。\n评分点：回应题设各项要求4分。段落连贯2分。语言准确清楚2分。格式及至少100词1分，共9分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 9,
+          "category": "应用写作与情境表达",
+          "content": "[YY-0199] Write a notice of at least 100 words for a second-hand book exchange. State the time and place, explain what students may bring and how the exchange works, and say what will happen to books left over.",
+          "answer": "NOTICE\nOur class will hold a second-hand book exchange in Room 204 next Tuesday from three to five in the afternoon. You may bring up to three books that are clean and complete. At the door, a volunteer will check them and give you one ticket for each accepted book. You can use a ticket to choose another book from the tables. Please write your name on a small slip if you want your old books returned when the event ends. Books without such a slip will be given to the community reading room. If you have a question about a book, ask one of the volunteers at the front desk.\nClass Committee",
+          "analysis": "题型：短文写作。难度：中等。明确交换规则、余书处理和时间地点。\n评分点：回应题设各项要求4分。段落连贯2分。语言准确清楚2分。格式及至少100词1分，共9分。"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 9,
+          "category": "应用写作与情境表达",
+          "content": "[YY-0200] Write at least 100 words. During a two-week lunch trial, a school served 50 meals per day on average and the average wait fell from 12 minutes to 8 minutes. Some students say the change worked for everyone. Report the figures, explain why the claim is too strong, and give two ways to check the result more fully.",
+          "answer": "The school lunch trial suggests an improvement, but the figures do not show that every student benefited. During the two weeks, the school served about fifty meals a day on average. The average wait fell from twelve minutes to eight minutes, which is four minutes less. An average can hide differences between students who arrived early and those who came at the busiest time. To check the result, the school could record waiting times at different points during lunch and compare the longest waits as well as the average. It could also ask students from different classes whether the new plan helps them reach their next lesson on time. This would show who gained from the change and who still had problems.",
+          "analysis": "题型：短文写作。难度：较难。准确呈现平均数和降幅，说明平均数局限，给出两种核验办法。\n评分点：回应题设各项要求4分。段落连贯2分。语言准确清楚2分。格式及至少100词1分，共9分。"
+        }
+      ]
+    }
+  ]
+}

@@ -16,9 +16,10 @@
   <div class="page-head">
     <div>
       <h1 class="page-title">可参加的考试</h1>
-      <p class="page-sub">点击「开始考试」进入答题；中途刷新或断线后可点「继续答题」，计时不会重置。</p>
+      <p class="page-sub">选择已发布的试卷参加考试，或进入自由练习，自己选题并查看解析。</p>
     </div>
-    <button class="btn-text" id="btn-refresh">刷新</button>
+    <div class="btn-row"><a class="btn" href="/student/practice.html">自由练习</a>
+      <button class="btn-text" id="btn-refresh">刷新</button></div>
   </div>
 
   <div class="stat-grid" id="stats" style="margin-bottom:18px"></div>
@@ -30,7 +31,7 @@
 
   <div class="card">
     <div class="table-wrap">
-    <table>
+    <table class="student-records">
       <thead>
       <tr>
         <th style="width:44px">#</th>
@@ -113,8 +114,8 @@
         stat(s.totalExams, '参加考试') +
         stat(s.submittedCount, '已交卷') +
         stat(s.passedCount, '及格门数') +
-        stat(Math.round(s.avgScore * 10) / 10, '平均分') +
-        stat(s.maxScore, '最高分');
+        stat(s.gradedCount ? Math.round(s.avgScore * 10) / 10 : '—', '平均分') +
+        stat(s.gradedCount ? s.maxScore : '—', '最高分');
       renderStatCharts(s);
     });
   }
@@ -123,14 +124,15 @@
   function renderStatCharts(s) {
     var submitted = s.submittedCount || 0;
     var passed = s.passedCount || 0;
+    var graded = s.gradedCount || 0;
     var total = s.totalExams || 0;
 
-    document.getElementById('chart-passrate').innerHTML = Charts.donut({
+    document.getElementById('chart-passrate').innerHTML = !graded ? '<div class="chart-empty">第一场考试出分后显示及格率</div>' : Charts.donut({
       value: passed,
-      total: submitted,
+      total: graded,
       label: '及格',
       tone: 'var(--ok)',
-      sublabel: submitted ? passed + ' / ' + submitted + ' 门及格' : '还没有已交卷的考试'
+      sublabel: passed + ' / ' + graded + ' 场已出分考试及格'
     });
     document.getElementById('chart-progress').innerHTML = Charts.donut({
       value: submitted,
@@ -150,6 +152,7 @@
     if (!r) { return '<span class="badge badge-gray">未参加</span>'; }
     if (r.status === 0) { return '<span class="badge badge-info">答题中</span>'; }
     if (r.status === 1) { return '<span class="badge badge-warn">待判分</span>'; }
+    if (r.status === 3) { return '<span class="badge badge-gray">超时未交卷</span>'; }
     var cls = r.passed ? 'badge-success' : 'badge-danger';
     var txt = (r.score === null || r.score === undefined ? '-' : r.score) + ' / ' + r.totalScore
       + (r.passed ? ' 及格' : ' 不及格');
@@ -164,7 +167,7 @@
     if (r.status === 0) {
       return '<button class="btn btn-sm btn-success" data-act="resume" data-record="' + r.recordId + '">继续答题</button>';
     }
-    if (r.status === 2 || r.status === 3) {
+    if (r.status === 1 || r.status === 2 || r.status === 3) {
       return '<button class="btn btn-sm btn-ghost" data-act="result" data-record="' + r.recordId + '">查看成绩</button>';
     }
     return '<span class="muted">判分中…</span>';
@@ -186,10 +189,10 @@
             + UI.esc(e.paperType) + '</span>' : '')
         + (e.description ? '<div class="muted" style="font-size:12px">' + UI.esc(e.description) + '</div>' : '')
         + '</td>'
-        + '<td>' + UI.esc(e.duration) + ' 分钟</td>'
-        + '<td>' + UI.esc(e.totalScore) + '</td>'
-        + '<td>' + UI.esc(e.passScore) + '</td>'
-        + '<td>' + statusCell(e) + '</td>'
+        + '<td data-label="时长">' + UI.esc(e.duration) + ' 分钟</td>'
+        + '<td data-label="总分">' + UI.esc(e.totalScore) + '</td>'
+        + '<td data-label="及格分">' + UI.esc(e.passScore) + '</td>'
+        + '<td data-label="我的状态">' + statusCell(e) + '</td>'
         + '<td class="actions text-right">' + actionCell(e) + '</td>'
         + '</tr>';
     }).join('');

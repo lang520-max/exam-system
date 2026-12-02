@@ -31,29 +31,4 @@
         <foreach collection="list" item="item" open="(" separator="," close=")">#{item.id}</foreach>
     </update>
 
-    <!--
-      AI 评分批量写分：与上一条同理，额外写 ai_reason / ai_model。
-      这两列必须显式给出 jdbcType：AI 没给理由时是 null，
-      而不带 jdbcType 的 null 参数在部分驱动上会以 JdbcType.OTHER 落到 SQL 里报错。
-    -->
-    <update id="batchUpdateAiScores">
-        UPDATE student_answer
-        SET score = CASE id
-            <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.score}</foreach>
-            END,
-            is_correct = CASE id
-            <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.isCorrect}</foreach>
-            END,
-            graded_by = 'AI',
-            ai_reason = CASE id
-            <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.aiReason,jdbcType=VARCHAR}</foreach>
-            END,
-            ai_model = CASE id
-            <foreach collection="list" item="item">WHEN #{item.id} THEN #{item.aiModel,jdbcType=VARCHAR}</foreach>
-            END,
-            reviewed_at = CURRENT_TIMESTAMP
-        WHERE graded_by IS NULL AND id IN
-        <foreach collection="list" item="item" open="(" separator="," close=")">#{item.id}</foreach>
-    </update>
-
 </mapper>

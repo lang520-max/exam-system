@@ -64,7 +64,7 @@ public interface StudentAnswerMapper extends BaseMapper<StudentAnswer> {
      */
     @Update("UPDATE student_answer SET score = #{score}, is_correct = #{isCorrect}, " +
             "graded_by = 'AI', ai_reason = #{reason}, ai_model = #{model}, " +
-            "reviewed_at = CURRENT_TIMESTAMP WHERE id = #{id}")
+            "reviewed_at = CURRENT_TIMESTAMP WHERE id = #{id} AND graded_by IS NULL")
     int updateAiScore(@Param("id") Long id,
                       @Param("score") BigDecimal score,
                       @Param("isCorrect") Integer isCorrect,
@@ -94,12 +94,6 @@ public interface StudentAnswerMapper extends BaseMapper<StudentAnswer> {
      * 一条语句既只走一次往返，又天然原子 —— 不会出现「前一半写了、后一半没写」的中间态。</p>
      */
     int batchUpdateGradedScores(@Param("list") List<StudentAnswer> list);
-
-    /**
-     * AI 评分批量写分 —— 与 {@link #batchUpdateGradedScores} 同理，
-     * 额外写入评分理由 {@code ai_reason} 与所用模型 {@code ai_model}。
-     */
-    int batchUpdateAiScores(@Param("list") List<StudentAnswer> list);
 
     /**
      * 某份答卷里尚未评分的题数。

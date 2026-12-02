@@ -79,7 +79,10 @@ public class GradingEngine {
     public void enqueue(Long recordId) {
         if (!queued.add(recordId)) return;
         try {
+            long queuedAt = System.nanoTime();
             executor.execute(() -> {
+                log.info("gradingQueue recordId={} waitMs={}", recordId,
+                        TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - queuedAt));
                 try {
                     grade(recordId);
                 } catch (RuntimeException failure) {
@@ -177,14 +180,21 @@ public class GradingEngine {
             var images = task.hasImages() ? imageMapper.findForGrading(task.recordId(), task.questionId())
                     : List.<AnswerImageMapper.Content>of();
             if (task.hasImages() && images.isEmpty()) { continue; }
+            long started = System.nanoTime();
             AiGradingService.FormalScore aiScore = aiGradingService.gradeFormal(task.content(),
                     task.referenceAnswer(), task.rubric(), task.fullScore(), task.studentAnswer(), images);
+            log.info("gradingCall recordId={} questionId={} elapsedMs={} attempt={} success={}",
+                    task.recordId(), task.questionId(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started),
+                    task.priorAttempts() + 1, aiScore != null);
             if (aiScore == null) {
                 log.warn("AI 评分未成功，本题保留为待复核: recordId={}, questionId={}",
                         context.recordId(), task.questionId());
                 continue;
             }
-            results.put(task.answerId(), aiScore);
+            if (answerMapper.updateAiScore(task.answerId(), aiScore.score(), aiScore.correctness(),
+                    aiScore.reason(), aiScore.model()) == 1) {
+                results.put(task.answerId(), aiScore);
+            }
         }
         return results;
     }

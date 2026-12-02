@@ -1,0 +1,1423 @@
+{
+  "bank": {
+    "name": "四川专升本新编专项题库｜大学英语",
+    "subject": "大学英语",
+    "description": "大学英语原创练习 100 道。"
+  },
+  "exams": [
+    {
+      "title": "四川专升本｜大学英语｜补全对话、词汇与语法（去重版）",
+      "description": "查重后保留 40 道，题号和原题分值见卷内题目。",
+      "duration": 45,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue A\n\nLibrarian: Good afternoon. Can I help you?\nStudent: Yes. [1]\nLibrarian: You can keep it for two weeks.\nStudent: [2]\nLibrarian: Yes, if no one else has asked for it.\nStudent: Great. [3]\nLibrarian: Just bring your student card to this desk.\n\n[E001] Choose the best line for [1].",
+          "answer": "D",
+          "analysis": "回答为 two weeks，问的是借阅时长。",
+          "category": "补全对话",
+          "options": {
+            "A": "May I leave my bag here?",
+            "B": "Where can I find the printer?",
+            "C": "When do you open on Fridays?",
+            "D": "How long can I keep this book?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue A\n\nLibrarian: Good afternoon. Can I help you?\nStudent: Yes. [1]\nLibrarian: You can keep it for two weeks.\nStudent: [2]\nLibrarian: Yes, if no one else has asked for it.\nStudent: Great. [3]\nLibrarian: Just bring your student card to this desk.\n\n[E002] Choose the best line for [2].",
+          "answer": "C",
+          "analysis": "if no one else has asked for it 给出了续借的条件。",
+          "category": "补全对话",
+          "options": {
+            "A": "Would you like to read it today?",
+            "B": "Must I pay for the book now?",
+            "C": "Can I renew it after that?",
+            "D": "Did someone find my card?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue A\n\nLibrarian: Good afternoon. Can I help you?\nStudent: Yes. [1]\nLibrarian: You can keep it for two weeks.\nStudent: [2]\nLibrarian: Yes, if no one else has asked for it.\nStudent: Great. [3]\nLibrarian: Just bring your student card to this desk.\n\n[E003] Choose the best line for [3].",
+          "answer": "B",
+          "analysis": "回答 Just bring your student card 说明所需证件。",
+          "category": "补全对话",
+          "options": {
+            "A": "Which floor are we on?",
+            "B": "What do I need to borrow it?",
+            "C": "How many books have I returned?",
+            "D": "How much did this card cost?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue B\n\nA: Hi, Maya. We're meeting at the sports center at six.\nB: [1] My train doesn't arrive until 6:20.\nA: That's fine. Do you know how to get there from the station?\nB: [2]\nA: It's next to the bank. I'll send you a map.\nB: [3] See you soon.\n\n[E004] Choose the best line for [1].",
+          "answer": "A",
+          "analysis": "火车 6:20 才到，来不及六点碰面，因此询问能否稍晚参加。",
+          "category": "补全对话",
+          "options": {
+            "A": "Could I join you a little later?",
+            "B": "May I take an earlier train for you?",
+            "C": "Shall we meet at five instead?",
+            "D": "Do you want me to drive you home?"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue B\n\nA: Hi, Maya. We're meeting at the sports center at six.\nB: [1] My train doesn't arrive until 6:20.\nA: That's fine. Do you know how to get there from the station?\nB: [2]\nA: It's next to the bank. I'll send you a map.\nB: [3] See you soon.\n\n[E005] Choose the best line for [2].",
+          "answer": "A",
+          "analysis": "后一句用银行作为地标，回答具体地点。",
+          "category": "补全对话",
+          "options": {
+            "A": "Not really. Where exactly is it?",
+            "B": "No, I don't know when my train leaves.",
+            "C": "Yes, and I go there every day.",
+            "D": "It's on the other side of the station."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Dialogue B\n\nA: Hi, Maya. We're meeting at the sports center at six.\nB: [1] My train doesn't arrive until 6:20.\nA: That's fine. Do you know how to get there from the station?\nB: [2]\nA: It's next to the bank. I'll send you a map.\nB: [3] See you soon.\n\n[E006] Choose the best line for [3].",
+          "answer": "D",
+          "analysis": "对方主动发地图，在此礼貌道谢最合适。",
+          "category": "补全对话",
+          "options": {
+            "A": "You're right. The train was late.",
+            "B": "No, I didn't hear it ring.",
+            "C": "Sorry, the bank is closed.",
+            "D": "Thanks. That will help a lot."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E007] I need _____ information about the bus service before I leave.",
+          "answer": "C",
+          "analysis": "information 不可数，四个选项中只有 some 可在此限定不可数名词。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "many",
+            "B": "a few",
+            "C": "some",
+            "D": "an"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E008] There are two notebooks on the desk. One is mine and _____ is Lily's.",
+          "answer": "C",
+          "analysis": "两本笔记本中的另一本用 the other。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "others",
+            "B": "the others",
+            "C": "the other",
+            "D": "another"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E009] About _____ students attended the talk yesterday.",
+          "answer": "B",
+          "analysis": "确数 three 后的 hundred 保持单数，无需 of。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "three hundred of",
+            "B": "three hundred",
+            "C": "three hundreds of",
+            "D": "three hundreds"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E010] The workshop begins _____ 9:30 on Thursday.",
+          "answer": "C",
+          "analysis": "具体时刻 9:30 前用 at，星期几前用 on。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "in",
+            "B": "on",
+            "C": "at",
+            "D": "for"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E011] It took Dan _____ hour to finish the report.",
+          "answer": "B",
+          "analysis": "hour 的 h 不发音，首音是元音；泛指一个小时用 an。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "a",
+            "B": "an",
+            "C": "the",
+            "D": "不填"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E012] _____ it was raining, we walked to the station.",
+          "answer": "D",
+          "analysis": "从句表示让步，用 although；because of 后不能直接接这个从句。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "Unless",
+            "B": "So",
+            "C": "Because of",
+            "D": "Although"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E013] The students were _____ when the power suddenly went out.",
+          "answer": "A",
+          "analysis": "were 后用形容词作表语，表示学生感到害怕。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "frightened",
+            "B": "frighten",
+            "C": "frightening",
+            "D": "fright"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E014] The clerk explained the steps so _____ that everyone could follow them.",
+          "answer": "C",
+          "analysis": "副词 clearly 修饰动作 explained。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "clearness",
+            "B": "clarity",
+            "C": "clearly",
+            "D": "clear"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E015] The soup smells _____. What did you put in it?",
+          "answer": "B",
+          "analysis": "smell 是系动词，delicious 作表语，描述汤。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "more deliciously",
+            "B": "delicious",
+            "C": "delight",
+            "D": "deliciously"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E017] My sister usually _____ the bus to work.",
+          "answer": "D",
+          "analysis": "usually 表示习惯，一般现在时第三人称单数用 takes。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "is taking",
+            "B": "take",
+            "C": "has taken",
+            "D": "takes"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E018] We _____ the old bridge during our trip last summer.",
+          "answer": "D",
+          "analysis": "明确的过去时间 last summer 要用一般过去时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "are visiting",
+            "B": "have visited",
+            "C": "visit",
+            "D": "visited"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E020] By the time we arrived yesterday, the film _____.",
+          "answer": "A",
+          "analysis": "开场早于过去的到达，使用过去完成时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "had started",
+            "B": "starts",
+            "C": "has started",
+            "D": "will start"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E021] By next June, she _____ all the courses required for her diploma.",
+          "answer": "D",
+          "analysis": "by next June 设未来截止点，用将来完成时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "had completed",
+            "B": "completes",
+            "C": "has been completing",
+            "D": "will have completed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E022] Leo _____ for the exam since Monday, and he is still revising.",
+          "answer": "D",
+          "analysis": "动作从过去延续至现在而且仍在进行，用现在完成进行时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "had prepared",
+            "B": "prepares",
+            "C": "prepared",
+            "D": "has been preparing"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E023] The new library _____ last September.",
+          "answer": "D",
+          "analysis": "图书馆是开馆动作的承受者，且有过去时间，用一般过去时被动语态。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "opens",
+            "B": "has opened",
+            "C": "opened it",
+            "D": "was opened"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E024] All the forms must _____ by Friday.",
+          "answer": "C",
+          "analysis": "forms 是动作承受者，结构为 must be＋过去分词。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "submit",
+            "B": "have submitting",
+            "C": "be submitted",
+            "D": "be submitting"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E025] The manager asked us _____ our names at the top of the form.",
+          "answer": "D",
+          "analysis": "ask sb. to do sth. 表示要求某人做某事。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "written",
+            "B": "write",
+            "C": "writing",
+            "D": "to write"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E026] Please avoid _____ personal information on public forms.",
+          "answer": "A",
+          "analysis": "avoid 后接动名词，avoid doing sth.。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "sharing",
+            "B": "shared",
+            "C": "to share",
+            "D": "share"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E027] The report _____ by our group contains three suggestions.",
+          "answer": "A",
+          "analysis": "小组写报告，报告是 write 的承受者，过去分词作后置定语。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "written",
+            "B": "wrote",
+            "C": "has written",
+            "D": "writing"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E028] The woman _____ desk is by the window is our new team leader.",
+          "answer": "A",
+          "analysis": "whose 作定语，表示“她的办公桌”，引导定语从句。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "whose",
+            "B": "which",
+            "C": "whom",
+            "D": "who"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E029] The sports center, _____ opened in May, is free for students.",
+          "answer": "B",
+          "analysis": "非限制性定语从句中缺主语，先行词为物，用 which。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "that",
+            "B": "which",
+            "C": "what",
+            "D": "where"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E030] The question is _____ we can finish the job before Friday.",
+          "answer": "A",
+          "analysis": "表语从句本身成分齐全，语义为“能否”，用 whether。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "whether",
+            "B": "what",
+            "C": "who",
+            "D": "which"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E031] Please tell me _____ the meeting room is.",
+          "answer": "C",
+          "analysis": "询问“会议室在哪里”，宾语从句用 where，语序为 the meeting room is。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "who",
+            "B": "what",
+            "C": "where",
+            "D": "which"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E032] If you _____ now, you will catch the last bus.",
+          "answer": "A",
+          "analysis": "真实条件句中主句将来时，从句用一般现在时表示将来。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "leave",
+            "B": "left",
+            "C": "had left",
+            "D": "will leave"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E033] If I _____ you, I would accept the offer.",
+          "answer": "B",
+          "analysis": "与现在事实相反的假设，固定结构 If I were you。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "am",
+            "B": "were",
+            "C": "have been",
+            "D": "will be"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "content": "[E034] If we _____ the sign, we would not have taken the wrong road.",
+          "answer": "A",
+          "analysis": "主句 would not have taken 指过去反事实，从句用过去完成时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "had read",
+            "B": "have read",
+            "C": "would read",
+            "D": "will read"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E035] Each of the volunteers _____ a name badge.",
+          "answer": "B",
+          "analysis": "中心词 each 为单数，谓语用 has。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "are having",
+            "B": "has",
+            "C": "were having",
+            "D": "have"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E036] Not until the room became quiet _____ the talk begin.",
+          "answer": "C",
+          "analysis": "Not until 置于句首，主句部分倒装；begin 为原形，与 did 构成一般过去时。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "had",
+            "B": "would have",
+            "C": "did",
+            "D": "was"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E037] The new route is much _____ than the old one.",
+          "answer": "B",
+          "analysis": "than 提示比较级，much 修饰比较级 shorter。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "more short",
+            "B": "shorter",
+            "C": "shortest",
+            "D": "short"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E038] We decided to _____ the meeting until Monday because the manager was ill.",
+          "answer": "D",
+          "analysis": "put off 与 until 搭配表示把原定会议推迟到周一。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "put out",
+            "B": "put on",
+            "C": "put up",
+            "D": "put off"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "[E039] She apologized _____ being late for training.",
+          "answer": "D",
+          "analysis": "apologize for doing sth. 表示为做过的某事道歉。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "with",
+            "B": "by",
+            "C": "about to",
+            "D": "for"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E040] Please _____ sure that all the windows are closed before leaving.",
+          "answer": "D",
+          "analysis": "make sure that... 是“确保……”的惯用搭配。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "do",
+            "B": "get",
+            "C": "take",
+            "D": "make"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E041] The school is trying to _____ more students to take part in the reading program.",
+          "answer": "C",
+          "analysis": "encourage sb. to do sth. 表示鼓励某人做某事。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "collect",
+            "B": "repair",
+            "C": "encourage",
+            "D": "borrow"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "[E042] The instructions were very _____. Even a beginner could use the machine.",
+          "answer": "C",
+          "analysis": "后句说初学者也能操作，说明指令清楚。",
+          "category": "词汇与语法结构",
+          "options": {
+            "A": "silent",
+            "B": "private",
+            "C": "clear",
+            "D": "narrow"
+          }
+        }
+      ]
+    },
+    {
+      "title": "四川专升本｜大学英语｜阅读理解",
+      "description": "原创专项练习 E043–E067，25 道。卷面分值仅用于练习。每题编号对应教师版答案与解析。",
+      "duration": 55,
+      "passScore": 30,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · The College Repair Desk\n\nLast autumn, Greenhill College opened a repair desk in its library. At first, the desk only lent simple tools. Students soon began bringing in broken lamps, bags and umbrellas, so the library invited local volunteers to show them how to make small repairs. Visitors now work on their own items while a volunteer watches. If a repair needs special equipment or involves unsafe electrical parts, the volunteer stops the work and suggests a repair shop.\n\nThe desk is open on Tuesday evenings. Its tools are free to use, but visitors pay for any new parts they need. A short form records the type of item and whether the repair worked. In the first term, 48 items were brought in and 31 were repaired. The library initially thought the number of repairs would be the best measure of success. Interviews gave a fuller picture: some students whose items could not be fixed said they had gained enough confidence to try simpler repairs at home.\n\n[E043] What service did the desk provide at first?",
+          "answer": "D",
+          "analysis": "第一段 At first 直接说明先只借出简单工具。",
+          "category": "阅读理解",
+          "options": {
+            "A": "It sold spare parts.",
+            "B": "It collected broken equipment.",
+            "C": "It opened a repair shop.",
+            "D": "It lent simple tools."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · The College Repair Desk\n\nLast autumn, Greenhill College opened a repair desk in its library. At first, the desk only lent simple tools. Students soon began bringing in broken lamps, bags and umbrellas, so the library invited local volunteers to show them how to make small repairs. Visitors now work on their own items while a volunteer watches. If a repair needs special equipment or involves unsafe electrical parts, the volunteer stops the work and suggests a repair shop.\n\nThe desk is open on Tuesday evenings. Its tools are free to use, but visitors pay for any new parts they need. A short form records the type of item and whether the repair worked. In the first term, 48 items were brought in and 31 were repaired. The library initially thought the number of repairs would be the best measure of success. Interviews gave a fuller picture: some students whose items could not be fixed said they had gained enough confidence to try simpler repairs at home.\n\n[E044] What happens if an item has unsafe electrical parts?",
+          "answer": "C",
+          "analysis": "第一段最后一句明确说明处理办法。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The library keeps the item until the next term.",
+            "B": "The visitor continues the repair alone.",
+            "C": "The volunteer stops the work and suggests a repair shop.",
+            "D": "The visitor is asked to buy special tools."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · The College Repair Desk\n\nLast autumn, Greenhill College opened a repair desk in its library. At first, the desk only lent simple tools. Students soon began bringing in broken lamps, bags and umbrellas, so the library invited local volunteers to show them how to make small repairs. Visitors now work on their own items while a volunteer watches. If a repair needs special equipment or involves unsafe electrical parts, the volunteer stops the work and suggests a repair shop.\n\nThe desk is open on Tuesday evenings. Its tools are free to use, but visitors pay for any new parts they need. A short form records the type of item and whether the repair worked. In the first term, 48 items were brought in and 31 were repaired. The library initially thought the number of repairs would be the best measure of success. Interviews gave a fuller picture: some students whose items could not be fixed said they had gained enough confidence to try simpler repairs at home.\n\n[E045] What do visitors have to pay for?",
+          "answer": "A",
+          "analysis": "第二段区分免费工具和自行付费的新零件。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Any new parts they need.",
+            "B": "The volunteer's time.",
+            "C": "All tools that they use.",
+            "D": "The short repair form."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 1 · The College Repair Desk\n\nLast autumn, Greenhill College opened a repair desk in its library. At first, the desk only lent simple tools. Students soon began bringing in broken lamps, bags and umbrellas, so the library invited local volunteers to show them how to make small repairs. Visitors now work on their own items while a volunteer watches. If a repair needs special equipment or involves unsafe electrical parts, the volunteer stops the work and suggests a repair shop.\n\nThe desk is open on Tuesday evenings. Its tools are free to use, but visitors pay for any new parts they need. A short form records the type of item and whether the repair worked. In the first term, 48 items were brought in and 31 were repaired. The library initially thought the number of repairs would be the best measure of success. Interviews gave a fuller picture: some students whose items could not be fixed said they had gained enough confidence to try simpler repairs at home.\n\n[E046] Why does the writer mention the interviews?",
+          "answer": "C",
+          "analysis": "采访说明，即使没修好，部分学生仍增强了自己尝试维修的信心。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They explained why volunteers were paid.",
+            "B": "They proved more than 48 items had been brought in.",
+            "C": "They showed a benefit the repair count did not capture.",
+            "D": "They showed all unsuccessful visitors were unhappy."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 1 · The College Repair Desk\n\nLast autumn, Greenhill College opened a repair desk in its library. At first, the desk only lent simple tools. Students soon began bringing in broken lamps, bags and umbrellas, so the library invited local volunteers to show them how to make small repairs. Visitors now work on their own items while a volunteer watches. If a repair needs special equipment or involves unsafe electrical parts, the volunteer stops the work and suggests a repair shop.\n\nThe desk is open on Tuesday evenings. Its tools are free to use, but visitors pay for any new parts they need. A short form records the type of item and whether the repair worked. In the first term, 48 items were brought in and 31 were repaired. The library initially thought the number of repairs would be the best measure of success. Interviews gave a fuller picture: some students whose items could not be fixed said they had gained enough confidence to try simpler repairs at home.\n\n[E047] Which title best fits the passage?",
+          "answer": "A",
+          "analysis": "全文介绍维修台从借工具发展到指导维修，以及学习收益。",
+          "category": "阅读理解",
+          "options": {
+            "A": "A Library Desk That Teaches Small Repairs",
+            "B": "How to Open a Commercial Repair Shop",
+            "C": "Why Students Stopped Visiting the Library",
+            "D": "The Cost of Replacing College Equipment"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 2 · The Seventh Stop\n\nResidents of Oak Street used to walk about fifteen minutes to reach the nearest bus stop. Last spring, the city added a stop outside the community center for a three-month trial. Some people worried that one more stop would make every journey longer. The transport office therefore compared bus travel times before and during the trial. It found that the average trip took one minute longer. Drivers stopped at the new location only when someone needed to get on or off.\n\nThe office also counted boardings and talked with passengers. Many users of the new stop were older people traveling to the market. Several said they had previously paid for a taxi when carrying heavy bags. During the trial the buses kept their existing timetable. After reviewing the results, the city decided to keep the stop and to improve the lighting there before winter. Officials said they would continue to measure both travel time and use of the stop, since the trial had not covered the winter months.\n\n[E048] Why did some people oppose the new stop at first?",
+          "answer": "B",
+          "analysis": "文中指出他们担心增加站点会拉长行程。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They wanted to travel by taxi only.",
+            "B": "They expected journeys to become longer.",
+            "C": "They wanted to close the community center.",
+            "D": "They thought the service would end in winter."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 2 · The Seventh Stop\n\nResidents of Oak Street used to walk about fifteen minutes to reach the nearest bus stop. Last spring, the city added a stop outside the community center for a three-month trial. Some people worried that one more stop would make every journey longer. The transport office therefore compared bus travel times before and during the trial. It found that the average trip took one minute longer. Drivers stopped at the new location only when someone needed to get on or off.\n\nThe office also counted boardings and talked with passengers. Many users of the new stop were older people traveling to the market. Several said they had previously paid for a taxi when carrying heavy bags. During the trial the buses kept their existing timetable. After reviewing the results, the city decided to keep the stop and to improve the lighting there before winter. Officials said they would continue to measure both travel time and use of the stop, since the trial had not covered the winter months.\n\n[E049] When did drivers stop at the new location?",
+          "answer": "C",
+          "analysis": "第一段最后一句说明有上下车需求才停。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Only on market days.",
+            "B": "Only when the bus was ahead of time.",
+            "C": "When someone needed to get on or off.",
+            "D": "At every trip without exception."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · The Seventh Stop\n\nResidents of Oak Street used to walk about fifteen minutes to reach the nearest bus stop. Last spring, the city added a stop outside the community center for a three-month trial. Some people worried that one more stop would make every journey longer. The transport office therefore compared bus travel times before and during the trial. It found that the average trip took one minute longer. Drivers stopped at the new location only when someone needed to get on or off.\n\nThe office also counted boardings and talked with passengers. Many users of the new stop were older people traveling to the market. Several said they had previously paid for a taxi when carrying heavy bags. During the trial the buses kept their existing timetable. After reviewing the results, the city decided to keep the stop and to improve the lighting there before winter. Officials said they would continue to measure both travel time and use of the stop, since the trial had not covered the winter months.\n\n[E050] What did some older people do before the trial when carrying heavy bags?",
+          "answer": "A",
+          "analysis": "第二段 Several said they had previously paid for a taxi 对应答案。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They paid for a taxi.",
+            "B": "They waited for a special city bus.",
+            "C": "They left their bags at the bus stop.",
+            "D": "They asked the market to close later."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · The Seventh Stop\n\nResidents of Oak Street used to walk about fifteen minutes to reach the nearest bus stop. Last spring, the city added a stop outside the community center for a three-month trial. Some people worried that one more stop would make every journey longer. The transport office therefore compared bus travel times before and during the trial. It found that the average trip took one minute longer. Drivers stopped at the new location only when someone needed to get on or off.\n\nThe office also counted boardings and talked with passengers. Many users of the new stop were older people traveling to the market. Several said they had previously paid for a taxi when carrying heavy bags. During the trial the buses kept their existing timetable. After reviewing the results, the city decided to keep the stop and to improve the lighting there before winter. Officials said they would continue to measure both travel time and use of the stop, since the trial had not covered the winter months.\n\n[E051] What did the city decide to do before winter?",
+          "answer": "C",
+          "analysis": "keep the stop and improve the lighting there before winter 是原文计划。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Add fifteen minutes to each trip.",
+            "B": "Replace the existing bus timetable.",
+            "C": "Improve the lighting at the new stop.",
+            "D": "Move the stop away from the center."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · The Seventh Stop\n\nResidents of Oak Street used to walk about fifteen minutes to reach the nearest bus stop. Last spring, the city added a stop outside the community center for a three-month trial. Some people worried that one more stop would make every journey longer. The transport office therefore compared bus travel times before and during the trial. It found that the average trip took one minute longer. Drivers stopped at the new location only when someone needed to get on or off.\n\nThe office also counted boardings and talked with passengers. Many users of the new stop were older people traveling to the market. Several said they had previously paid for a taxi when carrying heavy bags. During the trial the buses kept their existing timetable. After reviewing the results, the city decided to keep the stop and to improve the lighting there before winter. Officials said they would continue to measure both travel time and use of the stop, since the trial had not covered the winter months.\n\n[E052] Why will the office continue collecting information?",
+          "answer": "A",
+          "analysis": "最后一句 since 引出原因：试行没有覆盖冬季。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The trial did not show how the stop would work in winter.",
+            "B": "The transport office lost the results of the trial.",
+            "C": "The drivers did not use the stop at all during the trial.",
+            "D": "The office had measured passengers but not travel time."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 3 · A Change in the School Kitchen\n\nFor years, Hillview School gave every student the same amount of rice at lunch. At the end of the meal, kitchen staff often found that a large amount had been left on plates. The school did not want students to go hungry, so it tried letting them ask for a small or regular serving. Anyone could come back for more rice without paying extra. On the first day, staff explained the new system before students joined the lunch line.\n\nThe kitchen weighed the rice left on plates every Friday for six weeks. The measured waste dropped. The change did not solve every problem: soup and vegetables were still prepared in large containers before lunch, and some food had never been served by closing time. To learn more, staff began keeping a second record, this time of food left in the kitchen. The head cook said the two records would help the school decide whether to change serving sizes or prepare smaller amounts at a time.\n\n[E053] What choice did the school give students?",
+          "answer": "A",
+          "analysis": "第一段描述 small or regular serving。",
+          "category": "阅读理解",
+          "options": {
+            "A": "A small or regular serving of rice.",
+            "B": "A choice of kitchen staff.",
+            "C": "A meal before or after lunch.",
+            "D": "A bowl of rice or a free drink."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 3 · A Change in the School Kitchen\n\nFor years, Hillview School gave every student the same amount of rice at lunch. At the end of the meal, kitchen staff often found that a large amount had been left on plates. The school did not want students to go hungry, so it tried letting them ask for a small or regular serving. Anyone could come back for more rice without paying extra. On the first day, staff explained the new system before students joined the lunch line.\n\nThe kitchen weighed the rice left on plates every Friday for six weeks. The measured waste dropped. The change did not solve every problem: soup and vegetables were still prepared in large containers before lunch, and some food had never been served by closing time. To learn more, staff began keeping a second record, this time of food left in the kitchen. The head cook said the two records would help the school decide whether to change serving sizes or prepare smaller amounts at a time.\n\n[E054] What could a student do if the first serving was too small?",
+          "answer": "C",
+          "analysis": "第一段明确写道 come back for more rice without paying extra。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Ask for a refund at the end of the week.",
+            "B": "Bring the remaining lunch home.",
+            "C": "Come back for more rice without paying extra.",
+            "D": "Buy a second full meal."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 3 · A Change in the School Kitchen\n\nFor years, Hillview School gave every student the same amount of rice at lunch. At the end of the meal, kitchen staff often found that a large amount had been left on plates. The school did not want students to go hungry, so it tried letting them ask for a small or regular serving. Anyone could come back for more rice without paying extra. On the first day, staff explained the new system before students joined the lunch line.\n\nThe kitchen weighed the rice left on plates every Friday for six weeks. The measured waste dropped. The change did not solve every problem: soup and vegetables were still prepared in large containers before lunch, and some food had never been served by closing time. To learn more, staff began keeping a second record, this time of food left in the kitchen. The head cook said the two records would help the school decide whether to change serving sizes or prepare smaller amounts at a time.\n\n[E055] What was weighed every Friday during the six weeks?",
+          "answer": "C",
+          "analysis": "第二段首句给出称量项目。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The soup that had not been served.",
+            "B": "All the vegetables in the kitchen.",
+            "C": "The rice left on students' plates.",
+            "D": "The regular serving before lunch."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 3 · A Change in the School Kitchen\n\nFor years, Hillview School gave every student the same amount of rice at lunch. At the end of the meal, kitchen staff often found that a large amount had been left on plates. The school did not want students to go hungry, so it tried letting them ask for a small or regular serving. Anyone could come back for more rice without paying extra. On the first day, staff explained the new system before students joined the lunch line.\n\nThe kitchen weighed the rice left on plates every Friday for six weeks. The measured waste dropped. The change did not solve every problem: soup and vegetables were still prepared in large containers before lunch, and some food had never been served by closing time. To learn more, staff began keeping a second record, this time of food left in the kitchen. The head cook said the two records would help the school decide whether to change serving sizes or prepare smaller amounts at a time.\n\n[E056] What did staff put in the second record?",
+          "answer": "C",
+          "analysis": "this time of food left in the kitchen 具体说明第二类记录。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The names of students returning for rice.",
+            "B": "The price of each lunch.",
+            "C": "The food left in the kitchen.",
+            "D": "The time when students joined the line."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 3 · A Change in the School Kitchen\n\nFor years, Hillview School gave every student the same amount of rice at lunch. At the end of the meal, kitchen staff often found that a large amount had been left on plates. The school did not want students to go hungry, so it tried letting them ask for a small or regular serving. Anyone could come back for more rice without paying extra. On the first day, staff explained the new system before students joined the lunch line.\n\nThe kitchen weighed the rice left on plates every Friday for six weeks. The measured waste dropped. The change did not solve every problem: soup and vegetables were still prepared in large containers before lunch, and some food had never been served by closing time. To learn more, staff began keeping a second record, this time of food left in the kitchen. The head cook said the two records would help the school decide whether to change serving sizes or prepare smaller amounts at a time.\n\n[E057] What general point does the passage make?",
+          "answer": "D",
+          "analysis": "盘中剩菜与未供应食物成因不同，需要不同做法。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Schools should always give every student the same serving.",
+            "B": "Allowing second servings always increases waste.",
+            "C": "Measuring rice waste explains every kitchen problem.",
+            "D": "Different kinds of food waste may require different changes."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 4 · Notes from a Reading Group\n\nOur evening reading group used to send every message to every member. The arrangement was convenient when we had only six people. After the group grew to twenty, however, even a simple change of room could get buried under messages about books, food and lifts home. Some people began turning off all notices on their phones and missed important updates.\n\nTo solve the problem, we opened a separate channel for notices about time and place. Two volunteers can post there, while anyone can write in the discussion channel. We also send a short email each Sunday with the next meeting's details. A few members first worried that the new system would make the group feel less friendly. After a month, most reported that it was actually easier to keep up with discussion because they could read it when they had time. We still use the discussion channel to choose books. The guides at the top of both channels tell new members where to look for different information.\n\n[E058] When did the old arrangement start to cause trouble?",
+          "answer": "D",
+          "analysis": "第一段对比六人与二十人时的消息量。",
+          "category": "阅读理解",
+          "options": {
+            "A": "After volunteers stopped reading books.",
+            "B": "When the group was reduced to six people.",
+            "C": "When Sunday emails were first introduced.",
+            "D": "After the group grew to twenty members."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 4 · Notes from a Reading Group\n\nOur evening reading group used to send every message to every member. The arrangement was convenient when we had only six people. After the group grew to twenty, however, even a simple change of room could get buried under messages about books, food and lifts home. Some people began turning off all notices on their phones and missed important updates.\n\nTo solve the problem, we opened a separate channel for notices about time and place. Two volunteers can post there, while anyone can write in the discussion channel. We also send a short email each Sunday with the next meeting's details. A few members first worried that the new system would make the group feel less friendly. After a month, most reported that it was actually easier to keep up with discussion because they could read it when they had time. We still use the discussion channel to choose books. The guides at the top of both channels tell new members where to look for different information.\n\n[E059] What does “get buried” most nearly mean here?",
+          "answer": "B",
+          "analysis": "换地点的消息会混在许多讨论中，因而不容易看见。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Become easier to find later.",
+            "B": "Become hard to notice among other messages.",
+            "C": "Be removed by a volunteer.",
+            "D": "Be put into an email file."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 4 · Notes from a Reading Group\n\nOur evening reading group used to send every message to every member. The arrangement was convenient when we had only six people. After the group grew to twenty, however, even a simple change of room could get buried under messages about books, food and lifts home. Some people began turning off all notices on their phones and missed important updates.\n\nTo solve the problem, we opened a separate channel for notices about time and place. Two volunteers can post there, while anyone can write in the discussion channel. We also send a short email each Sunday with the next meeting's details. A few members first worried that the new system would make the group feel less friendly. After a month, most reported that it was actually easier to keep up with discussion because they could read it when they had time. We still use the discussion channel to choose books. The guides at the top of both channels tell new members where to look for different information.\n\n[E060] Who can post in the discussion channel?",
+          "answer": "C",
+          "analysis": "anyone can write in the discussion channel 直接给出答案。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Only new members.",
+            "B": "Only two volunteers.",
+            "C": "Any member.",
+            "D": "Only the email writer."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 4 · Notes from a Reading Group\n\nOur evening reading group used to send every message to every member. The arrangement was convenient when we had only six people. After the group grew to twenty, however, even a simple change of room could get buried under messages about books, food and lifts home. Some people began turning off all notices on their phones and missed important updates.\n\nTo solve the problem, we opened a separate channel for notices about time and place. Two volunteers can post there, while anyone can write in the discussion channel. We also send a short email each Sunday with the next meeting's details. A few members first worried that the new system would make the group feel less friendly. After a month, most reported that it was actually easier to keep up with discussion because they could read it when they had time. We still use the discussion channel to choose books. The guides at the top of both channels tell new members where to look for different information.\n\n[E061] How did most members respond after a month?",
+          "answer": "C",
+          "analysis": "第二段 reported that it was actually easier to keep up 提供证据。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They requested an end to all emails.",
+            "B": "They wanted more notices about food in the notice channel.",
+            "C": "They found it easier to follow the discussion.",
+            "D": "They complained that no books were being chosen."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 4 · Notes from a Reading Group\n\nOur evening reading group used to send every message to every member. The arrangement was convenient when we had only six people. After the group grew to twenty, however, even a simple change of room could get buried under messages about books, food and lifts home. Some people began turning off all notices on their phones and missed important updates.\n\nTo solve the problem, we opened a separate channel for notices about time and place. Two volunteers can post there, while anyone can write in the discussion channel. We also send a short email each Sunday with the next meeting's details. A few members first worried that the new system would make the group feel less friendly. After a month, most reported that it was actually easier to keep up with discussion because they could read it when they had time. We still use the discussion channel to choose books. The guides at the top of both channels tell new members where to look for different information.\n\n[E062] What is the passage mainly about?",
+          "answer": "D",
+          "analysis": "核心问题和解决方案都围绕群组沟通。",
+          "category": "阅读理解",
+          "options": {
+            "A": "How to select the best book in a reading group.",
+            "B": "What it costs to send a weekly email.",
+            "C": "Why phones should be turned off in meetings.",
+            "D": "How a group made its communication easier to follow."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 5 · A Quiet Corner in the Museum\n\nThe city museum noticed that some visitors left long before they had seen the final rooms. A survey showed that people sometimes found the large central hall too noisy. In response, the museum turned a small room by the stairs into a quiet corner. It put chairs and a clearly marked water station in the room. Staff asked visitors to keep calls and conversations outside.\n\nAt first, a few staff members suggested charging a small fee to manage demand. The museum decided that a free space would be easier to use: someone who needed a short rest should not have to explain why. To test whether the change helped, staff counted visits to the corner at set times and asked people if they had continued their visit afterward. They found the room was used by a wide range of visitors, including parents with tired children and people attending long events. The museum kept the room and added its location to the printed map. It did not conclude that noise was the only reason people cut their visits short.\n\n[E063] What did the survey reveal?",
+          "answer": "C",
+          "analysis": "第一段 survey showed... 明确说明问题。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Parents wanted a larger water station.",
+            "B": "Most visitors could not find the main door.",
+            "C": "Some visitors found the central hall too noisy.",
+            "D": "Visitors wanted the museum rooms to open later."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 5 · A Quiet Corner in the Museum\n\nThe city museum noticed that some visitors left long before they had seen the final rooms. A survey showed that people sometimes found the large central hall too noisy. In response, the museum turned a small room by the stairs into a quiet corner. It put chairs and a clearly marked water station in the room. Staff asked visitors to keep calls and conversations outside.\n\nAt first, a few staff members suggested charging a small fee to manage demand. The museum decided that a free space would be easier to use: someone who needed a short rest should not have to explain why. To test whether the change helped, staff counted visits to the corner at set times and asked people if they had continued their visit afterward. They found the room was used by a wide range of visitors, including parents with tired children and people attending long events. The museum kept the room and added its location to the printed map. It did not conclude that noise was the only reason people cut their visits short.\n\n[E064] What are visitors asked to do in the quiet corner?",
+          "answer": "D",
+          "analysis": "第一段最后一句明确规定电话和交谈应在外面。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Hand their printed maps to staff.",
+            "B": "Explain how long they will stay.",
+            "C": "Pay before using the chairs.",
+            "D": "Keep calls and conversations outside."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 5 · A Quiet Corner in the Museum\n\nThe city museum noticed that some visitors left long before they had seen the final rooms. A survey showed that people sometimes found the large central hall too noisy. In response, the museum turned a small room by the stairs into a quiet corner. It put chairs and a clearly marked water station in the room. Staff asked visitors to keep calls and conversations outside.\n\nAt first, a few staff members suggested charging a small fee to manage demand. The museum decided that a free space would be easier to use: someone who needed a short rest should not have to explain why. To test whether the change helped, staff counted visits to the corner at set times and asked people if they had continued their visit afterward. They found the room was used by a wide range of visitors, including parents with tired children and people attending long events. The museum kept the room and added its location to the printed map. It did not conclude that noise was the only reason people cut their visits short.\n\n[E065] Why did the museum decide against charging a fee?",
+          "answer": "A",
+          "analysis": "第二段说免费空间更易使用，无需解释为什么要休息。",
+          "category": "阅读理解",
+          "options": {
+            "A": "It wanted visitors to take a rest without having to explain why.",
+            "B": "The volunteers refused to work at the water station.",
+            "C": "It expected other museums to pay the cost.",
+            "D": "The room was already too crowded to use."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 5 · A Quiet Corner in the Museum\n\nThe city museum noticed that some visitors left long before they had seen the final rooms. A survey showed that people sometimes found the large central hall too noisy. In response, the museum turned a small room by the stairs into a quiet corner. It put chairs and a clearly marked water station in the room. Staff asked visitors to keep calls and conversations outside.\n\nAt first, a few staff members suggested charging a small fee to manage demand. The museum decided that a free space would be easier to use: someone who needed a short rest should not have to explain why. To test whether the change helped, staff counted visits to the corner at set times and asked people if they had continued their visit afterward. They found the room was used by a wide range of visitors, including parents with tired children and people attending long events. The museum kept the room and added its location to the printed map. It did not conclude that noise was the only reason people cut their visits short.\n\n[E066] How did staff check whether the change was helpful?",
+          "answer": "D",
+          "analysis": "原文提供定时计数和事后继续参观的询问两种办法。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They measured the noise every minute in the central hall.",
+            "B": "They compared ticket prices with those of another museum.",
+            "C": "They asked staff to stay in the room for a whole day.",
+            "D": "They counted visits and asked whether people continued viewing the museum."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "content": "Passage 5 · A Quiet Corner in the Museum\n\nThe city museum noticed that some visitors left long before they had seen the final rooms. A survey showed that people sometimes found the large central hall too noisy. In response, the museum turned a small room by the stairs into a quiet corner. It put chairs and a clearly marked water station in the room. Staff asked visitors to keep calls and conversations outside.\n\nAt first, a few staff members suggested charging a small fee to manage demand. The museum decided that a free space would be easier to use: someone who needed a short rest should not have to explain why. To test whether the change helped, staff counted visits to the corner at set times and asked people if they had continued their visit afterward. They found the room was used by a wide range of visitors, including parents with tired children and people attending long events. The museum kept the room and added its location to the printed map. It did not conclude that noise was the only reason people cut their visits short.\n\n[E067] What can be inferred from the last sentence?",
+          "answer": "C",
+          "analysis": "末句限制结论范围，噪声可能只是部分原因。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The museum proved that the main hall was never noisy.",
+            "B": "Everyone who left early had used the quiet corner.",
+            "C": "The museum recognized that early departures could have more than one cause.",
+            "D": "The room was removed once the trial ended."
+          }
+        }
+      ]
+    },
+    {
+      "title": "四川专升本｜大学英语｜完形与篇章填空",
+      "description": "原创专项练习 E068–E084，17 道。卷面分值仅用于练习。每题编号对应教师版答案与解析。",
+      "duration": 30,
+      "passScore": 21,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze · The Book Exchange\n\nOur class planned a book exchange. In the first week, we received very few books because nobody was sure what to [1]. We then put up a list of examples near the classroom door. It encouraged students to [2] books they had finished and no longer needed. Two volunteers checked each book to make sure it was in good [3]. If its pages were missing, the book was [4] to its owner. We sorted the rest by subject so visitors could find a suitable book more [5]. On the day of the exchange, we allowed each student to choose one book [6] they had not brought one. This rule helped more students take [7]. At the end of the day, we took the remaining books to the community library, where they could [8] more readers.\n\n[E068] Choose the best word for [1].",
+          "answer": "D",
+          "analysis": "准备交换时大家不确定要带来什么书。",
+          "category": "完形填空",
+          "options": {
+            "A": "print",
+            "B": "hide",
+            "C": "sell",
+            "D": "bring"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze · The Book Exchange\n\nOur class planned a book exchange. In the first week, we received very few books because nobody was sure what to [1]. We then put up a list of examples near the classroom door. It encouraged students to [2] books they had finished and no longer needed. Two volunteers checked each book to make sure it was in good [3]. If its pages were missing, the book was [4] to its owner. We sorted the rest by subject so visitors could find a suitable book more [5]. On the day of the exchange, we allowed each student to choose one book [6] they had not brought one. This rule helped more students take [7]. At the end of the day, we took the remaining books to the community library, where they could [8] more readers.\n\n[E069] Choose the best word for [2].",
+          "answer": "C",
+          "analysis": "语境是把已经读完、不再需要的书分享出去。",
+          "category": "完形填空",
+          "options": {
+            "A": "borrow",
+            "B": "forget",
+            "C": "share",
+            "D": "repair"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze · The Book Exchange\n\nOur class planned a book exchange. In the first week, we received very few books because nobody was sure what to [1]. We then put up a list of examples near the classroom door. It encouraged students to [2] books they had finished and no longer needed. Two volunteers checked each book to make sure it was in good [3]. If its pages were missing, the book was [4] to its owner. We sorted the rest by subject so visitors could find a suitable book more [5]. On the day of the exchange, we allowed each student to choose one book [6] they had not brought one. This rule helped more students take [7]. At the end of the day, we took the remaining books to the community library, where they could [8] more readers.\n\n[E070] Choose the best word for [3].",
+          "answer": "B",
+          "analysis": "in good condition 表示物品完好。",
+          "category": "完形填空",
+          "options": {
+            "A": "opinion",
+            "B": "condition",
+            "C": "orderly",
+            "D": "position"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze · The Book Exchange\n\nOur class planned a book exchange. In the first week, we received very few books because nobody was sure what to [1]. We then put up a list of examples near the classroom door. It encouraged students to [2] books they had finished and no longer needed. Two volunteers checked each book to make sure it was in good [3]. If its pages were missing, the book was [4] to its owner. We sorted the rest by subject so visitors could find a suitable book more [5]. On the day of the exchange, we allowed each student to choose one book [6] they had not brought one. This rule helped more students take [7]. At the end of the day, we took the remaining books to the community library, where they could [8] more readers.\n\n[E071] Choose the best word for [4].",
+          "answer": "C",
+          "analysis": "掉页的书退还给原主人，returned to。",
+          "category": "完形填空",
+          "options": {
+            "A": "lent",
+            "B": "invited",
+            "C": "returned",
+            "D": "compared"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze · The Book Exchange\n\nOur class planned a book exchange. In the first week, we received very few books because nobody was sure what to [1]. We then put up a list of examples near the classroom door. It encouraged students to [2] books they had finished and no longer needed. Two volunteers checked each book to make sure it was in good [3]. If its pages were missing, the book was [4] to its owner. We sorted the rest by subject so visitors could find a suitable book more [5]. On the day of the exchange, we allowed each student to choose one book [6] they had not brought one. This rule helped more students take [7]. At the end of the day, we took the remaining books to the community library, where they could [8] more readers.\n\n[E072] Choose the best word for [5].",
+          "answer": "B",
+          "analysis": "按学科分类后，访客更容易找到书。",
+          "category": "完形填空",
+          "options": {
+            "A": "mainly",
+            "B": "easily",
+            "C": "loudly",
+            "D": "heavily"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze · The Book Exchange\n\nOur class planned a book exchange. In the first week, we received very few books because nobody was sure what to [1]. We then put up a list of examples near the classroom door. It encouraged students to [2] books they had finished and no longer needed. Two volunteers checked each book to make sure it was in good [3]. If its pages were missing, the book was [4] to its owner. We sorted the rest by subject so visitors could find a suitable book more [5]. On the day of the exchange, we allowed each student to choose one book [6] they had not brought one. This rule helped more students take [7]. At the end of the day, we took the remaining books to the community library, where they could [8] more readers.\n\n[E073] Choose the best phrase for [6].",
+          "answer": "B",
+          "analysis": "没带书的人也可以选书，even if 表让步。",
+          "category": "完形填空",
+          "options": {
+            "A": "now that",
+            "B": "even if",
+            "C": "so that",
+            "D": "as soon as"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Cloze · The Book Exchange\n\nOur class planned a book exchange. In the first week, we received very few books because nobody was sure what to [1]. We then put up a list of examples near the classroom door. It encouraged students to [2] books they had finished and no longer needed. Two volunteers checked each book to make sure it was in good [3]. If its pages were missing, the book was [4] to its owner. We sorted the rest by subject so visitors could find a suitable book more [5]. On the day of the exchange, we allowed each student to choose one book [6] they had not brought one. This rule helped more students take [7]. At the end of the day, we took the remaining books to the community library, where they could [8] more readers.\n\n[E074] Choose the best word for [7].",
+          "answer": "D",
+          "analysis": "take part 意为参加；take place 意为发生。",
+          "category": "完形填空",
+          "options": {
+            "A": "place",
+            "B": "care",
+            "C": "action",
+            "D": "part"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Cloze · The Book Exchange\n\nOur class planned a book exchange. In the first week, we received very few books because nobody was sure what to [1]. We then put up a list of examples near the classroom door. It encouraged students to [2] books they had finished and no longer needed. Two volunteers checked each book to make sure it was in good [3]. If its pages were missing, the book was [4] to its owner. We sorted the rest by subject so visitors could find a suitable book more [5]. On the day of the exchange, we allowed each student to choose one book [6] they had not brought one. This rule helped more students take [7]. At the end of the day, we took the remaining books to the community library, where they could [8] more readers.\n\n[E075] Choose the best word for [8].",
+          "answer": "D",
+          "analysis": "送到社区图书馆使所剩书有机会接触更多读者。",
+          "category": "完形填空",
+          "options": {
+            "A": "miss",
+            "B": "stop",
+            "C": "follow",
+            "D": "reach"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank\n\nUse each word at most once: local / enough / choose / carefully / improve / sudden / invite.\nA cycling club asked its members how to [1] its Sunday rides. Some people said the trips were too hard for beginners. After reading the comments [2], the leaders decided to offer two routes. Riders could [3] a short route or a longer one. The club also checked that there were [4] leaders to guide both groups. It advertised the rides in a [5] newspaper.\n\n[E076] Choose the word for [1].",
+          "answer": "E",
+          "analysis": "how to improve its Sunday rides 指怎样改进活动，接下文反馈。",
+          "category": "选词填空",
+          "options": {
+            "A": "local",
+            "B": "enough",
+            "C": "choose",
+            "D": "carefully",
+            "E": "improve",
+            "F": "sudden",
+            "G": "invite"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank\n\nUse each word at most once: local / enough / choose / carefully / improve / sudden / invite.\nA cycling club asked its members how to [1] its Sunday rides. Some people said the trips were too hard for beginners. After reading the comments [2], the leaders decided to offer two routes. Riders could [3] a short route or a longer one. The club also checked that there were [4] leaders to guide both groups. It advertised the rides in a [5] newspaper.\n\n[E077] Choose the word for [2].",
+          "answer": "D",
+          "analysis": "修饰阅读这一动作，carefully 表示仔细。",
+          "category": "选词填空",
+          "options": {
+            "A": "local",
+            "B": "enough",
+            "C": "choose",
+            "D": "carefully",
+            "E": "improve",
+            "F": "sudden",
+            "G": "invite"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank\n\nUse each word at most once: local / enough / choose / carefully / improve / sudden / invite.\nA cycling club asked its members how to [1] its Sunday rides. Some people said the trips were too hard for beginners. After reading the comments [2], the leaders decided to offer two routes. Riders could [3] a short route or a longer one. The club also checked that there were [4] leaders to guide both groups. It advertised the rides in a [5] newspaper.\n\n[E078] Choose the word for [3].",
+          "answer": "C",
+          "analysis": "在长路线和短路线之间选择，用 choose。",
+          "category": "选词填空",
+          "options": {
+            "A": "local",
+            "B": "enough",
+            "C": "choose",
+            "D": "carefully",
+            "E": "improve",
+            "F": "sudden",
+            "G": "invite"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank\n\nUse each word at most once: local / enough / choose / carefully / improve / sudden / invite.\nA cycling club asked its members how to [1] its Sunday rides. Some people said the trips were too hard for beginners. After reading the comments [2], the leaders decided to offer two routes. Riders could [3] a short route or a longer one. The club also checked that there were [4] leaders to guide both groups. It advertised the rides in a [5] newspaper.\n\n[E079] Choose the word for [4].",
+          "answer": "B",
+          "analysis": "enough leaders 意为有足够的带队人员，两条路线都能得到指引。",
+          "category": "选词填空",
+          "options": {
+            "A": "local",
+            "B": "enough",
+            "C": "choose",
+            "D": "carefully",
+            "E": "improve",
+            "F": "sudden",
+            "G": "invite"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Word bank\n\nUse each word at most once: local / enough / choose / carefully / improve / sudden / invite.\nA cycling club asked its members how to [1] its Sunday rides. Some people said the trips were too hard for beginners. After reading the comments [2], the leaders decided to offer two routes. Riders could [3] a short route or a longer one. The club also checked that there were [4] leaders to guide both groups. It advertised the rides in a [5] newspaper.\n\n[E080] Choose the word for [5].",
+          "answer": "A",
+          "analysis": "local newspaper 是本地报纸，local 作定语。",
+          "category": "选词填空",
+          "options": {
+            "A": "local",
+            "B": "enough",
+            "C": "choose",
+            "D": "carefully",
+            "E": "improve",
+            "F": "sudden",
+            "G": "invite"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Sentence completion · Planning a Small Event\n\nStart by deciding why the event is needed. [1] Then choose a room and check when it is free. [2] About a week before the day, tell people when and where to arrive. [3] After the event, ask a few visitors what worked well. [4]\n\n[E081] Choose the sentence for [1].",
+          "answer": "A",
+          "analysis": "clear purpose 呼应 why the event is needed，活动内容随目的确定。",
+          "category": "选句填空",
+          "options": {
+            "A": "A clear purpose helps you decide which activities to include.",
+            "B": "Put unused chairs back after the event.",
+            "C": "Some rooms already have a piano.",
+            "D": "Send the final report to everyone who attended."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Sentence completion · Planning a Small Event\n\nStart by deciding why the event is needed. [1] Then choose a room and check when it is free. [2] About a week before the day, tell people when and where to arrive. [3] After the event, ask a few visitors what worked well. [4]\n\n[E082] Choose the sentence for [2].",
+          "answer": "A",
+          "analysis": "it 指房间，先确认空档，再订房。",
+          "category": "选句填空",
+          "options": {
+            "A": "Book it as soon as you find a suitable time.",
+            "B": "Keep your notes from last year's event.",
+            "C": "Ask visitors whether they liked the food.",
+            "D": "A good question can start a useful discussion."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Sentence completion · Planning a Small Event\n\nStart by deciding why the event is needed. [1] Then choose a room and check when it is free. [2] About a week before the day, tell people when and where to arrive. [3] After the event, ask a few visitors what worked well. [4]\n\n[E083] Choose the sentence for [3].",
+          "answer": "B",
+          "analysis": "时间地点通知之后可附地图，帮助定位房间。",
+          "category": "选句填空",
+          "options": {
+            "A": "Start by comparing next month's rooms.",
+            "B": "Include a map if the room is difficult to find.",
+            "C": "Choose the best comments after everyone leaves.",
+            "D": "Decide whether the event is needed at all."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Sentence completion · Planning a Small Event\n\nStart by deciding why the event is needed. [1] Then choose a room and check when it is free. [2] About a week before the day, tell people when and where to arrive. [3] After the event, ask a few visitors what worked well. [4]\n\n[E084] Choose the sentence for [4].",
+          "answer": "B",
+          "analysis": "their answers 指刚收集的访客反馈，用于下次改进。",
+          "category": "选句填空",
+          "options": {
+            "A": "Choose a room with a larger table this morning.",
+            "B": "Use their answers to plan the next event.",
+            "C": "Ask a driver to wait outside during the meeting.",
+            "D": "Send the invitation before you choose a date."
+          }
+        }
+      ]
+    },
+    {
+      "title": "四川专升本｜大学英语｜改错、翻译与写作（去重版）",
+      "description": "查重后保留 15 道，题号和原题分值见卷内题目。",
+      "duration": 100,
+      "paperType": "专项训练",
+      "questions": [
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "Error correction · A Museum Visit\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Last Saturday, our class visit the city museum.\n[2] Our guide gave us some useful advices before the tour.\n[3] She asked us not touch the old machines.\n[4] We stayed for two hours and listened careful to her stories.\n\n[E085] Correct sentence [1].",
+          "answer": "Last Saturday, our class visited the city museum.",
+          "analysis": "Last Saturday 是过去时间，谓语 visit 要改为 visited。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "Error correction · A Museum Visit\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Last Saturday, our class visit the city museum.\n[2] Our guide gave us some useful advices before the tour.\n[3] She asked us not touch the old machines.\n[4] We stayed for two hours and listened careful to her stories.\n\n[E086] Correct sentence [2].",
+          "answer": "Our guide gave us some useful advice before the tour.",
+          "analysis": "advice 是不可数名词，此处去掉复数结尾。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "Error correction · A Museum Visit\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Last Saturday, our class visit the city museum.\n[2] Our guide gave us some useful advices before the tour.\n[3] She asked us not touch the old machines.\n[4] We stayed for two hours and listened careful to her stories.\n\n[E087] Correct sentence [3].",
+          "answer": "She asked us not to touch the old machines.",
+          "analysis": "ask sb. not to do sth. 表示要求某人不要做某事。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "Error correction · A Museum Visit\n\nEach numbered sentence contains exactly one error. Rewrite the indicated sentence correctly.\n[1] Last Saturday, our class visit the city museum.\n[2] Our guide gave us some useful advices before the tour.\n[3] She asked us not touch the old machines.\n[4] We stayed for two hours and listened careful to her stories.\n\n[E088] Correct sentence [4].",
+          "answer": "We stayed for two hours and listened carefully to her stories.",
+          "analysis": "修饰 listened 需要副词 carefully。",
+          "category": "短文改错"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "[E089] Translate into Chinese: Please let us know as soon as you receive the package.",
+          "answer": "你一收到包裹就请通知我们。",
+          "analysis": "as soon as 表示“一……就……”，let us know 表示“告诉我们”。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E090] Translate into Chinese: The notice explains how to apply for a library card online.",
+          "answer": "这则通知说明了如何在网上申请图书证。",
+          "analysis": "how to apply 是 explains 的宾语，apply for 表示申请。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E091] Translate into Chinese: Although the shop was small, it offered a wide range of tools at reasonable prices.",
+          "answer": "虽然这家店不大，但它以合理的价格提供了多种工具。",
+          "analysis": "保留让步关系，a wide range of 意为多种多样，at reasonable prices 意为价格合理。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E092] Translate into Chinese: The project would have taken much longer without the support of local residents.",
+          "answer": "如果没有当地居民的支持，这个项目本来会花更长时间。",
+          "analysis": "without 引出隐含条件，would have taken 表示过去的反事实结果。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "[E093] 把下列句子译成英文：请在离开办公室前关掉所有设备。",
+          "answer": "Please turn off all the equipment before leaving the office.",
+          "analysis": "equipment 作不可数名词；before 后可接动名词，主语与主句一致。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "[E094] 把下列句子译成英文：我们昨天用了半小时检查这份报告。",
+          "answer": "It took us half an hour to check the report yesterday.",
+          "analysis": "It took sb. some time to do sth.，也可用 We spent half an hour checking...。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E095] 把下列句子译成英文：如果明天下雨，我们就把活动改到室内举行。",
+          "answer": "If it rains tomorrow, we will move the event indoors.",
+          "analysis": "if 从句用一般现在时，主句用 will；indoors 在这里作副词。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E096] 把下列句子译成英文：这是一项学生可以在课余时间参加的活动。",
+          "answer": "This is an activity that students can join in their free time.",
+          "analysis": "关系代词 that 在定语从句中作 join 的宾语；in their free time 表示在课余时间。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 15,
+          "content": "[E097] Write an email of at least 100 words to invite classmates to a Saturday campus clean-up. State the purpose, time and meeting place, and explain what to bring and how to sign up.",
+          "answer": "Subject: Join Our Saturday Campus Clean-up\n\nDear classmates,\n\nOur class is organizing a campus clean-up this Saturday to make the area around the library more pleasant for everyone. We will meet at the main library entrance at nine in the morning and finish before noon. We will work in small groups, pick up litter, and put recyclable materials in separate bags. Please wear comfortable shoes and bring a pair of gloves and a bottle of water. We will provide bags and basic tools. If you would like to join us, please reply to this email by Thursday evening and include your name. Your help will make a real difference.\n\nBest wishes,\nLi Hua",
+          "analysis": "建议评分点：邀请与目的、时间地点、携带物品和报名方式齐全；邮件体例与语气得当；表达连贯且至少 100 词。",
+          "category": "短文写作"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 15,
+          "content": "[E098] Write an essay of at least 100 words about a study habit that has helped you. Describe the habit, explain how you developed it, and give a specific example of its effect.",
+          "answer": "One study habit that has helped me is testing myself before looking at my notes. I used to read the same page again and again, but I often forgot it the next day. I began closing my book after each section and writing down three main ideas from memory. Then I checked my notes and marked the points that I had missed. At first this felt slower, so I used the method for only ten minutes each evening. Before a computer test, I tried writing several spreadsheet formulas without help. That showed me exactly which formulas I still confused, and I was able to review them before the test.",
+          "analysis": "建议评分点：说清习惯、形成过程、具体效果；过去事件时态一致；事例与主题相关且至少 100 词。",
+          "category": "短文写作"
+        },
+        {
+          "type": 4,
+          "difficulty": 3,
+          "score": 15,
+          "content": "[E099] A class survey of 80 students recorded their main way of reviewing English: vocabulary cards 34, practice papers 26, videos 12, and group discussion 8. Write at least 100 words. Summarize the main findings, suggest a possible reason, and give one practical recommendation.",
+          "answer": "The survey shows that vocabulary cards were the most common way to review English in this class. Thirty-four of the eighty students chose them, while twenty-six mainly used practice papers. Videos and group discussion were less common, with twelve and eight students respectively. One possible reason is that cards are easy to use during short breaks, whereas group discussion requires several people to be free at the same time. However, the results describe preferences and do not tell us which method produced higher scores. I suggest using cards for daily review and doing one short practice paper each week. The paper can show whether students are able to use the words they have learned.",
+          "analysis": "建议评分点：准确报告数据和主要对比；将可能原因与已知数据区分；建议具体且至少 100 词。",
+          "category": "短文写作"
+        }
+      ]
+    }
+  ]
+}

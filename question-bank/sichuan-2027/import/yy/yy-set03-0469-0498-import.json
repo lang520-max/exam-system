@@ -1,0 +1,466 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0469 至 YY-0498",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0469] The blanket at the back of the bus\n\nTen years ago a town bus company gave drivers a small bag for things left by passengers. Most of the bags held gloves, travel cards, or books. The company stored the bags in its office for a month. A passenger who had lost something needed to give the route, the travel time, and a short description. Staff could not always say whether they had found the right item, because the driver had recorded a time but had not recorded the seat or the direction of travel.\n\nWhen a child left a special blanket on a bus one winter, an office worker tried to help the family. They knew the bus number, but both morning buses had stopped outside the school within ten minutes of one another. The worker found a blue blanket in one bag. It was too small and came from a later bus. A driver then remembered seeing a larger blanket with a white corner. It was still on the back seat because the driver had been called to help a passenger before checking the whole bus.\n\nThe company changed the record so that drivers could note a few details before they put each item away. The form asked for a direction, a section of the bus, and a specific feature. Drivers were not asked to guess how much an item was worth. They entered the route and time as before. The office also wrote down which details a passenger had supplied. This helped a second worker continue the search without asking the family to repeat everything.\n\nThe new form did not make every object easy to return. Two pairs of black gloves might still look identical. The manager said the aim was to improve the chances of matching an object to a journey. The next month, the office tracked how many items it returned and how often it needed to contact the same driver twice.\n\nHow long did the company originally keep the bags?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：容易。首段写明保存一个月。",
+          "options": {
+            "A": "For ten days.",
+            "B": "For one year.",
+            "C": "For a month.",
+            "D": "For one morning."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0470] The blanket at the back of the bus\n\nTen years ago a town bus company gave drivers a small bag for things left by passengers. Most of the bags held gloves, travel cards, or books. The company stored the bags in its office for a month. A passenger who had lost something needed to give the route, the travel time, and a short description. Staff could not always say whether they had found the right item, because the driver had recorded a time but had not recorded the seat or the direction of travel.\n\nWhen a child left a special blanket on a bus one winter, an office worker tried to help the family. They knew the bus number, but both morning buses had stopped outside the school within ten minutes of one another. The worker found a blue blanket in one bag. It was too small and came from a later bus. A driver then remembered seeing a larger blanket with a white corner. It was still on the back seat because the driver had been called to help a passenger before checking the whole bus.\n\nThe company changed the record so that drivers could note a few details before they put each item away. The form asked for a direction, a section of the bus, and a specific feature. Drivers were not asked to guess how much an item was worth. They entered the route and time as before. The office also wrote down which details a passenger had supplied. This helped a second worker continue the search without asking the family to repeat everything.\n\nThe new form did not make every object easy to return. Two pairs of black gloves might still look identical. The manager said the aim was to improve the chances of matching an object to a journey. The next month, the office tracked how many items it returned and how often it needed to contact the same driver twice.\n\nWhy was the family's bus difficult to identify?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第二段给出同路线短间隔到站的情况。",
+          "options": {
+            "A": "The child left the town on a later train.",
+            "B": "Two morning buses had stopped near the school around the same time.",
+            "C": "The child did not know the color of the blanket.",
+            "D": "The bus company used the same driver every evening."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0471] The blanket at the back of the bus\n\nTen years ago a town bus company gave drivers a small bag for things left by passengers. Most of the bags held gloves, travel cards, or books. The company stored the bags in its office for a month. A passenger who had lost something needed to give the route, the travel time, and a short description. Staff could not always say whether they had found the right item, because the driver had recorded a time but had not recorded the seat or the direction of travel.\n\nWhen a child left a special blanket on a bus one winter, an office worker tried to help the family. They knew the bus number, but both morning buses had stopped outside the school within ten minutes of one another. The worker found a blue blanket in one bag. It was too small and came from a later bus. A driver then remembered seeing a larger blanket with a white corner. It was still on the back seat because the driver had been called to help a passenger before checking the whole bus.\n\nThe company changed the record so that drivers could note a few details before they put each item away. The form asked for a direction, a section of the bus, and a specific feature. Drivers were not asked to guess how much an item was worth. They entered the route and time as before. The office also wrote down which details a passenger had supplied. This helped a second worker continue the search without asking the family to repeat everything.\n\nThe new form did not make every object easy to return. Two pairs of black gloves might still look identical. The manager said the aim was to improve the chances of matching an object to a journey. The next month, the office tracked how many items it returned and how often it needed to contact the same driver twice.\n\nWhy was the larger blanket still on the seat?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。司机先帮助乘客，没有完成车辆检查。",
+          "options": {
+            "A": "The route was not used that week.",
+            "B": "The driver had been called away to help somebody.",
+            "C": "It had been put back by the office worker.",
+            "D": "It was still in the family bag."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0472] The blanket at the back of the bus\n\nTen years ago a town bus company gave drivers a small bag for things left by passengers. Most of the bags held gloves, travel cards, or books. The company stored the bags in its office for a month. A passenger who had lost something needed to give the route, the travel time, and a short description. Staff could not always say whether they had found the right item, because the driver had recorded a time but had not recorded the seat or the direction of travel.\n\nWhen a child left a special blanket on a bus one winter, an office worker tried to help the family. They knew the bus number, but both morning buses had stopped outside the school within ten minutes of one another. The worker found a blue blanket in one bag. It was too small and came from a later bus. A driver then remembered seeing a larger blanket with a white corner. It was still on the back seat because the driver had been called to help a passenger before checking the whole bus.\n\nThe company changed the record so that drivers could note a few details before they put each item away. The form asked for a direction, a section of the bus, and a specific feature. Drivers were not asked to guess how much an item was worth. They entered the route and time as before. The office also wrote down which details a passenger had supplied. This helped a second worker continue the search without asking the family to repeat everything.\n\nThe new form did not make every object easy to return. Two pairs of black gloves might still look identical. The manager said the aim was to improve the chances of matching an object to a journey. The next month, the office tracked how many items it returned and how often it needed to contact the same driver twice.\n\nWhat new detail was useful in the driver's form?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：中等。记录座位所在区域可缩小匹配范围。",
+          "options": {
+            "A": "The date the bus company opened.",
+            "B": "The number of phones left at the office.",
+            "C": "The price of the item in a shop.",
+            "D": "The area of the bus where an item was found."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0473] The blanket at the back of the bus\n\nTen years ago a town bus company gave drivers a small bag for things left by passengers. Most of the bags held gloves, travel cards, or books. The company stored the bags in its office for a month. A passenger who had lost something needed to give the route, the travel time, and a short description. Staff could not always say whether they had found the right item, because the driver had recorded a time but had not recorded the seat or the direction of travel.\n\nWhen a child left a special blanket on a bus one winter, an office worker tried to help the family. They knew the bus number, but both morning buses had stopped outside the school within ten minutes of one another. The worker found a blue blanket in one bag. It was too small and came from a later bus. A driver then remembered seeing a larger blanket with a white corner. It was still on the back seat because the driver had been called to help a passenger before checking the whole bus.\n\nThe company changed the record so that drivers could note a few details before they put each item away. The form asked for a direction, a section of the bus, and a specific feature. Drivers were not asked to guess how much an item was worth. They entered the route and time as before. The office also wrote down which details a passenger had supplied. This helped a second worker continue the search without asking the family to repeat everything.\n\nThe new form did not make every object easy to return. Two pairs of black gloves might still look identical. The manager said the aim was to improve the chances of matching an object to a journey. The next month, the office tracked how many items it returned and how often it needed to contact the same driver twice.\n\nWhat would best show whether the changed system helped?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较难。末段说明按归还和重复联系次数评价。",
+          "options": {
+            "A": "More passengers travelling near the school in the morning.",
+            "B": "More successful returns and fewer repeated calls to drivers.",
+            "C": "More bags kept in the office at the end of the month.",
+            "D": "More expensive things being found than before."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0474] Why a clay cup needs time\n\nA community workshop sometimes teaches people to make cups from clay. On the first morning, students form a small bowl and then join a handle to the side. Some beginners assume this is the whole job. The finished pieces must dry before the teacher puts them into an oven made for clay. When the group has time, the cups are also painted. A note on the wall explains that the drying step takes longer on some days than on others.\n\nLast winter a student wanted to take a cup home early for a birthday. The surface felt dry after a day, so she asked the teacher to put it into the next group of pieces. The teacher showed her the base, which was still darker than the top. The main part of the cup had walls of different thicknesses. The thicker places dried more slowly. The teacher did not try to make the cup dry by moving it very close to a heater. Instead, it stayed on a shelf with space around it.\n\nThe class used its waiting time to compare other pieces. One student had made a cup whose thin side had already bent a little as it dried. Another had shaped a thicker base so that the cup could stand securely, but she had left more time before painting. The teacher asked each student to record what had changed. They noticed that an early result could say more about the process than about the final quality of the cup.\n\nAt the next lesson the birthday cup was ready for the oven. The student had already made a paper card for the birthday itself. She gave the cup the following weekend. Later, when a new group came to the workshop, she explained that making something by hand meant planning the waiting as carefully as the work. She could measure the size of a cup herself, but she had to judge when the clay was actually ready for the next step.\n\nWhich part was darker when the birthday cup still needed more time?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：容易。第二段描述杯底仍比顶部深。",
+          "options": {
+            "A": "The outer top edge.",
+            "B": "The base.",
+            "C": "The handle only.",
+            "D": "The paint on the outside."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0475] Why a clay cup needs time\n\nA community workshop sometimes teaches people to make cups from clay. On the first morning, students form a small bowl and then join a handle to the side. Some beginners assume this is the whole job. The finished pieces must dry before the teacher puts them into an oven made for clay. When the group has time, the cups are also painted. A note on the wall explains that the drying step takes longer on some days than on others.\n\nLast winter a student wanted to take a cup home early for a birthday. The surface felt dry after a day, so she asked the teacher to put it into the next group of pieces. The teacher showed her the base, which was still darker than the top. The main part of the cup had walls of different thicknesses. The thicker places dried more slowly. The teacher did not try to make the cup dry by moving it very close to a heater. Instead, it stayed on a shelf with space around it.\n\nThe class used its waiting time to compare other pieces. One student had made a cup whose thin side had already bent a little as it dried. Another had shaped a thicker base so that the cup could stand securely, but she had left more time before painting. The teacher asked each student to record what had changed. They noticed that an early result could say more about the process than about the final quality of the cup.\n\nAt the next lesson the birthday cup was ready for the oven. The student had already made a paper card for the birthday itself. She gave the cup the following weekend. Later, when a new group came to the workshop, she explained that making something by hand meant planning the waiting as carefully as the work. She could measure the size of a cup herself, but she had to judge when the clay was actually ready for the next step.\n\nWhy was the clay not ready as quickly in some places?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。厚薄不均使干燥速度不同。",
+          "options": {
+            "A": "Thicker places took longer to dry.",
+            "B": "The handle had been put in the oven separately.",
+            "C": "The cup was always kept in water.",
+            "D": "The class had painted the cup before shaping it."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0476] Why a clay cup needs time\n\nA community workshop sometimes teaches people to make cups from clay. On the first morning, students form a small bowl and then join a handle to the side. Some beginners assume this is the whole job. The finished pieces must dry before the teacher puts them into an oven made for clay. When the group has time, the cups are also painted. A note on the wall explains that the drying step takes longer on some days than on others.\n\nLast winter a student wanted to take a cup home early for a birthday. The surface felt dry after a day, so she asked the teacher to put it into the next group of pieces. The teacher showed her the base, which was still darker than the top. The main part of the cup had walls of different thicknesses. The thicker places dried more slowly. The teacher did not try to make the cup dry by moving it very close to a heater. Instead, it stayed on a shelf with space around it.\n\nThe class used its waiting time to compare other pieces. One student had made a cup whose thin side had already bent a little as it dried. Another had shaped a thicker base so that the cup could stand securely, but she had left more time before painting. The teacher asked each student to record what had changed. They noticed that an early result could say more about the process than about the final quality of the cup.\n\nAt the next lesson the birthday cup was ready for the oven. The student had already made a paper card for the birthday itself. She gave the cup the following weekend. Later, when a new group came to the workshop, she explained that making something by hand meant planning the waiting as carefully as the work. She could measure the size of a cup herself, but she had to judge when the clay was actually ready for the next step.\n\nWhat did the student give on the birthday itself?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。末段纸卡当天送，杯子下周末送。",
+          "options": {
+            "A": "A paper card.",
+            "B": "The finished cup.",
+            "C": "A set of clay tools.",
+            "D": "A workshop record."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0477] Why a clay cup needs time\n\nA community workshop sometimes teaches people to make cups from clay. On the first morning, students form a small bowl and then join a handle to the side. Some beginners assume this is the whole job. The finished pieces must dry before the teacher puts them into an oven made for clay. When the group has time, the cups are also painted. A note on the wall explains that the drying step takes longer on some days than on others.\n\nLast winter a student wanted to take a cup home early for a birthday. The surface felt dry after a day, so she asked the teacher to put it into the next group of pieces. The teacher showed her the base, which was still darker than the top. The main part of the cup had walls of different thicknesses. The thicker places dried more slowly. The teacher did not try to make the cup dry by moving it very close to a heater. Instead, it stayed on a shelf with space around it.\n\nThe class used its waiting time to compare other pieces. One student had made a cup whose thin side had already bent a little as it dried. Another had shaped a thicker base so that the cup could stand securely, but she had left more time before painting. The teacher asked each student to record what had changed. They noticed that an early result could say more about the process than about the final quality of the cup.\n\nAt the next lesson the birthday cup was ready for the oven. The student had already made a paper card for the birthday itself. She gave the cup the following weekend. Later, when a new group came to the workshop, she explained that making something by hand meant planning the waiting as carefully as the work. She could measure the size of a cup herself, but she had to judge when the clay was actually ready for the next step.\n\nWhy did the teacher ask students to record changes while the cups dried?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：中等。等待时观察不同样品的变化有助理解过程。",
+          "options": {
+            "A": "They had to decide how much the oven was worth.",
+            "B": "They were preparing a register of everyone's birthdays.",
+            "C": "They could learn how the process affected different pieces.",
+            "D": "They wanted to check who could paint a cup fastest."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0478] Why a clay cup needs time\n\nA community workshop sometimes teaches people to make cups from clay. On the first morning, students form a small bowl and then join a handle to the side. Some beginners assume this is the whole job. The finished pieces must dry before the teacher puts them into an oven made for clay. When the group has time, the cups are also painted. A note on the wall explains that the drying step takes longer on some days than on others.\n\nLast winter a student wanted to take a cup home early for a birthday. The surface felt dry after a day, so she asked the teacher to put it into the next group of pieces. The teacher showed her the base, which was still darker than the top. The main part of the cup had walls of different thicknesses. The thicker places dried more slowly. The teacher did not try to make the cup dry by moving it very close to a heater. Instead, it stayed on a shelf with space around it.\n\nThe class used its waiting time to compare other pieces. One student had made a cup whose thin side had already bent a little as it dried. Another had shaped a thicker base so that the cup could stand securely, but she had left more time before painting. The teacher asked each student to record what had changed. They noticed that an early result could say more about the process than about the final quality of the cup.\n\nAt the next lesson the birthday cup was ready for the oven. The student had already made a paper card for the birthday itself. She gave the cup the following weekend. Later, when a new group came to the workshop, she explained that making something by hand meant planning the waiting as carefully as the work. She could measure the size of a cup herself, but she had to judge when the clay was actually ready for the next step.\n\nWhat did the student later learn about planning handmade work?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较难。末段指出等待也应计入计划。",
+          "options": {
+            "A": "Wait until the last day before shaping the cup.",
+            "B": "Allow time for stages whose readiness must be judged.",
+            "C": "Arrange for every material to dry in exactly one day.",
+            "D": "Use a heater instead of looking at the clay."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0479] A morning spent with the town clock\n\nAt eight o'clock each morning a clock on the old council building rings. For decades residents have used it as part of their routine. The clock is no longer the most accurate way of telling the time. People can check their phones, and drivers see the time on signs near the station. Even so, several people complained when the clock stopped one Monday. It was not clear whether they missed the time or the familiar sound.\n\nAn engineer visited the building on Wednesday. She took a careful look at the clock and discovered that one part was not moving freely. The council considered fitting a new system that would make the bell ring at the right time without using the old machine. Before making the change, it asked former building workers what they remembered. One of them brought an old notebook listing the dates when the clock had been checked. The engineer found several entries about the same part.\n\nThe council gave the engineer a morning to show the public how the clock worked. Visitors could not enter the small room where its parts moved, so she set up a camera and showed a picture on a screen. A local teacher pointed out that the repair could make a good lesson about keeping records. Without the notebook, the engineer might have treated the trouble as a single event. With it, she could consider whether the part had needed extra attention for many years.\n\nIn the end the council repaired the old machine and kept the record beside the door. Some visitors said they still checked their phones every morning. Nevertheless, they liked hearing the bell again. The council learned that a public object could matter even after a newer tool had taken over its original practical job. In this case the sound helped mark the start of the working day for people who had heard it for many years.\n\nAt what time did the clock usually ring each morning?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：容易。首句直接给出时刻。",
+          "options": {
+            "A": "At ten o'clock.",
+            "B": "At twelve o'clock.",
+            "C": "At seven o'clock.",
+            "D": "At eight o'clock."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0480] A morning spent with the town clock\n\nAt eight o'clock each morning a clock on the old council building rings. For decades residents have used it as part of their routine. The clock is no longer the most accurate way of telling the time. People can check their phones, and drivers see the time on signs near the station. Even so, several people complained when the clock stopped one Monday. It was not clear whether they missed the time or the familiar sound.\n\nAn engineer visited the building on Wednesday. She took a careful look at the clock and discovered that one part was not moving freely. The council considered fitting a new system that would make the bell ring at the right time without using the old machine. Before making the change, it asked former building workers what they remembered. One of them brought an old notebook listing the dates when the clock had been checked. The engineer found several entries about the same part.\n\nThe council gave the engineer a morning to show the public how the clock worked. Visitors could not enter the small room where its parts moved, so she set up a camera and showed a picture on a screen. A local teacher pointed out that the repair could make a good lesson about keeping records. Without the notebook, the engineer might have treated the trouble as a single event. With it, she could consider whether the part had needed extra attention for many years.\n\nIn the end the council repaired the old machine and kept the record beside the door. Some visitors said they still checked their phones every morning. Nevertheless, they liked hearing the bell again. The council learned that a public object could matter even after a newer tool had taken over its original practical job. In this case the sound helped mark the start of the working day for people who had heard it for many years.\n\nWhat old record did a former worker bring?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。第二段记录维护日期和部件情况。",
+          "options": {
+            "A": "A photograph of the modern clock at the station.",
+            "B": "A list of phone numbers for local drivers.",
+            "C": "A notebook showing when the clock had been checked.",
+            "D": "A book about school lessons."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0481] A morning spent with the town clock\n\nAt eight o'clock each morning a clock on the old council building rings. For decades residents have used it as part of their routine. The clock is no longer the most accurate way of telling the time. People can check their phones, and drivers see the time on signs near the station. Even so, several people complained when the clock stopped one Monday. It was not clear whether they missed the time or the familiar sound.\n\nAn engineer visited the building on Wednesday. She took a careful look at the clock and discovered that one part was not moving freely. The council considered fitting a new system that would make the bell ring at the right time without using the old machine. Before making the change, it asked former building workers what they remembered. One of them brought an old notebook listing the dates when the clock had been checked. The engineer found several entries about the same part.\n\nThe council gave the engineer a morning to show the public how the clock worked. Visitors could not enter the small room where its parts moved, so she set up a camera and showed a picture on a screen. A local teacher pointed out that the repair could make a good lesson about keeping records. Without the notebook, the engineer might have treated the trouble as a single event. With it, she could consider whether the part had needed extra attention for many years.\n\nIn the end the council repaired the old machine and kept the record beside the door. Some visitors said they still checked their phones every morning. Nevertheless, they liked hearing the bell again. The council learned that a public object could matter even after a newer tool had taken over its original practical job. In this case the sound helped mark the start of the working day for people who had heard it for many years.\n\nHow did visitors see the clock's parts during the demonstration?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较易。小房间不对游客开放，画面由摄像头提供。",
+          "options": {
+            "A": "By watching the engineer from the station.",
+            "B": "By entering the room one at a time.",
+            "C": "By reading the names on a public door.",
+            "D": "Through a camera picture shown on a screen."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0482] A morning spent with the town clock\n\nAt eight o'clock each morning a clock on the old council building rings. For decades residents have used it as part of their routine. The clock is no longer the most accurate way of telling the time. People can check their phones, and drivers see the time on signs near the station. Even so, several people complained when the clock stopped one Monday. It was not clear whether they missed the time or the familiar sound.\n\nAn engineer visited the building on Wednesday. She took a careful look at the clock and discovered that one part was not moving freely. The council considered fitting a new system that would make the bell ring at the right time without using the old machine. Before making the change, it asked former building workers what they remembered. One of them brought an old notebook listing the dates when the clock had been checked. The engineer found several entries about the same part.\n\nThe council gave the engineer a morning to show the public how the clock worked. Visitors could not enter the small room where its parts moved, so she set up a camera and showed a picture on a screen. A local teacher pointed out that the repair could make a good lesson about keeping records. Without the notebook, the engineer might have treated the trouble as a single event. With it, she could consider whether the part had needed extra attention for many years.\n\nIn the end the council repaired the old machine and kept the record beside the door. Some visitors said they still checked their phones every morning. Nevertheless, they liked hearing the bell again. The council learned that a public object could matter even after a newer tool had taken over its original practical job. In this case the sound helped mark the start of the working day for people who had heard it for many years.\n\nWhy was the notebook valuable to the engineer?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：中等。旧记录让一次故障可放到长期历史里分析。",
+          "options": {
+            "A": "It showed that the problem part might have needed attention before.",
+            "B": "It proved people no longer checked their phones.",
+            "C": "It showed where every visitor had first heard the bell.",
+            "D": "It let the engineer replace the old machine immediately."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0483] A morning spent with the town clock\n\nAt eight o'clock each morning a clock on the old council building rings. For decades residents have used it as part of their routine. The clock is no longer the most accurate way of telling the time. People can check their phones, and drivers see the time on signs near the station. Even so, several people complained when the clock stopped one Monday. It was not clear whether they missed the time or the familiar sound.\n\nAn engineer visited the building on Wednesday. She took a careful look at the clock and discovered that one part was not moving freely. The council considered fitting a new system that would make the bell ring at the right time without using the old machine. Before making the change, it asked former building workers what they remembered. One of them brought an old notebook listing the dates when the clock had been checked. The engineer found several entries about the same part.\n\nThe council gave the engineer a morning to show the public how the clock worked. Visitors could not enter the small room where its parts moved, so she set up a camera and showed a picture on a screen. A local teacher pointed out that the repair could make a good lesson about keeping records. Without the notebook, the engineer might have treated the trouble as a single event. With it, she could consider whether the part had needed extra attention for many years.\n\nIn the end the council repaired the old machine and kept the record beside the door. Some visitors said they still checked their phones every morning. Nevertheless, they liked hearing the bell again. The council learned that a public object could matter even after a newer tool had taken over its original practical job. In this case the sound helped mark the start of the working day for people who had heard it for many years.\n\nWhy could the sound remain important in the town?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较难。末段给出功能之外的熟悉感。",
+          "options": {
+            "A": "It was a familiar part of the working day.",
+            "B": "It had stopped people from moving to other towns.",
+            "C": "It gave every driver a new direction to follow.",
+            "D": "It was always more accurate than phone clocks."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0484] How a notice reached a different audience\n\nEach September a local advice center invites residents to a free evening about finding a job. Its usual notice gives a phone number and tells people to bring any questions. The center displays the notice beside the door. When very few new visitors came one year, a worker compared the people who had attended with people using the other services. Several people near the building had not recognized that the evening was open to them.\n\nThey had seen the notice, but it called the event a session for employment support. Some thought this meant it was for people employed by the council. Others expected to hear a long talk and did not want to sit through the whole event. The center asked two residents to rewrite the first sentence in an everyday way. The new line read, “Trying to find work? Bring one question and we can help you look for an answer.” It also gave shorter times at which people could arrive.\n\nThe workers changed the place where the notice was displayed. Before the evening they put copies near the public computers and in the small supermarket across the road. One copy stayed at the center entrance. Volunteers who helped people with forms were also invited to explain that somebody could come without a written question. This mattered because some people knew that they had a problem but did not yet know how to describe it.\n\nAt the next event the center asked new visitors where they had heard about it. Some had noticed the words on the front door that they had walked past many times before. Others had received a short explanation from a volunteer. For the center, a larger audience did not simply mean finding more places to put the notice. It also meant describing the event in terms of an action that the visitor could imagine taking.\n\nWhat was the subject of the free evening?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：容易。首段介绍求职咨询活动。",
+          "options": {
+            "A": "Joining a sports club.",
+            "B": "Getting help with finding work.",
+            "C": "Buying goods over the internet.",
+            "D": "Borrowing computers from the police."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0485] How a notice reached a different audience\n\nEach September a local advice center invites residents to a free evening about finding a job. Its usual notice gives a phone number and tells people to bring any questions. The center displays the notice beside the door. When very few new visitors came one year, a worker compared the people who had attended with people using the other services. Several people near the building had not recognized that the evening was open to them.\n\nThey had seen the notice, but it called the event a session for employment support. Some thought this meant it was for people employed by the council. Others expected to hear a long talk and did not want to sit through the whole event. The center asked two residents to rewrite the first sentence in an everyday way. The new line read, “Trying to find work? Bring one question and we can help you look for an answer.” It also gave shorter times at which people could arrive.\n\nThe workers changed the place where the notice was displayed. Before the evening they put copies near the public computers and in the small supermarket across the road. One copy stayed at the center entrance. Volunteers who helped people with forms were also invited to explain that somebody could come without a written question. This mattered because some people knew that they had a problem but did not yet know how to describe it.\n\nAt the next event the center asked new visitors where they had heard about it. Some had noticed the words on the front door that they had walked past many times before. Others had received a short explanation from a volunteer. For the center, a larger audience did not simply mean finding more places to put the notice. It also meant describing the event in terms of an action that the visitor could imagine taking.\n\nWhat meaning did some people mistakenly give to the usual notice?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。第二段解释不易懂的活动术语被误会。",
+          "options": {
+            "A": "Everyone had to ask a question by telephone first.",
+            "B": "The event was only for school children.",
+            "C": "The event was intended for people working for the council.",
+            "D": "The notice was a timetable for supermarket workers."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0486] How a notice reached a different audience\n\nEach September a local advice center invites residents to a free evening about finding a job. Its usual notice gives a phone number and tells people to bring any questions. The center displays the notice beside the door. When very few new visitors came one year, a worker compared the people who had attended with people using the other services. Several people near the building had not recognized that the evening was open to them.\n\nThey had seen the notice, but it called the event a session for employment support. Some thought this meant it was for people employed by the council. Others expected to hear a long talk and did not want to sit through the whole event. The center asked two residents to rewrite the first sentence in an everyday way. The new line read, “Trying to find work? Bring one question and we can help you look for an answer.” It also gave shorter times at which people could arrive.\n\nThe workers changed the place where the notice was displayed. Before the evening they put copies near the public computers and in the small supermarket across the road. One copy stayed at the center entrance. Volunteers who helped people with forms were also invited to explain that somebody could come without a written question. This mattered because some people knew that they had a problem but did not yet know how to describe it.\n\nAt the next event the center asked new visitors where they had heard about it. Some had noticed the words on the front door that they had walked past many times before. Others had received a short explanation from a volunteer. For the center, a larger audience did not simply mean finding more places to put the notice. It also meant describing the event in terms of an action that the visitor could imagine taking.\n\nWhat did volunteers explain to people who had no written question?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。第三段强调仍可参加。",
+          "options": {
+            "A": "They were still welcome to attend.",
+            "B": "They had to wait until the next September.",
+            "C": "They needed permission from the council.",
+            "D": "They should bring two written questions instead."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0487] How a notice reached a different audience\n\nEach September a local advice center invites residents to a free evening about finding a job. Its usual notice gives a phone number and tells people to bring any questions. The center displays the notice beside the door. When very few new visitors came one year, a worker compared the people who had attended with people using the other services. Several people near the building had not recognized that the evening was open to them.\n\nThey had seen the notice, but it called the event a session for employment support. Some thought this meant it was for people employed by the council. Others expected to hear a long talk and did not want to sit through the whole event. The center asked two residents to rewrite the first sentence in an everyday way. The new line read, “Trying to find work? Bring one question and we can help you look for an answer.” It also gave shorter times at which people could arrive.\n\nThe workers changed the place where the notice was displayed. Before the evening they put copies near the public computers and in the small supermarket across the road. One copy stayed at the center entrance. Volunteers who helped people with forms were also invited to explain that somebody could come without a written question. This mattered because some people knew that they had a problem but did not yet know how to describe it.\n\nAt the next event the center asked new visitors where they had heard about it. Some had noticed the words on the front door that they had walked past many times before. Others had received a short explanation from a volunteer. For the center, a larger audience did not simply mean finding more places to put the notice. It also meant describing the event in terms of an action that the visitor could imagine taking.\n\nWhat did responses from some visitors show about the original location?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：中等。部分访客终于留意到反复经过的门口告示。",
+          "options": {
+            "A": "Nobody ever walked past the center entrance.",
+            "B": "The entrance could work when the new wording was clearer.",
+            "C": "Visitors who read it needed to go home first.",
+            "D": "The entrance notice could reach only supermarket workers."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0488] How a notice reached a different audience\n\nEach September a local advice center invites residents to a free evening about finding a job. Its usual notice gives a phone number and tells people to bring any questions. The center displays the notice beside the door. When very few new visitors came one year, a worker compared the people who had attended with people using the other services. Several people near the building had not recognized that the evening was open to them.\n\nThey had seen the notice, but it called the event a session for employment support. Some thought this meant it was for people employed by the council. Others expected to hear a long talk and did not want to sit through the whole event. The center asked two residents to rewrite the first sentence in an everyday way. The new line read, “Trying to find work? Bring one question and we can help you look for an answer.” It also gave shorter times at which people could arrive.\n\nThe workers changed the place where the notice was displayed. Before the evening they put copies near the public computers and in the small supermarket across the road. One copy stayed at the center entrance. Volunteers who helped people with forms were also invited to explain that somebody could come without a written question. This mattered because some people knew that they had a problem but did not yet know how to describe it.\n\nAt the next event the center asked new visitors where they had heard about it. Some had noticed the words on the front door that they had walked past many times before. Others had received a short explanation from a volunteer. For the center, a larger audience did not simply mean finding more places to put the notice. It also meant describing the event in terms of an action that the visitor could imagine taking.\n\nWhat is the most important change described by the passage?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较难。末段将效果归结为能想象的可行动步骤。",
+          "options": {
+            "A": "Removing the job advice from the evening.",
+            "B": "Requiring the whole audience to attend at once.",
+            "C": "Showing people an easy first step they could take.",
+            "D": "Replacing all notices with long speeches."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0489] How people shared a changing shoreline\n\nA little beach near a river had two uses that were hard to combine. In summer families walked along it to find a place to sit. Local artists sometimes brought children there to draw birds by the water. The beach was wide in early summer, but it grew narrow after weeks of rain. Both groups could fit on the dry sand in June. By September, people using large drawing boards sometimes blocked the only path along the water.\n\nThe council first planned to mark a fixed line between the walking area and the drawing area. An artist said that a permanent line would work only when the river stayed at the same level. A family pointed out another problem: on a busy afternoon a group of people might need more room even if the beach was wide. They wanted a sign telling them where they could pass, but it had to make sense on different days.\n\nA volunteer suggested two simple meeting points on the higher ground. The art group could use the one nearest the beach when there was enough dry sand. If the river came too high or the path became crowded, it could work at the second point, which had a wide view but no direct access to the water. The council made small signs to show both options. Each afternoon the group leader wrote the chosen point on a board before the children arrived.\n\nOnce the change was in use, staff found that the busiest days were not always the wettest ones. Some early afternoons were too crowded even though much of the beach was dry. The rule was flexible enough to handle both situations. The art group still had a place from which to draw, and walkers could look at the board before stepping onto the path. The council said the arrangement worked because it made the choice clear without pretending that the shoreline was always the same.\n\nWhat activities shared the beach?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：容易。首段说明两类使用者。",
+          "options": {
+            "A": "Fishing and playing football.",
+            "B": "Swimming and repairing boats.",
+            "C": "Teaching music and growing flowers.",
+            "D": "Walking and drawing birds."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0490] How people shared a changing shoreline\n\nA little beach near a river had two uses that were hard to combine. In summer families walked along it to find a place to sit. Local artists sometimes brought children there to draw birds by the water. The beach was wide in early summer, but it grew narrow after weeks of rain. Both groups could fit on the dry sand in June. By September, people using large drawing boards sometimes blocked the only path along the water.\n\nThe council first planned to mark a fixed line between the walking area and the drawing area. An artist said that a permanent line would work only when the river stayed at the same level. A family pointed out another problem: on a busy afternoon a group of people might need more room even if the beach was wide. They wanted a sign telling them where they could pass, but it had to make sense on different days.\n\nA volunteer suggested two simple meeting points on the higher ground. The art group could use the one nearest the beach when there was enough dry sand. If the river came too high or the path became crowded, it could work at the second point, which had a wide view but no direct access to the water. The council made small signs to show both options. Each afternoon the group leader wrote the chosen point on a board before the children arrived.\n\nOnce the change was in use, staff found that the busiest days were not always the wettest ones. Some early afternoons were too crowded even though much of the beach was dry. The rule was flexible enough to handle both situations. The art group still had a place from which to draw, and walkers could look at the board before stepping onto the path. The council said the arrangement worked because it made the choice clear without pretending that the shoreline was always the same.\n\nWhy was a permanent dividing line unsuitable?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。河水涨落改变可用河岸宽度。",
+          "options": {
+            "A": "The amount of dry sand changed with the river level.",
+            "B": "Nobody knew who had painted the boats.",
+            "C": "The artists refused to work on higher ground.",
+            "D": "People did not visit on any day in June."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0491] How people shared a changing shoreline\n\nA little beach near a river had two uses that were hard to combine. In summer families walked along it to find a place to sit. Local artists sometimes brought children there to draw birds by the water. The beach was wide in early summer, but it grew narrow after weeks of rain. Both groups could fit on the dry sand in June. By September, people using large drawing boards sometimes blocked the only path along the water.\n\nThe council first planned to mark a fixed line between the walking area and the drawing area. An artist said that a permanent line would work only when the river stayed at the same level. A family pointed out another problem: on a busy afternoon a group of people might need more room even if the beach was wide. They wanted a sign telling them where they could pass, but it had to make sense on different days.\n\nA volunteer suggested two simple meeting points on the higher ground. The art group could use the one nearest the beach when there was enough dry sand. If the river came too high or the path became crowded, it could work at the second point, which had a wide view but no direct access to the water. The council made small signs to show both options. Each afternoon the group leader wrote the chosen point on a board before the children arrived.\n\nOnce the change was in use, staff found that the busiest days were not always the wettest ones. Some early afternoons were too crowded even though much of the beach was dry. The rule was flexible enough to handle both situations. The art group still had a place from which to draw, and walkers could look at the board before stepping onto the path. The council said the arrangement worked because it made the choice clear without pretending that the shoreline was always the same.\n\nWhen did the leader put the daily choice on the board?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第三段明确每天到场前公布。",
+          "options": {
+            "A": "At the start of the previous month.",
+            "B": "Before the children arrived that afternoon.",
+            "C": "After the last child went home.",
+            "D": "Only after the council closed its office."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0492] How people shared a changing shoreline\n\nA little beach near a river had two uses that were hard to combine. In summer families walked along it to find a place to sit. Local artists sometimes brought children there to draw birds by the water. The beach was wide in early summer, but it grew narrow after weeks of rain. Both groups could fit on the dry sand in June. By September, people using large drawing boards sometimes blocked the only path along the water.\n\nThe council first planned to mark a fixed line between the walking area and the drawing area. An artist said that a permanent line would work only when the river stayed at the same level. A family pointed out another problem: on a busy afternoon a group of people might need more room even if the beach was wide. They wanted a sign telling them where they could pass, but it had to make sense on different days.\n\nA volunteer suggested two simple meeting points on the higher ground. The art group could use the one nearest the beach when there was enough dry sand. If the river came too high or the path became crowded, it could work at the second point, which had a wide view but no direct access to the water. The council made small signs to show both options. Each afternoon the group leader wrote the chosen point on a board before the children arrived.\n\nOnce the change was in use, staff found that the busiest days were not always the wettest ones. Some early afternoons were too crowded even though much of the beach was dry. The rule was flexible enough to handle both situations. The art group still had a place from which to draw, and walkers could look at the board before stepping onto the path. The council said the arrangement worked because it made the choice clear without pretending that the shoreline was always the same.\n\nWhat two conditions determined which meeting point to use?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较难。文中水位高和通道拥挤均可触发换点。",
+          "options": {
+            "A": "The height of the signs and the distance to the council.",
+            "B": "The river level and how crowded the path was.",
+            "C": "The ages of the children and how many boards they owned.",
+            "D": "The type of bird and whether a family brought a camera."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0493] A: Excuse me, whose scarf is this? B: _____ I left it on that chair.",
+          "answer": "D",
+          "analysis": "题型：补全对话。难度：容易。B 认领了自己落下的围巾。",
+          "options": {
+            "A": "It's too long.",
+            "B": "It's red.",
+            "C": "It's over there.",
+            "D": "It's mine."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0494] A: Could I speak to Ms. Deng, please? B: _____ She'll be here in a moment.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：容易。请对方暂候，和马上到的答复相符。",
+          "options": {
+            "A": "Hold on, please.",
+            "B": "Take the next bus.",
+            "C": "Say that again tomorrow.",
+            "D": "I'm not interested."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0495] A: Do you take cash here? B: _____ You can pay by card, though.",
+          "answer": "B",
+          "analysis": "题型：补全对话。难度：容易。though 连接现金不可用和刷卡可用。",
+          "options": {
+            "A": "Certainly, any cash is fine.",
+            "B": "I'm afraid we don't.",
+            "C": "Yes, the cash desk is closed.",
+            "D": "Sorry, I don't have a card."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0496] A: How did you like the concert? B: _____ The final song was my favorite.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：容易。问题要求评价，后句给出喜欢的内容。",
+          "options": {
+            "A": "I really enjoyed it.",
+            "B": "It started at six.",
+            "C": "I went there on foot.",
+            "D": "I know another singer."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0497] A: I'm afraid I can't come to your exhibition tonight. B: _____ It stays open until Sunday.",
+          "answer": "C",
+          "analysis": "题型：补全对话。难度：容易。可改日参观，回应对方不能赴约。",
+          "options": {
+            "A": "Here is your ticket for tonight only.",
+            "B": "Congratulations on your work.",
+            "C": "That's all right.",
+            "D": "I can't open the door now."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "交际语境与应答",
+          "content": "[YY-0498] A: Is your brother the one wearing a green jacket? B: _____ He's the one in blue.",
+          "answer": "A",
+          "analysis": "题型：补全对话。难度：容易。第二句给出不同颜色的识别信息。",
+          "options": {
+            "A": "No, he isn't.",
+            "B": "Yes, that's him.",
+            "C": "He's beside the door.",
+            "D": "Green is his favorite color."
+          }
+        }
+      ]
+    }
+  ]
+}

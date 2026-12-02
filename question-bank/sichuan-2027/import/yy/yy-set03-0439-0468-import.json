@@ -1,0 +1,466 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0439 至 YY-0468",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0439] The wrong kind of quiet\n\nWhen the small town of Heshan opened a public music room, it hoped that students who did not own an instrument could practise there. The room held a piano and three guitars. It was free to use, but somebody could book it only twice a week. During the first month the piano was booked on most days. Staff were pleased until they heard that many students were still practising in empty classrooms. The new room did not lack equipment. The students in the classrooms wanted something they felt they could not get there.\n\nA teacher asked two of them to explain their choice. They said the music room was quiet in the wrong way. The sign at the door asked visitors to keep noise low. People passing through the hall often looked in when they heard the same notes repeated. Beginners worried that someone would think they were wasting time on a simple piece. In an empty classroom they knew nobody would expect to hear finished music.\n\nThe town tried two changes. It moved the waiting chairs away from the music room door, and it put up a new sign saying that short exercises and repeated mistakes were normal. On certain afternoons a volunteer sat in a separate office and offered help only when invited. The aim was to make it possible to get advice without assuming that all visitors wanted to perform for somebody.\n\nAt the next meeting staff compared the bookings. Evening piano practice remained popular. In addition, more of the short lunchtime bookings were made by people who had never booked the room before. The guitar cupboard also began to be used on more days. Although the records could not show how much anyone had learned, they suggested that the room was now reaching some of the students it had been meant for. It had taken little more than a change in what people believed was allowed there.\n\nWhich instrument was booked most days in the first month?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：容易。首段直接提到钢琴大多数天都被预约。",
+          "options": {
+            "A": "The piano.",
+            "B": "One guitar only.",
+            "C": "A drum set.",
+            "D": "The violin."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0440] The wrong kind of quiet\n\nWhen the small town of Heshan opened a public music room, it hoped that students who did not own an instrument could practise there. The room held a piano and three guitars. It was free to use, but somebody could book it only twice a week. During the first month the piano was booked on most days. Staff were pleased until they heard that many students were still practising in empty classrooms. The new room did not lack equipment. The students in the classrooms wanted something they felt they could not get there.\n\nA teacher asked two of them to explain their choice. They said the music room was quiet in the wrong way. The sign at the door asked visitors to keep noise low. People passing through the hall often looked in when they heard the same notes repeated. Beginners worried that someone would think they were wasting time on a simple piece. In an empty classroom they knew nobody would expect to hear finished music.\n\nThe town tried two changes. It moved the waiting chairs away from the music room door, and it put up a new sign saying that short exercises and repeated mistakes were normal. On certain afternoons a volunteer sat in a separate office and offered help only when invited. The aim was to make it possible to get advice without assuming that all visitors wanted to perform for somebody.\n\nAt the next meeting staff compared the bookings. Evening piano practice remained popular. In addition, more of the short lunchtime bookings were made by people who had never booked the room before. The guitar cupboard also began to be used on more days. Although the records could not show how much anyone had learned, they suggested that the room was now reaching some of the students it had been meant for. It had taken little more than a change in what people believed was allowed there.\n\nWhy did some beginners still use empty classrooms?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较易。第二段讲初学者怕被误解为浪费时间。",
+          "options": {
+            "A": "They had already booked the music room twice that morning.",
+            "B": "They wanted a larger room for a performance.",
+            "C": "They had to share the same instrument with a teacher.",
+            "D": "They felt less watched when repeating basic exercises."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0441] The wrong kind of quiet\n\nWhen the small town of Heshan opened a public music room, it hoped that students who did not own an instrument could practise there. The room held a piano and three guitars. It was free to use, but somebody could book it only twice a week. During the first month the piano was booked on most days. Staff were pleased until they heard that many students were still practising in empty classrooms. The new room did not lack equipment. The students in the classrooms wanted something they felt they could not get there.\n\nA teacher asked two of them to explain their choice. They said the music room was quiet in the wrong way. The sign at the door asked visitors to keep noise low. People passing through the hall often looked in when they heard the same notes repeated. Beginners worried that someone would think they were wasting time on a simple piece. In an empty classroom they knew nobody would expect to hear finished music.\n\nThe town tried two changes. It moved the waiting chairs away from the music room door, and it put up a new sign saying that short exercises and repeated mistakes were normal. On certain afternoons a volunteer sat in a separate office and offered help only when invited. The aim was to make it possible to get advice without assuming that all visitors wanted to perform for somebody.\n\nAt the next meeting staff compared the bookings. Evening piano practice remained popular. In addition, more of the short lunchtime bookings were made by people who had never booked the room before. The guitar cupboard also began to be used on more days. Although the records could not show how much anyone had learned, they suggested that the room was now reaching some of the students it had been meant for. It had taken little more than a change in what people believed was allowed there.\n\nWhat kind of help did the volunteer give?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。第三段声明帮助只在受邀请时提供。",
+          "options": {
+            "A": "A different instrument at each visit.",
+            "B": "Lessons that every new visitor had to take.",
+            "C": "Help offered only when a visitor asked for it.",
+            "D": "A performance for people waiting outside."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0442] The wrong kind of quiet\n\nWhen the small town of Heshan opened a public music room, it hoped that students who did not own an instrument could practise there. The room held a piano and three guitars. It was free to use, but somebody could book it only twice a week. During the first month the piano was booked on most days. Staff were pleased until they heard that many students were still practising in empty classrooms. The new room did not lack equipment. The students in the classrooms wanted something they felt they could not get there.\n\nA teacher asked two of them to explain their choice. They said the music room was quiet in the wrong way. The sign at the door asked visitors to keep noise low. People passing through the hall often looked in when they heard the same notes repeated. Beginners worried that someone would think they were wasting time on a simple piece. In an empty classroom they knew nobody would expect to hear finished music.\n\nThe town tried two changes. It moved the waiting chairs away from the music room door, and it put up a new sign saying that short exercises and repeated mistakes were normal. On certain afternoons a volunteer sat in a separate office and offered help only when invited. The aim was to make it possible to get advice without assuming that all visitors wanted to perform for somebody.\n\nAt the next meeting staff compared the bookings. Evening piano practice remained popular. In addition, more of the short lunchtime bookings were made by people who had never booked the room before. The guitar cupboard also began to be used on more days. Although the records could not show how much anyone had learned, they suggested that the room was now reaching some of the students it had been meant for. It had taken little more than a change in what people believed was allowed there.\n\nWhat evidence suggested the room reached some intended new users?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：中等。末段给出首次预约者的增加。",
+          "options": {
+            "A": "More lunchtime reservations came from first-time users.",
+            "B": "Every evening booking disappeared.",
+            "C": "Each guitar was sold to a beginner.",
+            "D": "The room no longer limited weekly visits."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0443] The wrong kind of quiet\n\nWhen the small town of Heshan opened a public music room, it hoped that students who did not own an instrument could practise there. The room held a piano and three guitars. It was free to use, but somebody could book it only twice a week. During the first month the piano was booked on most days. Staff were pleased until they heard that many students were still practising in empty classrooms. The new room did not lack equipment. The students in the classrooms wanted something they felt they could not get there.\n\nA teacher asked two of them to explain their choice. They said the music room was quiet in the wrong way. The sign at the door asked visitors to keep noise low. People passing through the hall often looked in when they heard the same notes repeated. Beginners worried that someone would think they were wasting time on a simple piece. In an empty classroom they knew nobody would expect to hear finished music.\n\nThe town tried two changes. It moved the waiting chairs away from the music room door, and it put up a new sign saying that short exercises and repeated mistakes were normal. On certain afternoons a volunteer sat in a separate office and offered help only when invited. The aim was to make it possible to get advice without assuming that all visitors wanted to perform for somebody.\n\nAt the next meeting staff compared the bookings. Evening piano practice remained popular. In addition, more of the short lunchtime bookings were made by people who had never booked the room before. The guitar cupboard also began to be used on more days. Although the records could not show how much anyone had learned, they suggested that the room was now reaching some of the students it had been meant for. It had taken little more than a change in what people believed was allowed there.\n\nWhat was the key change in this project?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较难。新的环境让重复练习和错误在心理上更可接受。",
+          "options": {
+            "A": "It made beginner practice feel acceptable.",
+            "B": "It made the room quiet by limiting practice.",
+            "C": "It replaced guitars with more expensive instruments.",
+            "D": "It required every visitor to prove what they had learned."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0444] Who brings back the cup?\n\nVisitors to a town hall had long received drinks in paper cups before their meetings. One worker suggested switching to reusable cups. There was already a sink beside the meeting room, and the worker believed that a tray of clean cups could be ready each morning. During the first week nearly every visitor chose a reusable cup. Yet on Friday there were too few cups left for the afternoon meeting. A student helping in the office wanted to know whether the missing cups had been taken out of the building.\n\nShe spent two mornings near the meeting room. Many visitors carried their cups upstairs and left them on tables in rooms that had no return tray. Cleaning staff gathered them after the last meeting. The cups were still inside the building, but they did not reach the sink in time for the next group. A few cups were also hard to see because visitors put them beside stacks of old papers.\n\nThe student first thought of asking each visitor to leave their name when taking a cup. The office tried an easier change. It put a wide return tray beside the lift on each floor. An arrow on the bottom of each cup pointed to a short message asking people to return it. At noon the person who checked the meeting rooms brought the trays downstairs. The office also told the next group to expect a five minute break between meetings, which gave staff time to prepare the room.\n\nThe number of cups bought did not change that month. Nevertheless, the office had enough cups on the following Fridays. It had learned that checking how many people selected the new cup measured only the first step. For the idea to work in practice, a used cup needed to pass reliably from a visitor to the person washing it, and then back to the next visitor. The extra trays made that part of the service possible.\n\nWhich change was planned at the town hall?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：容易。首段说明由纸杯转用可重复使用的杯子。",
+          "options": {
+            "A": "Offer drinks only on Fridays.",
+            "B": "Replace disposable cups with reusable cups.",
+            "C": "Hold every meeting on the same floor.",
+            "D": "Stop using the meeting room sink."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0445] Who brings back the cup?\n\nVisitors to a town hall had long received drinks in paper cups before their meetings. One worker suggested switching to reusable cups. There was already a sink beside the meeting room, and the worker believed that a tray of clean cups could be ready each morning. During the first week nearly every visitor chose a reusable cup. Yet on Friday there were too few cups left for the afternoon meeting. A student helping in the office wanted to know whether the missing cups had been taken out of the building.\n\nShe spent two mornings near the meeting room. Many visitors carried their cups upstairs and left them on tables in rooms that had no return tray. Cleaning staff gathered them after the last meeting. The cups were still inside the building, but they did not reach the sink in time for the next group. A few cups were also hard to see because visitors put them beside stacks of old papers.\n\nThe student first thought of asking each visitor to leave their name when taking a cup. The office tried an easier change. It put a wide return tray beside the lift on each floor. An arrow on the bottom of each cup pointed to a short message asking people to return it. At noon the person who checked the meeting rooms brought the trays downstairs. The office also told the next group to expect a five minute break between meetings, which gave staff time to prepare the room.\n\nThe number of cups bought did not change that month. Nevertheless, the office had enough cups on the following Fridays. It had learned that checking how many people selected the new cup measured only the first step. For the idea to work in practice, a used cup needed to pass reliably from a visitor to the person washing it, and then back to the next visitor. The extra trays made that part of the service possible.\n\nAfter visitors used the cups upstairs, where were many of them left?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第二段说明杯子滞留地点。",
+          "options": {
+            "A": "In a bag outside the building.",
+            "B": "On tables in rooms without return trays.",
+            "C": "In the sink beside the first meeting room.",
+            "D": "On a tray next to each lift."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0446] Who brings back the cup?\n\nVisitors to a town hall had long received drinks in paper cups before their meetings. One worker suggested switching to reusable cups. There was already a sink beside the meeting room, and the worker believed that a tray of clean cups could be ready each morning. During the first week nearly every visitor chose a reusable cup. Yet on Friday there were too few cups left for the afternoon meeting. A student helping in the office wanted to know whether the missing cups had been taken out of the building.\n\nShe spent two mornings near the meeting room. Many visitors carried their cups upstairs and left them on tables in rooms that had no return tray. Cleaning staff gathered them after the last meeting. The cups were still inside the building, but they did not reach the sink in time for the next group. A few cups were also hard to see because visitors put them beside stacks of old papers.\n\nThe student first thought of asking each visitor to leave their name when taking a cup. The office tried an easier change. It put a wide return tray beside the lift on each floor. An arrow on the bottom of each cup pointed to a short message asking people to return it. At noon the person who checked the meeting rooms brought the trays downstairs. The office also told the next group to expect a five minute break between meetings, which gave staff time to prepare the room.\n\nThe number of cups bought did not change that month. Nevertheless, the office had enough cups on the following Fridays. It had learned that checking how many people selected the new cup measured only the first step. For the idea to work in practice, a used cup needed to pass reliably from a visitor to the person washing it, and then back to the next visitor. The extra trays made that part of the service possible.\n\nWho brought the new return trays downstairs at noon?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。第三段明确正午收托盘的人员。",
+          "options": {
+            "A": "The person who checked the meeting rooms.",
+            "B": "The visitors to the afternoon meeting.",
+            "C": "The people who carried drinks upstairs.",
+            "D": "The person who bought all the paper cups."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0447] Who brings back the cup?\n\nVisitors to a town hall had long received drinks in paper cups before their meetings. One worker suggested switching to reusable cups. There was already a sink beside the meeting room, and the worker believed that a tray of clean cups could be ready each morning. During the first week nearly every visitor chose a reusable cup. Yet on Friday there were too few cups left for the afternoon meeting. A student helping in the office wanted to know whether the missing cups had been taken out of the building.\n\nShe spent two mornings near the meeting room. Many visitors carried their cups upstairs and left them on tables in rooms that had no return tray. Cleaning staff gathered them after the last meeting. The cups were still inside the building, but they did not reach the sink in time for the next group. A few cups were also hard to see because visitors put them beside stacks of old papers.\n\nThe student first thought of asking each visitor to leave their name when taking a cup. The office tried an easier change. It put a wide return tray beside the lift on each floor. An arrow on the bottom of each cup pointed to a short message asking people to return it. At noon the person who checked the meeting rooms brought the trays downstairs. The office also told the next group to expect a five minute break between meetings, which gave staff time to prepare the room.\n\nThe number of cups bought did not change that month. Nevertheless, the office had enough cups on the following Fridays. It had learned that checking how many people selected the new cup measured only the first step. For the idea to work in practice, a used cup needed to pass reliably from a visitor to the person washing it, and then back to the next visitor. The extra trays made that part of the service possible.\n\nWhy was counting choices of reusable cups insufficient?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：中等。选杯只是流程第一步。",
+          "options": {
+            "A": "It gave the price of a new cup rather than a used one.",
+            "B": "It made the return tray harder to see.",
+            "C": "It did not show whether cups came back in time to be reused.",
+            "D": "It did not tell which visitor had the longest meeting."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0448] Who brings back the cup?\n\nVisitors to a town hall had long received drinks in paper cups before their meetings. One worker suggested switching to reusable cups. There was already a sink beside the meeting room, and the worker believed that a tray of clean cups could be ready each morning. During the first week nearly every visitor chose a reusable cup. Yet on Friday there were too few cups left for the afternoon meeting. A student helping in the office wanted to know whether the missing cups had been taken out of the building.\n\nShe spent two mornings near the meeting room. Many visitors carried their cups upstairs and left them on tables in rooms that had no return tray. Cleaning staff gathered them after the last meeting. The cups were still inside the building, but they did not reach the sink in time for the next group. A few cups were also hard to see because visitors put them beside stacks of old papers.\n\nThe student first thought of asking each visitor to leave their name when taking a cup. The office tried an easier change. It put a wide return tray beside the lift on each floor. An arrow on the bottom of each cup pointed to a short message asking people to return it. At noon the person who checked the meeting rooms brought the trays downstairs. The office also told the next group to expect a five minute break between meetings, which gave staff time to prepare the room.\n\nThe number of cups bought did not change that month. Nevertheless, the office had enough cups on the following Fridays. It had learned that checking how many people selected the new cup measured only the first step. For the idea to work in practice, a used cup needed to pass reliably from a visitor to the person washing it, and then back to the next visitor. The extra trays made that part of the service possible.\n\nWhat explains the improvement without buying more cups?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较难。回收、运输、清洗的流程被理顺。",
+          "options": {
+            "A": "A rule that each visitor should wash their own cup at home.",
+            "B": "The decision to keep every cup beside old papers.",
+            "C": "A more dependable return and collection process.",
+            "D": "Less demand for drinks on Friday afternoons."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0449] The hill after the rain\n\nEach spring students in a science class visit a grassy hill near their school. Their teacher asks them to measure how far rainwater has moved small pieces of soil. This does not require walking in heavy rain. Before a visit, teams mark several places with short pieces of colored string. They return after the weather has improved and record where soil has collected. The project lets them compare two parts of the same hill, rather than compare weather in two different towns.\n\nOne year the class chose a path that many people used on their way to a playground. Near the path, the soil was flat and hard. Grass grew on nearly all the places ten steps away from it. The students thought the hard ground would hold the soil in place better. After one rainy week they found lines where water had carried soil down the path. The grass beside it showed much less movement. When the teacher poured a small amount of water on two sample spots, it quickly ran across the hard ground but stayed longer among the plants.\n\nThe students tried leaving a narrow area beside the path without cutting the grass. Their first notes showed another effect. Some walkers took a short route around the tall grass, pressing soil in a new place. The team drew a clearer edge and left enough room for people to pass. It also saved photographs from the same camera position so that later students could compare both grass and walking routes.\n\nThe class did not claim that one visit explained how the whole hill changed. Its report described only the places measured. The teacher was pleased that the group separated what it had observed from what it still needed to check. During the next term another team planned to repeat the exercise on the other side of the hill, where the ground was steeper and fewer people walked.\n\nWhen did students return to observe the marked ground?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：容易。首段交代先标记再在天气转好后返回。",
+          "options": {
+            "A": "Before anyone put down strings.",
+            "B": "After the weather improved.",
+            "C": "When heavy rain was still falling.",
+            "D": "Only before the first rain of spring."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0450] The hill after the rain\n\nEach spring students in a science class visit a grassy hill near their school. Their teacher asks them to measure how far rainwater has moved small pieces of soil. This does not require walking in heavy rain. Before a visit, teams mark several places with short pieces of colored string. They return after the weather has improved and record where soil has collected. The project lets them compare two parts of the same hill, rather than compare weather in two different towns.\n\nOne year the class chose a path that many people used on their way to a playground. Near the path, the soil was flat and hard. Grass grew on nearly all the places ten steps away from it. The students thought the hard ground would hold the soil in place better. After one rainy week they found lines where water had carried soil down the path. The grass beside it showed much less movement. When the teacher poured a small amount of water on two sample spots, it quickly ran across the hard ground but stayed longer among the plants.\n\nThe students tried leaving a narrow area beside the path without cutting the grass. Their first notes showed another effect. Some walkers took a short route around the tall grass, pressing soil in a new place. The team drew a clearer edge and left enough room for people to pass. It also saved photographs from the same camera position so that later students could compare both grass and walking routes.\n\nThe class did not claim that one visit explained how the whole hill changed. Its report described only the places measured. The teacher was pleased that the group separated what it had observed from what it still needed to check. During the next term another team planned to repeat the exercise on the other side of the hill, where the ground was steeper and fewer people walked.\n\nWhich observation surprised the students?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。硬地看似牢固，实际可被流过的雨水带走土壤。",
+          "options": {
+            "A": "Soil was carried along the hard path more than the grass beside it.",
+            "B": "The two parts of the hill had received different weather reports.",
+            "C": "Water flowed across the grass more quickly than across the path.",
+            "D": "Colored strings were found on the other side of the hill."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0451] The hill after the rain\n\nEach spring students in a science class visit a grassy hill near their school. Their teacher asks them to measure how far rainwater has moved small pieces of soil. This does not require walking in heavy rain. Before a visit, teams mark several places with short pieces of colored string. They return after the weather has improved and record where soil has collected. The project lets them compare two parts of the same hill, rather than compare weather in two different towns.\n\nOne year the class chose a path that many people used on their way to a playground. Near the path, the soil was flat and hard. Grass grew on nearly all the places ten steps away from it. The students thought the hard ground would hold the soil in place better. After one rainy week they found lines where water had carried soil down the path. The grass beside it showed much less movement. When the teacher poured a small amount of water on two sample spots, it quickly ran across the hard ground but stayed longer among the plants.\n\nThe students tried leaving a narrow area beside the path without cutting the grass. Their first notes showed another effect. Some walkers took a short route around the tall grass, pressing soil in a new place. The team drew a clearer edge and left enough room for people to pass. It also saved photographs from the same camera position so that later students could compare both grass and walking routes.\n\nThe class did not claim that one visit explained how the whole hill changed. Its report described only the places measured. The teacher was pleased that the group separated what it had observed from what it still needed to check. During the next term another team planned to repeat the exercise on the other side of the hill, where the ground was steeper and fewer people walked.\n\nWhy did the class take photographs from an unchanged position?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。固定机位便于后续对照。",
+          "options": {
+            "A": "Later students could compare visible changes more easily.",
+            "B": "It wanted to find out which camera was the most expensive.",
+            "C": "The teacher did not allow any written notes.",
+            "D": "People on the path could then move the strings themselves."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0452] The hill after the rain\n\nEach spring students in a science class visit a grassy hill near their school. Their teacher asks them to measure how far rainwater has moved small pieces of soil. This does not require walking in heavy rain. Before a visit, teams mark several places with short pieces of colored string. They return after the weather has improved and record where soil has collected. The project lets them compare two parts of the same hill, rather than compare weather in two different towns.\n\nOne year the class chose a path that many people used on their way to a playground. Near the path, the soil was flat and hard. Grass grew on nearly all the places ten steps away from it. The students thought the hard ground would hold the soil in place better. After one rainy week they found lines where water had carried soil down the path. The grass beside it showed much less movement. When the teacher poured a small amount of water on two sample spots, it quickly ran across the hard ground but stayed longer among the plants.\n\nThe students tried leaving a narrow area beside the path without cutting the grass. Their first notes showed another effect. Some walkers took a short route around the tall grass, pressing soil in a new place. The team drew a clearer edge and left enough room for people to pass. It also saved photographs from the same camera position so that later students could compare both grass and walking routes.\n\nThe class did not claim that one visit explained how the whole hill changed. Its report described only the places measured. The teacher was pleased that the group separated what it had observed from what it still needed to check. During the next term another team planned to repeat the exercise on the other side of the hill, where the ground was steeper and fewer people walked.\n\nHow did the class respond when walkers went around tall grass?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：中等。第三段说明明确边缘并让出通行空间。",
+          "options": {
+            "A": "It compared rain in two different towns.",
+            "B": "It stopped the class from marking positions.",
+            "C": "It removed every grassy area on the hill.",
+            "D": "It made the edge clearer and left passing room."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0453] The hill after the rain\n\nEach spring students in a science class visit a grassy hill near their school. Their teacher asks them to measure how far rainwater has moved small pieces of soil. This does not require walking in heavy rain. Before a visit, teams mark several places with short pieces of colored string. They return after the weather has improved and record where soil has collected. The project lets them compare two parts of the same hill, rather than compare weather in two different towns.\n\nOne year the class chose a path that many people used on their way to a playground. Near the path, the soil was flat and hard. Grass grew on nearly all the places ten steps away from it. The students thought the hard ground would hold the soil in place better. After one rainy week they found lines where water had carried soil down the path. The grass beside it showed much less movement. When the teacher poured a small amount of water on two sample spots, it quickly ran across the hard ground but stayed longer among the plants.\n\nThe students tried leaving a narrow area beside the path without cutting the grass. Their first notes showed another effect. Some walkers took a short route around the tall grass, pressing soil in a new place. The team drew a clearer edge and left enough room for people to pass. It also saved photographs from the same camera position so that later students could compare both grass and walking routes.\n\nThe class did not claim that one visit explained how the whole hill changed. Its report described only the places measured. The teacher was pleased that the group separated what it had observed from what it still needed to check. During the next term another team planned to repeat the exercise on the other side of the hill, where the ground was steeper and fewer people walked.\n\nWhat did the teacher most appreciate in the report?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较难。末段强调证据只支持测过的地点。",
+          "options": {
+            "A": "It proved that all hills change in exactly the same way.",
+            "B": "It kept direct observations separate from claims still needing a test.",
+            "C": "It showed that nobody used the playground path.",
+            "D": "It used more photographs than the preceding class."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0454] Teaching a robot to carry a tray\n\nA design club built a small robot to carry classroom materials. It had four wheels and a flat tray. The club tested it in a room with wide spaces and a clean floor. The robot followed tape put down by the team. On the first day it moved quickly between two tables without dropping anything. The teacher then asked the team to try the same activity in a classroom where students normally worked.\n\nThe new room presented two problems. Sometimes the robot had to stop because a chair was on the line it was following. When it started again, the plastic cups on its tray slid forward. One student wanted to fill the robot with a larger battery so that it could get around the room faster. Another said the club should first record at which part of the journey objects fell. Most happened just after starting or stopping. They turned down the speed changes, and the cups stayed in place during the next five journeys.\n\nThe team then looked at chairs blocking the route. It did not teach the robot to move around freely. There was a shorter route along one wall, where fewer people moved chairs. The team chose it, and put several markings on the floor to let people know where to leave open space. This lowered the number of stops. It also made testing easier, because the team could choose the same starting place on each day.\n\nBy the end of the week the robot was not moving as fast as it had during the first test. It did more useful work, however, because it arrived with the materials still on the tray and needed less help from students. The teacher asked for two measures in the final report: the number of successful trips and the average time per successful trip. Describing speed alone would have missed much of what the team had improved.\n\nWhat helped the robot follow a route in its first test?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：容易。首段说明机器人沿胶带行驶。",
+          "options": {
+            "A": "A message from the next room.",
+            "B": "Tape placed by the team.",
+            "C": "A person holding the materials.",
+            "D": "A chair on its tray."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0455] Teaching a robot to carry a tray\n\nA design club built a small robot to carry classroom materials. It had four wheels and a flat tray. The club tested it in a room with wide spaces and a clean floor. The robot followed tape put down by the team. On the first day it moved quickly between two tables without dropping anything. The teacher then asked the team to try the same activity in a classroom where students normally worked.\n\nThe new room presented two problems. Sometimes the robot had to stop because a chair was on the line it was following. When it started again, the plastic cups on its tray slid forward. One student wanted to fill the robot with a larger battery so that it could get around the room faster. Another said the club should first record at which part of the journey objects fell. Most happened just after starting or stopping. They turned down the speed changes, and the cups stayed in place during the next five journeys.\n\nThe team then looked at chairs blocking the route. It did not teach the robot to move around freely. There was a shorter route along one wall, where fewer people moved chairs. The team chose it, and put several markings on the floor to let people know where to leave open space. This lowered the number of stops. It also made testing easier, because the team could choose the same starting place on each day.\n\nBy the end of the week the robot was not moving as fast as it had during the first test. It did more useful work, however, because it arrived with the materials still on the tray and needed less help from students. The teacher asked for two measures in the final report: the number of successful trips and the average time per successful trip. Describing speed alone would have missed much of what the team had improved.\n\nWhen did the cups most often slide?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：较易。第二段记录掉落主要与速度变化有关。",
+          "options": {
+            "A": "Soon after the robot started or stopped.",
+            "B": "While the robot was turned off for the night.",
+            "C": "Only while the tray was lifted by hand.",
+            "D": "When cups were placed in storage."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0456] Teaching a robot to carry a tray\n\nA design club built a small robot to carry classroom materials. It had four wheels and a flat tray. The club tested it in a room with wide spaces and a clean floor. The robot followed tape put down by the team. On the first day it moved quickly between two tables without dropping anything. The teacher then asked the team to try the same activity in a classroom where students normally worked.\n\nThe new room presented two problems. Sometimes the robot had to stop because a chair was on the line it was following. When it started again, the plastic cups on its tray slid forward. One student wanted to fill the robot with a larger battery so that it could get around the room faster. Another said the club should first record at which part of the journey objects fell. Most happened just after starting or stopping. They turned down the speed changes, and the cups stayed in place during the next five journeys.\n\nThe team then looked at chairs blocking the route. It did not teach the robot to move around freely. There was a shorter route along one wall, where fewer people moved chairs. The team chose it, and put several markings on the floor to let people know where to leave open space. This lowered the number of stops. It also made testing easier, because the team could choose the same starting place on each day.\n\nBy the end of the week the robot was not moving as fast as it had during the first test. It did more useful work, however, because it arrived with the materials still on the tray and needed less help from students. The teacher asked for two measures in the final report: the number of successful trips and the average time per successful trip. Describing speed alone would have missed much of what the team had improved.\n\nHow did the team reduce stops in the classroom?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第三段换路线，利用较少障碍的墙边位置。",
+          "options": {
+            "A": "It asked a student to carry the robot between obstacles.",
+            "B": "It chose a path near a wall with fewer moved chairs.",
+            "C": "It removed every chair from the school.",
+            "D": "It increased the amount of material on the tray."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0457] Teaching a robot to carry a tray\n\nA design club built a small robot to carry classroom materials. It had four wheels and a flat tray. The club tested it in a room with wide spaces and a clean floor. The robot followed tape put down by the team. On the first day it moved quickly between two tables without dropping anything. The teacher then asked the team to try the same activity in a classroom where students normally worked.\n\nThe new room presented two problems. Sometimes the robot had to stop because a chair was on the line it was following. When it started again, the plastic cups on its tray slid forward. One student wanted to fill the robot with a larger battery so that it could get around the room faster. Another said the club should first record at which part of the journey objects fell. Most happened just after starting or stopping. They turned down the speed changes, and the cups stayed in place during the next five journeys.\n\nThe team then looked at chairs blocking the route. It did not teach the robot to move around freely. There was a shorter route along one wall, where fewer people moved chairs. The team chose it, and put several markings on the floor to let people know where to leave open space. This lowered the number of stops. It also made testing easier, because the team could choose the same starting place on each day.\n\nBy the end of the week the robot was not moving as fast as it had during the first test. It did more useful work, however, because it arrived with the materials still on the tray and needed less help from students. The teacher asked for two measures in the final report: the number of successful trips and the average time per successful trip. Describing speed alone would have missed much of what the team had improved.\n\nWhy might a slower robot do more useful work?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：中等。速度低但交付成功次数提高。",
+          "options": {
+            "A": "It reached an obstacle before the other students saw it.",
+            "B": "The battery could no longer move it between tables.",
+            "C": "Slow journeys were the only ones that required a test.",
+            "D": "It finished more trips with the materials in place."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0458] Teaching a robot to carry a tray\n\nA design club built a small robot to carry classroom materials. It had four wheels and a flat tray. The club tested it in a room with wide spaces and a clean floor. The robot followed tape put down by the team. On the first day it moved quickly between two tables without dropping anything. The teacher then asked the team to try the same activity in a classroom where students normally worked.\n\nThe new room presented two problems. Sometimes the robot had to stop because a chair was on the line it was following. When it started again, the plastic cups on its tray slid forward. One student wanted to fill the robot with a larger battery so that it could get around the room faster. Another said the club should first record at which part of the journey objects fell. Most happened just after starting or stopping. They turned down the speed changes, and the cups stayed in place during the next five journeys.\n\nThe team then looked at chairs blocking the route. It did not teach the robot to move around freely. There was a shorter route along one wall, where fewer people moved chairs. The team chose it, and put several markings on the floor to let people know where to leave open space. This lowered the number of stops. It also made testing easier, because the team could choose the same starting place on each day.\n\nBy the end of the week the robot was not moving as fast as it had during the first test. It did more useful work, however, because it arrived with the materials still on the tray and needed less help from students. The teacher asked for two measures in the final report: the number of successful trips and the average time per successful trip. Describing speed alone would have missed much of what the team had improved.\n\nWhy did the teacher ask for two measures in the final report?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较难。成功次数与成功用时衡量不同表现。",
+          "options": {
+            "A": "A single journey could not be measured with the same clock.",
+            "B": "Time alone could hide how often the task was completed successfully.",
+            "C": "A faster robot was always more likely to drop materials.",
+            "D": "The most successful journeys had never taken place in a classroom."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0459] The wool coat with a paper record\n\nThe town theater keeps a large group of coats and hats for its plays. It lends the costumes to actors for a few weeks and stores them between shows. A volunteer named Pei noticed that the same wool coat kept returning with the sleeve loose. Each time a worker repaired it, someone wrote a note on a small piece of paper. The papers were put into one drawer. It was hard to find all the notes about one coat when another repair was needed.\n\nPei gave each costume a number. When a worker took a coat from the wall, the number could be entered in a shared record. At the beginning only two people used it. Although long messages could be written in the record, they took time and made it hard to compare repairs. Pei then asked workers to choose a short description, such as a loose sleeve or a damaged button, and to add more detail only when it was needed.\n\nThe change helped the theater notice patterns. The coat sleeve was damaged in two plays when actors had to take the coat off quickly on stage. The costume workers made the sleeve opening a little wider. They checked the coat three times during a later show and found that the repair held. Meanwhile they noticed that a different coat was difficult to wash. They put a note about cleaning beside its number, which helped it stay in use for another season.\n\nPei said she did not want the written record to make every worker enter the same amount of information. A coat that was borrowed for one reading might need only a date. One used in ten performances might need several more notes. The important point was that facts about the same item stayed together. That allowed people to find the history of a costume without needing to know who had put away the last paper note.\n\nWhere were the original repair notes stored?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：容易。首段交代分散纸条被放在一个抽屉。",
+          "options": {
+            "A": "In a clothes shop.",
+            "B": "In a coat pocket.",
+            "C": "In one drawer.",
+            "D": "On the stage door."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0460] The wool coat with a paper record\n\nThe town theater keeps a large group of coats and hats for its plays. It lends the costumes to actors for a few weeks and stores them between shows. A volunteer named Pei noticed that the same wool coat kept returning with the sleeve loose. Each time a worker repaired it, someone wrote a note on a small piece of paper. The papers were put into one drawer. It was hard to find all the notes about one coat when another repair was needed.\n\nPei gave each costume a number. When a worker took a coat from the wall, the number could be entered in a shared record. At the beginning only two people used it. Although long messages could be written in the record, they took time and made it hard to compare repairs. Pei then asked workers to choose a short description, such as a loose sleeve or a damaged button, and to add more detail only when it was needed.\n\nThe change helped the theater notice patterns. The coat sleeve was damaged in two plays when actors had to take the coat off quickly on stage. The costume workers made the sleeve opening a little wider. They checked the coat three times during a later show and found that the repair held. Meanwhile they noticed that a different coat was difficult to wash. They put a note about cleaning beside its number, which helped it stay in use for another season.\n\nPei said she did not want the written record to make every worker enter the same amount of information. A coat that was borrowed for one reading might need only a date. One used in ten performances might need several more notes. The important point was that facts about the same item stayed together. That allowed people to find the history of a costume without needing to know who had put away the last paper note.\n\nWhy did Pei request short repair descriptions?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较易。第二段指出比较效率和录入时间。",
+          "options": {
+            "A": "Every repair worker had already memorized the long notes.",
+            "B": "Workers were unable to put numbers on costumes.",
+            "C": "Long entries were slow to write and hard to compare.",
+            "D": "The theater needed to replace the words with dates only."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0461] The wool coat with a paper record\n\nThe town theater keeps a large group of coats and hats for its plays. It lends the costumes to actors for a few weeks and stores them between shows. A volunteer named Pei noticed that the same wool coat kept returning with the sleeve loose. Each time a worker repaired it, someone wrote a note on a small piece of paper. The papers were put into one drawer. It was hard to find all the notes about one coat when another repair was needed.\n\nPei gave each costume a number. When a worker took a coat from the wall, the number could be entered in a shared record. At the beginning only two people used it. Although long messages could be written in the record, they took time and made it hard to compare repairs. Pei then asked workers to choose a short description, such as a loose sleeve or a damaged button, and to add more detail only when it was needed.\n\nThe change helped the theater notice patterns. The coat sleeve was damaged in two plays when actors had to take the coat off quickly on stage. The costume workers made the sleeve opening a little wider. They checked the coat three times during a later show and found that the repair held. Meanwhile they noticed that a different coat was difficult to wash. They put a note about cleaning beside its number, which helped it stay in use for another season.\n\nPei said she did not want the written record to make every worker enter the same amount of information. A coat that was borrowed for one reading might need only a date. One used in ten performances might need several more notes. The important point was that facts about the same item stayed together. That allowed people to find the history of a costume without needing to know who had put away the last paper note.\n\nWhat change was made to the wool coat itself?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第三段说明衣袖处的调整。",
+          "options": {
+            "A": "It was stored in a different town.",
+            "B": "The sleeve opening was widened.",
+            "C": "It was turned into a hat.",
+            "D": "Its buttons were removed."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0462] The wool coat with a paper record\n\nThe town theater keeps a large group of coats and hats for its plays. It lends the costumes to actors for a few weeks and stores them between shows. A volunteer named Pei noticed that the same wool coat kept returning with the sleeve loose. Each time a worker repaired it, someone wrote a note on a small piece of paper. The papers were put into one drawer. It was hard to find all the notes about one coat when another repair was needed.\n\nPei gave each costume a number. When a worker took a coat from the wall, the number could be entered in a shared record. At the beginning only two people used it. Although long messages could be written in the record, they took time and made it hard to compare repairs. Pei then asked workers to choose a short description, such as a loose sleeve or a damaged button, and to add more detail only when it was needed.\n\nThe change helped the theater notice patterns. The coat sleeve was damaged in two plays when actors had to take the coat off quickly on stage. The costume workers made the sleeve opening a little wider. They checked the coat three times during a later show and found that the repair held. Meanwhile they noticed that a different coat was difficult to wash. They put a note about cleaning beside its number, which helped it stay in use for another season.\n\nPei said she did not want the written record to make every worker enter the same amount of information. A coat that was borrowed for one reading might need only a date. One used in ten performances might need several more notes. The important point was that facts about the same item stayed together. That allowed people to find the history of a costume without needing to know who had put away the last paper note.\n\nWhich information helped with keeping another coat in use?",
+          "answer": "A",
+          "analysis": "题型：阅读理解。难度：中等。难洗的另一件外套靠清洗说明继续使用。",
+          "options": {
+            "A": "A note about how it should be cleaned.",
+            "B": "A receipt for the next theater show.",
+            "C": "The number of actors playing football.",
+            "D": "The name of its first actor alone."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0463] The wool coat with a paper record\n\nThe town theater keeps a large group of coats and hats for its plays. It lends the costumes to actors for a few weeks and stores them between shows. A volunteer named Pei noticed that the same wool coat kept returning with the sleeve loose. Each time a worker repaired it, someone wrote a note on a small piece of paper. The papers were put into one drawer. It was hard to find all the notes about one coat when another repair was needed.\n\nPei gave each costume a number. When a worker took a coat from the wall, the number could be entered in a shared record. At the beginning only two people used it. Although long messages could be written in the record, they took time and made it hard to compare repairs. Pei then asked workers to choose a short description, such as a loose sleeve or a damaged button, and to add more detail only when it was needed.\n\nThe change helped the theater notice patterns. The coat sleeve was damaged in two plays when actors had to take the coat off quickly on stage. The costume workers made the sleeve opening a little wider. They checked the coat three times during a later show and found that the repair held. Meanwhile they noticed that a different coat was difficult to wash. They put a note about cleaning beside its number, which helped it stay in use for another season.\n\nPei said she did not want the written record to make every worker enter the same amount of information. A coat that was borrowed for one reading might need only a date. One used in ten performances might need several more notes. The important point was that facts about the same item stayed together. That allowed people to find the history of a costume without needing to know who had put away the last paper note.\n\nWhat principle mattered most to Pei?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较难。短借和反复演出需要不同详略，共同原则是按物件归档。",
+          "options": {
+            "A": "Make every worker write the same number of words.",
+            "B": "Put the written notes back in their original drawer.",
+            "C": "Have only one person repair all the costumes.",
+            "D": "Keep information for the same item together and adjust detail to need."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0464] A short lesson about long meetings\n\nA student council used to meet every second Monday. Its members often brought several plans to the table, and an hour later they had discussed only the first one. The chair thought that setting a shorter time for each plan would solve the problem. At the following meeting, however, members tried to speak more quickly and kept returning to decisions they thought had been made. The meeting ended late again. One member offered to write down what kind of decision was required for each plan before the next meeting.\n\nShe found that some items needed no decision. They were progress reports which could be read in advance. A few needed the group to choose between two actions. In other cases nobody had yet found out how many students wanted an event, so a decision would have been early. The chair kept the progress reports on a shared page, added short descriptions of the choices, and asked members to bring missing information for two plans.\n\nDuring the next meeting each item started with one clear question. For the first event the council decided whether to use the hall or the garden. For the second it chose who would ask students about the preferred dates. Once a decision was made, one member wrote it under the matching question. The group could leave a question for another week when the relevant information had not arrived. The brief notes were sent out one day later.\n\nThe council still held a full hour for meetings, and sometimes used all of it for a difficult choice. The difference was that members could see why they were talking about a subject. Two months later the secretary counted the items that had a next action and a person's name beside them. There were more than before. Members had also begun to read the shared page before coming to meetings. The chair said one clear question could do more than a shorter time limit.\n\nWhat problem did the council originally have?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：容易。首段说明过了一小时通常还只谈第一项。",
+          "options": {
+            "A": "The meeting room was always locked on Mondays.",
+            "B": "Every decision was made before the meeting.",
+            "C": "No member wanted to prepare a plan.",
+            "D": "Too little of its work was discussed within an hour."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0465] A short lesson about long meetings\n\nA student council used to meet every second Monday. Its members often brought several plans to the table, and an hour later they had discussed only the first one. The chair thought that setting a shorter time for each plan would solve the problem. At the following meeting, however, members tried to speak more quickly and kept returning to decisions they thought had been made. The meeting ended late again. One member offered to write down what kind of decision was required for each plan before the next meeting.\n\nShe found that some items needed no decision. They were progress reports which could be read in advance. A few needed the group to choose between two actions. In other cases nobody had yet found out how many students wanted an event, so a decision would have been early. The chair kept the progress reports on a shared page, added short descriptions of the choices, and asked members to bring missing information for two plans.\n\nDuring the next meeting each item started with one clear question. For the first event the council decided whether to use the hall or the garden. For the second it chose who would ask students about the preferred dates. Once a decision was made, one member wrote it under the matching question. The group could leave a question for another week when the relevant information had not arrived. The brief notes were sent out one day later.\n\nThe council still held a full hour for meetings, and sometimes used all of it for a difficult choice. The difference was that members could see why they were talking about a subject. Two months later the secretary counted the items that had a next action and a person's name beside them. There were more than before. Members had also begun to read the shared page before coming to meetings. The chair said one clear question could do more than a shorter time limit.\n\nWhich material was moved to a shared page?",
+          "answer": "B",
+          "analysis": "题型：阅读理解。难度：较易。第二段说明只需阅读的进展报告改为会前查看。",
+          "options": {
+            "A": "The names of visitors to the public garden.",
+            "B": "Reports that did not require a decision.",
+            "C": "All possible dates without any description.",
+            "D": "The original time limit for every speaker."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0466] A short lesson about long meetings\n\nA student council used to meet every second Monday. Its members often brought several plans to the table, and an hour later they had discussed only the first one. The chair thought that setting a shorter time for each plan would solve the problem. At the following meeting, however, members tried to speak more quickly and kept returning to decisions they thought had been made. The meeting ended late again. One member offered to write down what kind of decision was required for each plan before the next meeting.\n\nShe found that some items needed no decision. They were progress reports which could be read in advance. A few needed the group to choose between two actions. In other cases nobody had yet found out how many students wanted an event, so a decision would have been early. The chair kept the progress reports on a shared page, added short descriptions of the choices, and asked members to bring missing information for two plans.\n\nDuring the next meeting each item started with one clear question. For the first event the council decided whether to use the hall or the garden. For the second it chose who would ask students about the preferred dates. Once a decision was made, one member wrote it under the matching question. The group could leave a question for another week when the relevant information had not arrived. The brief notes were sent out one day later.\n\nThe council still held a full hour for meetings, and sometimes used all of it for a difficult choice. The difference was that members could see why they were talking about a subject. Two months later the secretary counted the items that had a next action and a person's name beside them. There were more than before. Members had also begun to read the shared page before coming to meetings. The chair said one clear question could do more than a shorter time limit.\n\nWhat did the council do if it still needed relevant information?",
+          "answer": "D",
+          "analysis": "题型：阅读理解。难度：较易。第三段允许信息不齐的事项延期。",
+          "options": {
+            "A": "Choose the same action as on the previous item.",
+            "B": "Write that the plan had already been carried out.",
+            "C": "Ask every member to stop reading the shared page.",
+            "D": "Leave the question to a later week."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0467] A short lesson about long meetings\n\nA student council used to meet every second Monday. Its members often brought several plans to the table, and an hour later they had discussed only the first one. The chair thought that setting a shorter time for each plan would solve the problem. At the following meeting, however, members tried to speak more quickly and kept returning to decisions they thought had been made. The meeting ended late again. One member offered to write down what kind of decision was required for each plan before the next meeting.\n\nShe found that some items needed no decision. They were progress reports which could be read in advance. A few needed the group to choose between two actions. In other cases nobody had yet found out how many students wanted an event, so a decision would have been early. The chair kept the progress reports on a shared page, added short descriptions of the choices, and asked members to bring missing information for two plans.\n\nDuring the next meeting each item started with one clear question. For the first event the council decided whether to use the hall or the garden. For the second it chose who would ask students about the preferred dates. Once a decision was made, one member wrote it under the matching question. The group could leave a question for another week when the relevant information had not arrived. The brief notes were sent out one day later.\n\nThe council still held a full hour for meetings, and sometimes used all of it for a difficult choice. The difference was that members could see why they were talking about a subject. Two months later the secretary counted the items that had a next action and a person's name beside them. There were more than before. Members had also begun to read the shared page before coming to meetings. The chair said one clear question could do more than a shorter time limit.\n\nWhat did the secretary count two months later?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：中等。末段具体说明衡量方法。",
+          "options": {
+            "A": "Meetings that finished in under ten minutes.",
+            "B": "Reports containing more than two pages.",
+            "C": "Items linked to a next action and a named person.",
+            "D": "Days on which no member attended a meeting."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 3,
+          "score": 2,
+          "category": "阅读理解",
+          "content": "[YY-0468] A short lesson about long meetings\n\nA student council used to meet every second Monday. Its members often brought several plans to the table, and an hour later they had discussed only the first one. The chair thought that setting a shorter time for each plan would solve the problem. At the following meeting, however, members tried to speak more quickly and kept returning to decisions they thought had been made. The meeting ended late again. One member offered to write down what kind of decision was required for each plan before the next meeting.\n\nShe found that some items needed no decision. They were progress reports which could be read in advance. A few needed the group to choose between two actions. In other cases nobody had yet found out how many students wanted an event, so a decision would have been early. The chair kept the progress reports on a shared page, added short descriptions of the choices, and asked members to bring missing information for two plans.\n\nDuring the next meeting each item started with one clear question. For the first event the council decided whether to use the hall or the garden. For the second it chose who would ask students about the preferred dates. Once a decision was made, one member wrote it under the matching question. The group could leave a question for another week when the relevant information had not arrived. The brief notes were sent out one day later.\n\nThe council still held a full hour for meetings, and sometimes used all of it for a difficult choice. The difference was that members could see why they were talking about a subject. Two months later the secretary counted the items that had a next action and a person's name beside them. There were more than before. Members had also begun to read the shared page before coming to meetings. The chair said one clear question could do more than a shorter time limit.\n\nWhich change made the discussion clearer?",
+          "answer": "C",
+          "analysis": "题型：阅读理解。难度：较难。文章主旨给讨论项匹配清楚的目标。",
+          "options": {
+            "A": "Requiring every progress report to be discussed aloud.",
+            "B": "Ending the regular Monday meeting altogether.",
+            "C": "Identifying the decision or next step for each item.",
+            "D": "Giving all members less time to speak quickly."
+          }
+        }
+      ]
+    }
+  ]
+}

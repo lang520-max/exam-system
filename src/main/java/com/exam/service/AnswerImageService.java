@@ -77,7 +77,7 @@ public class AnswerImageService {
         }
         Question question = examRuleService.getExamQuestions(exam).stream()
                 .filter(item -> questionId.equals(item.getId())).findFirst().orElse(null);
-        if (question == null || !Integer.valueOf(QuestionType.ESSAY).equals(question.getType())) {
+        if (question == null || question.getType() == null || !QuestionType.isSubjective(question.getType())) {
             throw new BusinessException("该题不支持上传作答图片");
         }
         if (imageMapper.findIds(recordId, questionId).size() >= MAX_IMAGES) {

@@ -15,7 +15,7 @@
   <div class="page-head">
     <div>
       <h1 class="page-title">我的成绩</h1>
-      <p class="page-sub">点击「成绩单」查看逐题作答、正确答案与得分；「只看错题」筛选出答错的题。</p>
+      <p class="page-sub">查看自己的考试记录、得分变化和错题。</p>
     </div>
     <button class="btn-text" id="btn-refresh">刷新</button>
   </div>
@@ -24,8 +24,9 @@
 
   <!-- 成绩走势：折线用得分率（不同卷满分不同，得分率才可比），环形看及格门数 -->
   <div class="card" id="chart-card">
-    <h3 class="card-title">成绩走势</h3>
-    <div class="chart-grid">
+    <h3 class="card-title" id="chart-title">我的成绩变化</h3>
+    <div id="first-grade" class="personal-result" hidden></div>
+    <div class="chart-grid" id="score-charts" hidden>
       <div class="chart-box">
         <h4>得分率趋势 <span id="trend-hint"></span></h4>
         <div id="chart-trend"></div>
@@ -51,7 +52,7 @@
 
   <div class="card">
     <div class="table-wrap">
-    <table>
+    <table class="student-records">
       <thead>
       <tr>
         <th style="width:44px">#</th>
@@ -97,8 +98,8 @@
         stat(s.totalExams, '参加考试') +
         stat(s.submittedCount, '已交卷') +
         stat(s.passedCount, '及格门数') +
-        stat(Math.round(s.avgScore * 10) / 10, '平均分') +
-        stat(s.maxScore, '最高分');
+        stat(s.gradedCount ? Math.round(s.avgScore * 10) / 10 : '—', '平均分') +
+        stat(s.gradedCount ? s.maxScore : '—', '最高分');
     });
   }
 
@@ -116,9 +117,6 @@
 
   /* ---------------------------------------------------- 图表 */
 
-  /** 排序键：UI.fmtTime 输出 yyyy-MM-dd HH:mm，字典序即时间序 */
-  function timeKey(r) { return UI.fmtTime(r.endTime || r.startTime); }
-
   /**
    * 画成绩走势。
    *
@@ -132,8 +130,28 @@
   function renderCharts() {
     var scored = records.filter(function (r) {
       return r.status === 2 && r.score !== null && r.score !== undefined && r.totalScore;
-    }).sort(function (a, b) { return timeKey(a) < timeKey(b) ? -1 : 1; });
+    }).sort(function (a, b) {
+      return String(a.endTime || a.startTime || '').localeCompare(String(b.endTime || b.startTime || ''))
+        || Number(a.recordId) - Number(b.recordId);
+    });
 
+    var first = document.getElementById('first-grade');
+    first.hidden = scored.length > 1;
+    document.getElementById('score-charts').hidden = !first.hidden;
+    document.getElementById('chart-title').textContent = scored.length > 1 ? '我的成绩变化' : '我的成绩';
+    if (!scored.length) {
+      first.textContent = records.some(function (r) { return r.status === 1; })
+        ? '已交卷，完成评分后会在这里显示首场成绩。' : '第一场考试出分后，可以在这里查看成绩。';
+      return;
+    }
+    function percent(r) { return Math.round(1000 * r.score / r.totalScore) / 10; }
+    if (scored.length === 1) {
+      var one = scored[0];
+      first.innerHTML = '<div><strong>' + UI.esc(one.examTitle) + '</strong><p>首场得分率 <b>'
+        + percent(one) + '%</b> · ' + UI.esc(one.score) + ' / ' + UI.esc(one.totalScore) + ' 分</p></div>'
+        + '<a class="btn btn-ghost" href="?recordId=' + encodeURIComponent(one.recordId) + '">查看成绩单</a>';
+      return;
+    }
     var recent = scored.slice(-8);
     var last = recent.length ? recent[recent.length - 1] : null;
     // 及格线按「最近一场」的及格分/总分折算。各卷满分不同，折成百分比才能同图比较
@@ -148,7 +166,10 @@
       thresholdText: '及格线 ' + (Math.round(threshold * 10) / 10) + '%'
     });
     document.getElementById('trend-hint').textContent = scored.length
-      ? '最近 ' + recent.length + ' 场 / 共 ' + scored.length + ' 场已出分'
+      ? '最近 ' + recent.length + ' 场，' + (function () {
+          var d = Math.round((percent(last) - percent(recent[recent.length - 2])) * 10) / 10;
+          return d === 0 ? '本次与上次持平' : '本次比上次' + (d > 0 ? '高 ' : '低 ') + Math.abs(d) + ' 个百分点';
+        })()
       : '';
 
     var passed = scored.filter(function (r) { return r.passed === true; }).length;
@@ -185,10 +206,10 @@
       return '<tr>'
         + '<td class="muted">' + (i + 1) + '</td>'
         + '<td><strong>' + UI.esc(r.examTitle) + '</strong></td>'
-        + '<td class="muted">' + UI.esc(UI.fmtTime(r.endTime || r.startTime)) + '</td>'
-        + '<td>' + scoreTxt + '</td>'
-        + '<td>' + resultBadge(r) + '</td>'
-        + '<td>' + statusBadge(r) + '</td>'
+        + '<td data-label="交卷时间" class="muted">' + UI.esc(UI.fmtTime(r.endTime || r.startTime)) + '</td>'
+        + '<td data-label="得分">' + scoreTxt + '</td>'
+        + '<td data-label="结果">' + resultBadge(r) + '</td>'
+        + '<td data-label="状态">' + statusBadge(r) + '</td>'
         + '<td class="actions text-right">' + actions + '</td>'
         + '</tr>';
     }).join('');
@@ -198,23 +219,40 @@
 
   var detailVersion = 0;
 
-  function followGrade(recordId, version, attempts) {
-    if (!currentResult || currentResult.gradingState === 'REVIEW' ||
-        !currentResult.pendingReviewCount || attempts <= 0) { return; }
-    setTimeout(function () {
-      if (version !== detailVersion) { return; }
+  var pollTimer;
+  var pollActive = false;
+  function followGrade(recordId, version, failures, immediate) {
+    clearTimeout(pollTimer);
+    if (version !== detailVersion || !currentResult || currentResult.status !== 1 || document.hidden) { return; }
+    var delay = currentResult.gradingState === 'REVIEW' ? 30000 : 5000;
+    pollTimer = setTimeout(function () {
+      if (version !== detailVersion || document.hidden || pollActive) { return; }
+      pollActive = true;
       API.get('/api/exams/records/' + recordId + '/result').then(function (res) {
         if (version !== detailVersion) { return; }
-        currentResult = res;
-        renderDetail();
-        if (!res.pendingReviewCount) { load(); }
-        else { followGrade(recordId, version, attempts - 1); }
-      }).catch(function () { if (version === detailVersion) { followGrade(recordId, version, attempts - 1); } });
-    }, 5000);
+        if (JSON.stringify(res) !== JSON.stringify(currentResult)) {
+          currentResult = res;
+          renderDetail();
+        }
+        if (res.status !== 1) { load(); }
+        followGrade(recordId, version, 0, false);
+      }).catch(function (err) {
+        if (version === detailVersion && ![401, 403, 404].includes(err.code)) {
+          followGrade(recordId, version, Math.min(3, failures + 1), false);
+        }
+      }).finally(function () { if (version === detailVersion) { pollActive = false; } });
+    }, immediate ? 0 : Math.min(30000, delay * Math.pow(2, failures)));
   }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { clearTimeout(pollTimer); }
+    else if (currentResult && !pollActive) { followGrade(currentResult.recordId, detailVersion, 0, true); }
+  });
 
   function openDetail(recordId) {
     var version = ++detailVersion;
+    clearTimeout(pollTimer);
+    currentResult = null;
+    pollActive = false;
     var card = document.getElementById('detail-card');
     card.style.display = '';
     document.getElementById('detail-body').innerHTML = '<div class="spinner">加载成绩单…</div>';
@@ -227,7 +265,7 @@
       document.getElementById('btn-only-wrong').textContent = '只看错题';
       document.getElementById('detail-title').textContent = '成绩单 · ' + (res.examTitle || '');
       renderDetail();
-      followGrade(recordId, version, 36);
+      followGrade(recordId, version, 0, false);
     }).catch(function (err) {
       if (version !== detailVersion) { return; }
       document.getElementById('detail-body').innerHTML =
@@ -312,16 +350,15 @@
         : '<span class="text-warn">成绩待定</span>')
       + '</div>'
       + (res.autoSubmitted ? '<div class="muted">系统到时自动交卷</div>' : '')
-      // 有题没评上时，当前总分只是「已知部分」的合计，必须说清楚
-      + (pending > 0
-          ? '<div class="muted" style="font-size:12px;margin-top:6px">含 '
-            + UI.esc(pending) + ' 道主观题尚未评分，当前总分为已知部分合计，及格判定暂不成立</div>'
-          : '')
+      + (res.status === 1 ? '<div class="grade-progress" role="status">已评 '
+        + Math.max(0, res.totalCount - pending) + ' / ' + UI.esc(res.totalCount) + ' 道'
+        + (res.retryingCount ? ' · ' + UI.esc(res.retryingCount) + ' 道已进入重试' : '')
+        + (res.gradingState === 'REVIEW' ? ' · 等待教师复核' : ' · 评分中') + '</div>' : '')
       + '</div>';
 
     var stats = '<div class="stat-grid" style="margin-bottom:16px">'
       + stat(res.correctCount + ' / ' + res.totalCount, '答对题数')
-      + stat(res.answers.length, '题目数')
+      + stat(res.totalCount, '题目数')
       + (pending > 0 ? stat(pending, '待复核') : '')
       + '</div>';
 
@@ -392,6 +429,7 @@
   });
   document.getElementById('btn-close-detail').addEventListener('click', function () {
     detailVersion++;
+    clearTimeout(pollTimer);
     document.getElementById('detail-card').style.display = 'none';
     currentResult = null;
   });

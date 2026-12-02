@@ -1,0 +1,466 @@
+{
+  "bank": {
+    "name": "四川专升本英语 YY 题库",
+    "subject": "大学英语"
+  },
+  "exams": [
+    {
+      "paperType": "专项训练",
+      "title": "四川专升本大学英语专项 YY-0559 至 YY-0588",
+      "description": "原创专项练习。",
+      "duration": 60,
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0559] Word bank: break, weight, strong, stronger, height, broke, shape, heavy, breaking, weightless, shaped, weigh, broken, strongly, strength.\n\nThe team put the last box on the scale and wrote down its [1]. They wanted a box that was light but also [2] enough to hold several books. One corner of the first box [3] during the test, so they made the bottom thicker. The final box held every book without changing its [4].\n\nChoose the option for blank [3].",
+          "answer": "C",
+          "analysis": "题型：选词填空。难度：较易。测试发生于过去，用 broke 作谓语。",
+          "options": {
+            "A": "broken",
+            "B": "breaking",
+            "C": "broke",
+            "D": "break"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0560] Word bank: break, weight, strong, stronger, height, broke, shape, heavy, breaking, weightless, shaped, weigh, broken, strongly, strength.\n\nThe team put the last box on the scale and wrote down its [1]. They wanted a box that was light but also [2] enough to hold several books. One corner of the first box [3] during the test, so they made the bottom thicker. The final box held every book without changing its [4].\n\nChoose the option for blank [4].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：中等。its 后用名词，承重时保持形状。",
+          "options": {
+            "A": "shape",
+            "B": "heavy",
+            "C": "weightless",
+            "D": "shaped"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0561] Word bank: clearly, distance, cleared, director, distances in, notes, different, distant, directly, clear, directed, clearness, noticing, directions, notice, noticed.\n\nThe library put a sign at the end of the path, but people came from two [1]. A student looked carefully at both sides and [2] that only one of them faced the sign. She made a drawing to show the [3] from each starting point to the library. Two smaller signs could then guide people [4] from either side.\n\nChoose the option for blank [1].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：容易。two 修饰复数名词，指两个方向。",
+          "options": {
+            "A": "directed",
+            "B": "directions",
+            "C": "director",
+            "D": "directly"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0562] Word bank: clearly, distance, cleared, director, distances in, notes, different, distant, directly, clear, directed, clearness, noticing, directions, notice, noticed.\n\nThe library put a sign at the end of the path, but people came from two [1]. A student looked carefully at both sides and [2] that only one of them faced the sign. She made a drawing to show the [3] from each starting point to the library. Two smaller signs could then guide people [4] from either side.\n\nChoose the option for blank [2].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：较易。noticed that 表注意到具体情况。",
+          "options": {
+            "A": "noticed",
+            "B": "notes",
+            "C": "notice",
+            "D": "noticing"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0563] Word bank: clearly, distance, cleared, director, distances in, notes, different, distant, directly, clear, directed, clearness, noticing, directions, notice, noticed.\n\nThe library put a sign at the end of the path, but people came from two [1]. A student looked carefully at both sides and [2] that only one of them faced the sign. She made a drawing to show the [3] from each starting point to the library. Two smaller signs could then guide people [4] from either side.\n\nChoose the option for blank [3].",
+          "answer": "C",
+          "analysis": "题型：选词填空。难度：较易。从一处到另一处的距离用 distance。",
+          "options": {
+            "A": "distant",
+            "B": "different",
+            "C": "distance",
+            "D": "distances in"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0564] Word bank: clearly, distance, cleared, director, distances in, notes, different, distant, directly, clear, directed, clearness, noticing, directions, notice, noticed.\n\nThe library put a sign at the end of the path, but people came from two [1]. A student looked carefully at both sides and [2] that only one of them faced the sign. She made a drawing to show the [3] from each starting point to the library. Two smaller signs could then guide people [4] from either side.\n\nChoose the option for blank [4].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：中等。修饰 guide 的方式，选 clearly。",
+          "options": {
+            "A": "clearly",
+            "B": "clearness",
+            "C": "cleared",
+            "D": "clear"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0565] Word bank: collect, instructions, collecting, send, instructing, firmed, firmly, firmness, collected, sent, firm, instructed, collection, sending, sends, instruct.\n\nThe students wanted to [1] used pens and send them for reuse. They placed a small container beside the door and gave clear [2] on what to leave. To keep the pens from getting wet, the lid closed [3] each time. At the end of the month staff counted the contents before [4] them away.\n\nChoose the option for blank [1].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：容易。want to 后用动词原形。",
+          "options": {
+            "A": "collect",
+            "B": "collecting",
+            "C": "collection",
+            "D": "collected"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0566] Word bank: collect, instructions, collecting, send, instructing, firmed, firmly, firmness, collected, sent, firm, instructed, collection, sending, sends, instruct.\n\nThe students wanted to [1] used pens and send them for reuse. They placed a small container beside the door and gave clear [2] on what to leave. To keep the pens from getting wet, the lid closed [3] each time. At the end of the month staff counted the contents before [4] them away.\n\nChoose the option for blank [2].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：较易。give instructions 表提供清楚说明。",
+          "options": {
+            "A": "instructions",
+            "B": "instructing",
+            "C": "instruct",
+            "D": "instructed"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0567] Word bank: collect, instructions, collecting, send, instructing, firmed, firmly, firmness, collected, sent, firm, instructed, collection, sending, sends, instruct.\n\nThe students wanted to [1] used pens and send them for reuse. They placed a small container beside the door and gave clear [2] on what to leave. To keep the pens from getting wet, the lid closed [3] each time. At the end of the month staff counted the contents before [4] them away.\n\nChoose the option for blank [3].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：较易。firmly 修饰关闭方式。",
+          "options": {
+            "A": "firmly",
+            "B": "firmed",
+            "C": "firmness",
+            "D": "firm"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0568] Word bank: collect, instructions, collecting, send, instructing, firmed, firmly, firmness, collected, sent, firm, instructed, collection, sending, sends, instruct.\n\nThe students wanted to [1] used pens and send them for reuse. They placed a small container beside the door and gave clear [2] on what to leave. To keep the pens from getting wet, the lid closed [3] each time. At the end of the month staff counted the contents before [4] them away.\n\nChoose the option for blank [4].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：中等。介词 before 后接动名词。",
+          "options": {
+            "A": "sent",
+            "B": "sending",
+            "C": "send",
+            "D": "sends"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0569] Word bank: separation, separately, recognized, recognize, recognizing, named, printed, name, print, printer, naming, namely, recognition, printing out, separate, separated.\n\nPeople in the training group brought files to a shared project. Since files from different computers had the same [1], it became easy to open the wrong one. They agreed to put the date in each file name and sort the old copies [2]. After that they could [3] the newest version without opening every file. They still checked the date inside the document before it went to [4].\n\nChoose the option for blank [1].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：容易。文件重名用同一个 name。",
+          "options": {
+            "A": "naming",
+            "B": "name",
+            "C": "namely",
+            "D": "named"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0570] Word bank: separation, separately, recognized, recognize, recognizing, named, printed, name, print, printer, naming, namely, recognition, printing out, separate, separated.\n\nPeople in the training group brought files to a shared project. Since files from different computers had the same [1], it became easy to open the wrong one. They agreed to put the date in each file name and sort the old copies [2]. After that they could [3] the newest version without opening every file. They still checked the date inside the document before it went to [4].\n\nChoose the option for blank [2].",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：较易。副词 separately 修饰分类方式。",
+          "options": {
+            "A": "separation",
+            "B": "separate",
+            "C": "separated",
+            "D": "separately"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0571] Word bank: separation, separately, recognized, recognize, recognizing, named, printed, name, print, printer, naming, namely, recognition, printing out, separate, separated.\n\nPeople in the training group brought files to a shared project. Since files from different computers had the same [1], it became easy to open the wrong one. They agreed to put the date in each file name and sort the old copies [2]. After that they could [3] the newest version without opening every file. They still checked the date inside the document before it went to [4].\n\nChoose the option for blank [3].",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：较易。could 后面接动词原形。",
+          "options": {
+            "A": "recognized",
+            "B": "recognizing",
+            "C": "recognition",
+            "D": "recognize"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0572] Word bank: separation, separately, recognized, recognize, recognizing, named, printed, name, print, printer, naming, namely, recognition, printing out, separate, separated.\n\nPeople in the training group brought files to a shared project. Since files from different computers had the same [1], it became easy to open the wrong one. They agreed to put the date in each file name and sort the old copies [2]. After that they could [3] the newest version without opening every file. They still checked the date inside the document before it went to [4].\n\nChoose the option for blank [4].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：中等。go to print 为准备印刷的常用说法。",
+          "options": {
+            "A": "printed",
+            "B": "print",
+            "C": "printer",
+            "D": "printing out"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0573] Word bank: informing, meaning, comparison, inform, means, explaining, mainly, main, explain, informed, explanation, compared, comparing, compare, information, explained.\n\nAt the end of the meeting, each team received one blank sheet. It had to list the [1] point on the top line. A team could use the space below it to [2] why that point mattered. It was asked to add a small drawing only if it added new [3]. Finally, the sheets were put on the wall so everyone could [4] the solutions.\n\nChoose the option for blank [1].",
+          "answer": "C",
+          "analysis": "题型：选词填空。难度：容易。main 是前置定语，表示主要观点。",
+          "options": {
+            "A": "meaning",
+            "B": "mainly",
+            "C": "main",
+            "D": "means"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0574] Word bank: informing, meaning, comparison, inform, means, explaining, mainly, main, explain, informed, explanation, compared, comparing, compare, information, explained.\n\nAt the end of the meeting, each team received one blank sheet. It had to list the [1] point on the top line. A team could use the space below it to [2] why that point mattered. It was asked to add a small drawing only if it added new [3]. Finally, the sheets were put on the wall so everyone could [4] the solutions.\n\nChoose the option for blank [2].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：较易。use ... to 后动词用原形。",
+          "options": {
+            "A": "explaining",
+            "B": "explain",
+            "C": "explained",
+            "D": "explanation"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0575] Word bank: informing, meaning, comparison, inform, means, explaining, mainly, main, explain, informed, explanation, compared, comparing, compare, information, explained.\n\nAt the end of the meeting, each team received one blank sheet. It had to list the [1] point on the top line. A team could use the space below it to [2] why that point mattered. It was asked to add a small drawing only if it added new [3]. Finally, the sheets were put on the wall so everyone could [4] the solutions.\n\nChoose the option for blank [3].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：较易。new 后需名词 information。",
+          "options": {
+            "A": "informed",
+            "B": "information",
+            "C": "informing",
+            "D": "inform"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0576] Word bank: informing, meaning, comparison, inform, means, explaining, mainly, main, explain, informed, explanation, compared, comparing, compare, information, explained.\n\nAt the end of the meeting, each team received one blank sheet. It had to list the [1] point on the top line. A team could use the space below it to [2] why that point mattered. It was asked to add a small drawing only if it added new [3]. Finally, the sheets were put on the wall so everyone could [4] the solutions.\n\nChoose the option for blank [4].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：中等。could 后用 compare 原形。",
+          "options": {
+            "A": "compare",
+            "B": "comparing",
+            "C": "comparison",
+            "D": "compared"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0577] Word bank: mattered, materials, checker, matter, reusable, checking, reuse, repairing, repair, materially, repaired, reusing, reused, repairs, checked, check.\n\nAn empty room beside the gym had a broken window. School staff [1] the glass before letting the art group use the room. The group wanted to avoid moving all the tables until the window was [2]. When the work was done, the group wrote a list of things it could [3]. Keeping the old shelves meant it needed to buy fewer [4] for the studio.\n\nChoose the option for blank [1].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：容易。过去叙事，checked 作谓语。",
+          "options": {
+            "A": "checked",
+            "B": "checking",
+            "C": "checker",
+            "D": "check"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0578] Word bank: mattered, materials, checker, matter, reusable, checking, reuse, repairing, repair, materially, repaired, reusing, reused, repairs, checked, check.\n\nAn empty room beside the gym had a broken window. School staff [1] the glass before letting the art group use the room. The group wanted to avoid moving all the tables until the window was [2]. When the work was done, the group wrote a list of things it could [3]. Keeping the old shelves meant it needed to buy fewer [4] for the studio.\n\nChoose the option for blank [2].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：较易。被修理应用 be repaired。",
+          "options": {
+            "A": "repaired",
+            "B": "repairing",
+            "C": "repairs",
+            "D": "repair"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0579] Word bank: mattered, materials, checker, matter, reusable, checking, reuse, repairing, repair, materially, repaired, reusing, reused, repairs, checked, check.\n\nAn empty room beside the gym had a broken window. School staff [1] the glass before letting the art group use the room. The group wanted to avoid moving all the tables until the window was [2]. When the work was done, the group wrote a list of things it could [3]. Keeping the old shelves meant it needed to buy fewer [4] for the studio.\n\nChoose the option for blank [3].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：较易。could 后加动词原形。",
+          "options": {
+            "A": "reuse",
+            "B": "reusing",
+            "C": "reused",
+            "D": "reusable"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0580] Word bank: mattered, materials, checker, matter, reusable, checking, reuse, repairing, repair, materially, repaired, reusing, reused, repairs, checked, check.\n\nAn empty room beside the gym had a broken window. School staff [1] the glass before letting the art group use the room. The group wanted to avoid moving all the tables until the window was [2]. When the work was done, the group wrote a list of things it could [3]. Keeping the old shelves meant it needed to buy fewer [4] for the studio.\n\nChoose the option for blank [4].",
+          "answer": "A",
+          "analysis": "题型：选词填空。难度：中等。fewer 接可数复数 materials。",
+          "options": {
+            "A": "materials",
+            "B": "matter",
+            "C": "mattered",
+            "D": "materially"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0581] Word bank: others, asking, another, reader, reads, reading, singleness, single, one other, ask, singly, read, asked, other, asks, singlely.\n\nA student wanted to measure how long it took a group to read a notice. She [1] each person to start at the same point. Some people looked at the pictures first, whereas [2] were beginning with the title. There was no [3] pattern of reading. The student therefore wrote down not just the time but also the first part that people [4].\n\nChoose the option for blank [1].",
+          "answer": "C",
+          "analysis": "题型：选词填空。难度：容易。叙述已做的实验，用 asked。",
+          "options": {
+            "A": "asks",
+            "B": "ask",
+            "C": "asked",
+            "D": "asking"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0582] Word bank: others, asking, another, reader, reads, reading, singleness, single, one other, ask, singly, read, asked, other, asks, singlely.\n\nA student wanted to measure how long it took a group to read a notice. She [1] each person to start at the same point. Some people looked at the pictures first, whereas [2] were beginning with the title. There was no [3] pattern of reading. The student therefore wrote down not just the time but also the first part that people [4].\n\nChoose the option for blank [2].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：较易。另一些人用独立代词 others。",
+          "options": {
+            "A": "other",
+            "B": "others",
+            "C": "one other",
+            "D": "another"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0583] Word bank: others, asking, another, reader, reads, reading, singleness, single, one other, ask, singly, read, asked, other, asks, singlely.\n\nA student wanted to measure how long it took a group to read a notice. She [1] each person to start at the same point. Some people looked at the pictures first, whereas [2] were beginning with the title. There was no [3] pattern of reading. The student therefore wrote down not just the time but also the first part that people [4].\n\nChoose the option for blank [3].",
+          "answer": "C",
+          "analysis": "题型：选词填空。难度：较易。single 作定语修饰 pattern。",
+          "options": {
+            "A": "singleness",
+            "B": "singlely",
+            "C": "single",
+            "D": "singly"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0584] Word bank: others, asking, another, reader, reads, reading, singleness, single, one other, ask, singly, read, asked, other, asks, singlely.\n\nA student wanted to measure how long it took a group to read a notice. She [1] each person to start at the same point. Some people looked at the pictures first, whereas [2] were beginning with the title. There was no [3] pattern of reading. The student therefore wrote down not just the time but also the first part that people [4].\n\nChoose the option for blank [4].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：中等。主语 people，过去式 read 与原形同形。",
+          "options": {
+            "A": "reader",
+            "B": "read",
+            "C": "reads",
+            "D": "reading"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0585] Word bank: prize, place, record, price, vision, visible, guessing, visibly, piece, records of, guesses, recorded, visibility, guess, guessed, recording it.\n\nThe school café began to offer fruit at half price toward the end of the day. Customers could see the new [1] beside the basket. Staff moved the basket nearer the door so that it would be more [2]. They wrote down the amount sold and the amount left, without [3] how well the change had worked. The figures gave them a more reliable [4] of what happened.\n\nChoose the option for blank [1].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：容易。折扣活动里通告实际价格。",
+          "options": {
+            "A": "piece",
+            "B": "price",
+            "C": "prize",
+            "D": "place"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0586] Word bank: prize, place, record, price, vision, visible, guessing, visibly, piece, records of, guesses, recorded, visibility, guess, guessed, recording it.\n\nThe school café began to offer fruit at half price toward the end of the day. Customers could see the new [1] beside the basket. Staff moved the basket nearer the door so that it would be more [2]. They wrote down the amount sold and the amount left, without [3] how well the change had worked. The figures gave them a more reliable [4] of what happened.\n\nChoose the option for blank [2].",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：较易。系表结构需要 visible。",
+          "options": {
+            "A": "visibly",
+            "B": "vision",
+            "C": "visibility",
+            "D": "visible"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0587] Word bank: prize, place, record, price, vision, visible, guessing, visibly, piece, records of, guesses, recorded, visibility, guess, guessed, recording it.\n\nThe school café began to offer fruit at half price toward the end of the day. Customers could see the new [1] beside the basket. Staff moved the basket nearer the door so that it would be more [2]. They wrote down the amount sold and the amount left, without [3] how well the change had worked. The figures gave them a more reliable [4] of what happened.\n\nChoose the option for blank [3].",
+          "answer": "D",
+          "analysis": "题型：选词填空。难度：较易。介词 without 后用动名词。",
+          "options": {
+            "A": "guessed",
+            "B": "guesses",
+            "C": "guess",
+            "D": "guessing"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "category": "选词填空",
+          "content": "[YY-0588] Word bank: prize, place, record, price, vision, visible, guessing, visibly, piece, records of, guesses, recorded, visibility, guess, guessed, recording it.\n\nThe school café began to offer fruit at half price toward the end of the day. Customers could see the new [1] beside the basket. Staff moved the basket nearer the door so that it would be more [2]. They wrote down the amount sold and the amount left, without [3] how well the change had worked. The figures gave them a more reliable [4] of what happened.\n\nChoose the option for blank [4].",
+          "answer": "B",
+          "analysis": "题型：选词填空。难度：中等。单数 record 接 of 表关于事件的记录。",
+          "options": {
+            "A": "records of",
+            "B": "record",
+            "C": "recorded",
+            "D": "recording it"
+          }
+        }
+      ]
+    }
+  ]
+}

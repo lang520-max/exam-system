@@ -54,7 +54,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> {
                 // 公开接口
                 auth.requestMatchers("/api/auth/login", "/api/auth/register",
-                                "/api/auth/refresh", "/api/auth/logout").permitAll()
+                                "/api/auth/refresh", "/api/auth/logout", "/api/auth/demo-accounts").permitAll()
                     // 健康检查：容器 HEALTHCHECK 与 nginx /health 都打这里。
                     // 它不能要求鉴权——否则探针永远拿到 401，容器永远 unhealthy。
                     // 只暴露 health 端点（见 application.yml 的 management.endpoints），

@@ -1,0 +1,408 @@
+{
+  "bank": {
+    "name": "四川专升本新编专项题库｜大学英语",
+    "subject": "大学英语",
+    "description": "原创专项练习题库。"
+  },
+  "exams": [
+    {
+      "title": "四川专升本｜第 4 批｜大学英语｜阅读、翻译与写作",
+      "duration": 65,
+      "paperType": "专项训练",
+      "description": "题号 E231–E260，供专项训练。",
+      "questions": [
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · Quiet Delivery Hours\n\nAn apartment building used to allow deliveries at any time. Drivers often rang several doorbells when nobody answered the first one. Residents working at night complained that daytime noise affected their sleep. Other residents said they could only receive parcels after work. The building manager did not ban daytime deliveries. Instead, she tested a shelf beside the front desk and asked drivers to leave ordinary packages there between noon and four. Residents could collect them until nine at night. A worker at the desk noted the name on each parcel and the time it was picked up.\n\nAfter six weeks, complaints fell, but two residents reported missing parcels. The manager therefore changed the procedure: residents now show a message with the parcel number when they collect an item. Workers still accept ordinary packages during the same hours. Large items and items needing a signature continue to be delivered in person. The manager explained that different parcels call for different procedures.\n\n[E231] Why did night workers complain?",
+          "answer": "B",
+          "analysis": "第一段给出夜间工作者睡眠受到白天门铃影响。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They could not send letters from work.",
+            "B": "The daytime ringing affected their sleep.",
+            "C": "They had to deliver their own parcels.",
+            "D": "The front desk shut in the morning."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · Quiet Delivery Hours\n\nAn apartment building used to allow deliveries at any time. Drivers often rang several doorbells when nobody answered the first one. Residents working at night complained that daytime noise affected their sleep. Other residents said they could only receive parcels after work. The building manager did not ban daytime deliveries. Instead, she tested a shelf beside the front desk and asked drivers to leave ordinary packages there between noon and four. Residents could collect them until nine at night. A worker at the desk noted the name on each parcel and the time it was picked up.\n\nAfter six weeks, complaints fell, but two residents reported missing parcels. The manager therefore changed the procedure: residents now show a message with the parcel number when they collect an item. Workers still accept ordinary packages during the same hours. Large items and items needing a signature continue to be delivered in person. The manager explained that different parcels call for different procedures.\n\n[E232] When could residents collect packages from the shelf system?",
+          "answer": "A",
+          "analysis": "正午到四点是送到前台的时段，居民可领到晚上九点。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Until nine in the evening.",
+            "B": "Only before work.",
+            "C": "Only during one weekend a month.",
+            "D": "Only between noon and four."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 1 · Quiet Delivery Hours\n\nAn apartment building used to allow deliveries at any time. Drivers often rang several doorbells when nobody answered the first one. Residents working at night complained that daytime noise affected their sleep. Other residents said they could only receive parcels after work. The building manager did not ban daytime deliveries. Instead, she tested a shelf beside the front desk and asked drivers to leave ordinary packages there between noon and four. Residents could collect them until nine at night. A worker at the desk noted the name on each parcel and the time it was picked up.\n\nAfter six weeks, complaints fell, but two residents reported missing parcels. The manager therefore changed the procedure: residents now show a message with the parcel number when they collect an item. Workers still accept ordinary packages during the same hours. Large items and items needing a signature continue to be delivered in person. The manager explained that different parcels call for different procedures.\n\n[E233] Why was the collection procedure changed?",
+          "answer": "B",
+          "analysis": "丢件反馈后，增加包裹号码核验。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Drivers stopped using the shelf.",
+            "B": "Two residents reported missing parcels.",
+            "C": "Desk workers wanted to accept only large items.",
+            "D": "Complaints about noise became more common."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 1 · Quiet Delivery Hours\n\nAn apartment building used to allow deliveries at any time. Drivers often rang several doorbells when nobody answered the first one. Residents working at night complained that daytime noise affected their sleep. Other residents said they could only receive parcels after work. The building manager did not ban daytime deliveries. Instead, she tested a shelf beside the front desk and asked drivers to leave ordinary packages there between noon and four. Residents could collect them until nine at night. A worker at the desk noted the name on each parcel and the time it was picked up.\n\nAfter six weeks, complaints fell, but two residents reported missing parcels. The manager therefore changed the procedure: residents now show a message with the parcel number when they collect an item. Workers still accept ordinary packages during the same hours. Large items and items needing a signature continue to be delivered in person. The manager explained that different parcels call for different procedures.\n\n[E234] Which parcels still require delivery in person?",
+          "answer": "B",
+          "analysis": "第二段倒数第二句直接给出两类例外。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Small items with a printed name.",
+            "B": "Large items and items needing a signature.",
+            "C": "Only items with a missing number.",
+            "D": "Every package arriving before noon."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 1 · Quiet Delivery Hours\n\nAn apartment building used to allow deliveries at any time. Drivers often rang several doorbells when nobody answered the first one. Residents working at night complained that daytime noise affected their sleep. Other residents said they could only receive parcels after work. The building manager did not ban daytime deliveries. Instead, she tested a shelf beside the front desk and asked drivers to leave ordinary packages there between noon and four. Residents could collect them until nine at night. A worker at the desk noted the name on each parcel and the time it was picked up.\n\nAfter six weeks, complaints fell, but two residents reported missing parcels. The manager therefore changed the procedure: residents now show a message with the parcel number when they collect an item. Workers still accept ordinary packages during the same hours. Large items and items needing a signature continue to be delivered in person. The manager explained that different parcels call for different procedures.\n\n[E235] What was the manager's main approach?",
+          "answer": "A",
+          "analysis": "从试行货架到根据反馈调整取件流程。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Try a limited change and adjust it after feedback.",
+            "B": "Wait until every resident agreed before doing anything.",
+            "C": "Let drivers set the rules without asking residents.",
+            "D": "Stop all deliveries to protect the residents."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 2 · The Extra Week\n\nA community center ran a short computer course for older adults. On the first day, the teacher demonstrated how to create a document and save it in a folder. Most learners could repeat the steps while looking at a printed guide. By the second class, however, several had forgotten where their files were. When the teacher asked what they had done at home, some said they had used a different computer, and others said they had never opened the guide again.\n\nInstead of teaching another feature in the final class, the teacher added a practice week. Each learner had to create a short note, save it with a name they could remember, close the program, and open the file again from its folder. Those who finished early explained the steps to another learner. The teacher made two small changes to the guide based on where people got stuck. At the end of the course most participants could find their files without asking. The center now plans to include an extra practice week from the start.\n\n[E236] What did the teacher show on the first day?",
+          "answer": "D",
+          "analysis": "首段第二句明确给出创建、保存文档。",
+          "category": "阅读理解",
+          "options": {
+            "A": "How to make a public website.",
+            "B": "How to fix an old computer.",
+            "C": "How to buy a printed guide.",
+            "D": "How to create and save a document."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 2 · The Extra Week\n\nA community center ran a short computer course for older adults. On the first day, the teacher demonstrated how to create a document and save it in a folder. Most learners could repeat the steps while looking at a printed guide. By the second class, however, several had forgotten where their files were. When the teacher asked what they had done at home, some said they had used a different computer, and others said they had never opened the guide again.\n\nInstead of teaching another feature in the final class, the teacher added a practice week. Each learner had to create a short note, save it with a name they could remember, close the program, and open the file again from its folder. Those who finished early explained the steps to another learner. The teacher made two small changes to the guide based on where people got stuck. At the end of the course most participants could find their files without asking. The center now plans to include an extra practice week from the start.\n\n[E237] What was the problem in the second class?",
+          "answer": "B",
+          "analysis": "首段指出部分人找不到文件位置。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Most learners refused to attend the class.",
+            "B": "Some learners could not remember where their files were.",
+            "C": "The teacher had lost the printed guides.",
+            "D": "The machines could no longer open any program."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · The Extra Week\n\nA community center ran a short computer course for older adults. On the first day, the teacher demonstrated how to create a document and save it in a folder. Most learners could repeat the steps while looking at a printed guide. By the second class, however, several had forgotten where their files were. When the teacher asked what they had done at home, some said they had used a different computer, and others said they had never opened the guide again.\n\nInstead of teaching another feature in the final class, the teacher added a practice week. Each learner had to create a short note, save it with a name they could remember, close the program, and open the file again from its folder. Those who finished early explained the steps to another learner. The teacher made two small changes to the guide based on where people got stuck. At the end of the course most participants could find their files without asking. The center now plans to include an extra practice week from the start.\n\n[E238] What did learners who finished early do?",
+          "answer": "C",
+          "analysis": "第二段明确说完成早的人为另一位学员解释步骤。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They printed every note in the folder.",
+            "B": "They went home with the class computer.",
+            "C": "They explained the steps to another learner.",
+            "D": "They started a different course immediately."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · The Extra Week\n\nA community center ran a short computer course for older adults. On the first day, the teacher demonstrated how to create a document and save it in a folder. Most learners could repeat the steps while looking at a printed guide. By the second class, however, several had forgotten where their files were. When the teacher asked what they had done at home, some said they had used a different computer, and others said they had never opened the guide again.\n\nInstead of teaching another feature in the final class, the teacher added a practice week. Each learner had to create a short note, save it with a name they could remember, close the program, and open the file again from its folder. Those who finished early explained the steps to another learner. The teacher made two small changes to the guide based on where people got stuck. At the end of the course most participants could find their files without asking. The center now plans to include an extra practice week from the start.\n\n[E239] Why did the teacher revise the guide?",
+          "answer": "D",
+          "analysis": "修改依据是他们在哪些地方卡住。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Learners asked for a longer final exam.",
+            "B": "The center had stopped teaching documents.",
+            "C": "Participants had already memorized every step.",
+            "D": "She saw where learners were having trouble."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 2 · The Extra Week\n\nA community center ran a short computer course for older adults. On the first day, the teacher demonstrated how to create a document and save it in a folder. Most learners could repeat the steps while looking at a printed guide. By the second class, however, several had forgotten where their files were. When the teacher asked what they had done at home, some said they had used a different computer, and others said they had never opened the guide again.\n\nInstead of teaching another feature in the final class, the teacher added a practice week. Each learner had to create a short note, save it with a name they could remember, close the program, and open the file again from its folder. Those who finished early explained the steps to another learner. The teacher made two small changes to the guide based on where people got stuck. At the end of the course most participants could find their files without asking. The center now plans to include an extra practice week from the start.\n\n[E240] What does the course suggest about learning basic computer skills?",
+          "answer": "B",
+          "analysis": "额外练习后，更多人能独立找回自己保存的文件。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Success comes mainly from learning more features quickly.",
+            "B": "Practising a full task can improve independent performance.",
+            "C": "Watching each demonstration once is enough for everyone.",
+            "D": "Using a guide always prevents mistakes."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 3 · Table for One\n\nA hostel opened a small common room beside its kitchen. It had a large table and several chairs, and guests sometimes left maps and guidebooks for later visitors to use. The hostel kept the lights on until midnight. When guests began using the room to attend online meetings, however, two problems appeared. Their voices made it hard for others to read, and the few seats near wall sockets were often taken for long periods.\n\nRather than reserve the room entirely for either activity, the manager moved one table to the far end of the corridor and put a sign next to it saying “Calls and short meetings.” A few months later she checked booking forms and found that guests rarely needed to reserve the table at all. Most meetings were short, and the sign alone made people aware of the time they were taking. The manager removed the booking form but kept the sign. She also placed a reading lamp in the common room, which had become quieter.\n\n[E241] At first, what did guests sometimes leave for others?",
+          "answer": "A",
+          "analysis": "第一段说明互留地图和指南。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Maps and guidebooks.",
+            "B": "Booking forms.",
+            "C": "Laptop chargers.",
+            "D": "Kitchen chairs."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 3 · Table for One\n\nA hostel opened a small common room beside its kitchen. It had a large table and several chairs, and guests sometimes left maps and guidebooks for later visitors to use. The hostel kept the lights on until midnight. When guests began using the room to attend online meetings, however, two problems appeared. Their voices made it hard for others to read, and the few seats near wall sockets were often taken for long periods.\n\nRather than reserve the room entirely for either activity, the manager moved one table to the far end of the corridor and put a sign next to it saying “Calls and short meetings.” A few months later she checked booking forms and found that guests rarely needed to reserve the table at all. Most meetings were short, and the sign alone made people aware of the time they were taking. The manager removed the booking form but kept the sign. She also placed a reading lamp in the common room, which had become quieter.\n\n[E242] Why did online meetings cause a problem in the common room?",
+          "answer": "D",
+          "analysis": "文中给出噪声和占用近插座座位两个问题。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The hostel asked everyone to attend the meetings.",
+            "B": "The meetings closed the kitchen at midnight.",
+            "C": "The tables were moved before guests arrived.",
+            "D": "People's voices disturbed other guests who were reading."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 3 · Table for One\n\nA hostel opened a small common room beside its kitchen. It had a large table and several chairs, and guests sometimes left maps and guidebooks for later visitors to use. The hostel kept the lights on until midnight. When guests began using the room to attend online meetings, however, two problems appeared. Their voices made it hard for others to read, and the few seats near wall sockets were often taken for long periods.\n\nRather than reserve the room entirely for either activity, the manager moved one table to the far end of the corridor and put a sign next to it saying “Calls and short meetings.” A few months later she checked booking forms and found that guests rarely needed to reserve the table at all. Most meetings were short, and the sign alone made people aware of the time they were taking. The manager removed the booking form but kept the sign. She also placed a reading lamp in the common room, which had become quieter.\n\n[E243] Where did the manager put the table for calls?",
+          "answer": "A",
+          "analysis": "第二段首句明确指出位置。",
+          "category": "阅读理解",
+          "options": {
+            "A": "At the far end of the corridor.",
+            "B": "Inside the kitchen.",
+            "C": "In a guest bedroom.",
+            "D": "Beside the hostel's front door."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 3 · Table for One\n\nA hostel opened a small common room beside its kitchen. It had a large table and several chairs, and guests sometimes left maps and guidebooks for later visitors to use. The hostel kept the lights on until midnight. When guests began using the room to attend online meetings, however, two problems appeared. Their voices made it hard for others to read, and the few seats near wall sockets were often taken for long periods.\n\nRather than reserve the room entirely for either activity, the manager moved one table to the far end of the corridor and put a sign next to it saying “Calls and short meetings.” A few months later she checked booking forms and found that guests rarely needed to reserve the table at all. Most meetings were short, and the sign alone made people aware of the time they were taking. The manager removed the booking form but kept the sign. She also placed a reading lamp in the common room, which had become quieter.\n\n[E244] Why was the booking form removed?",
+          "answer": "A",
+          "analysis": "少数人需要预约，多数通话短，提示牌已经有效。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Guests hardly needed reservations for the short meetings.",
+            "B": "The room was used only for meals.",
+            "C": "The hostel no longer allowed calls.",
+            "D": "Nobody could read the sign."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 3 · Table for One\n\nA hostel opened a small common room beside its kitchen. It had a large table and several chairs, and guests sometimes left maps and guidebooks for later visitors to use. The hostel kept the lights on until midnight. When guests began using the room to attend online meetings, however, two problems appeared. Their voices made it hard for others to read, and the few seats near wall sockets were often taken for long periods.\n\nRather than reserve the room entirely for either activity, the manager moved one table to the far end of the corridor and put a sign next to it saying “Calls and short meetings.” A few months later she checked booking forms and found that guests rarely needed to reserve the table at all. Most meetings were short, and the sign alone made people aware of the time they were taking. The manager removed the booking form but kept the sign. She also placed a reading lamp in the common room, which had become quieter.\n\n[E245] Which title best describes the passage?",
+          "answer": "A",
+          "analysis": "全文主线是协调阅读和线上通话的空间需求。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Making Room for Different Uses in a Hostel",
+            "B": "How to Choose the Best Travel Guide",
+            "C": "The History of a Hostel Kitchen",
+            "D": "The Best Time to Make an Online Booking"
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 4 · A Stall at the Market\n\nSeveral students wanted to sell small plants at the spring market to support their school garden. They had enough pots and labels, but they could not agree on how many plants to prepare. One student suggested asking visitors how many they would like to buy. Another pointed out that people might give a high number when they were only answering a question, without actually buying that many on the day.\n\nThe group planted thirty small pots first. It put a sign at school asking people to reserve a pot by writing their names down. After two weeks, twenty-four pots had been reserved, and the students decided to plant fifteen more. To allow some choice for visitors who had not reserved, they always kept at least ten pots for direct sale. All but four pots were sold. The students donated those four to a local playgroup. Next time, they want to keep records of which plants sell first, so they can choose a better mix.\n\n[E246] What did the students want to support?",
+          "answer": "A",
+          "analysis": "文章首句交代销售目的。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Their school garden.",
+            "B": "A plant shop outside the city.",
+            "C": "A new college library.",
+            "D": "A bus service."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 4 · A Stall at the Market\n\nSeveral students wanted to sell small plants at the spring market to support their school garden. They had enough pots and labels, but they could not agree on how many plants to prepare. One student suggested asking visitors how many they would like to buy. Another pointed out that people might give a high number when they were only answering a question, without actually buying that many on the day.\n\nThe group planted thirty small pots first. It put a sign at school asking people to reserve a pot by writing their names down. After two weeks, twenty-four pots had been reserved, and the students decided to plant fifteen more. To allow some choice for visitors who had not reserved, they always kept at least ten pots for direct sale. All but four pots were sold. The students donated those four to a local playgroup. Next time, they want to keep records of which plants sell first, so they can choose a better mix.\n\n[E247] What concern was raised about simply asking visitors how many plants they wanted?",
+          "answer": "A",
+          "analysis": "第一段区分口头意愿和实际购买。",
+          "category": "阅读理解",
+          "options": {
+            "A": "People's answers might be higher than their actual purchases.",
+            "B": "Visitors might not be able to write their names.",
+            "C": "The plants might grow too slowly if sold early.",
+            "D": "People might buy too many pots before the survey."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 4 · A Stall at the Market\n\nSeveral students wanted to sell small plants at the spring market to support their school garden. They had enough pots and labels, but they could not agree on how many plants to prepare. One student suggested asking visitors how many they would like to buy. Another pointed out that people might give a high number when they were only answering a question, without actually buying that many on the day.\n\nThe group planted thirty small pots first. It put a sign at school asking people to reserve a pot by writing their names down. After two weeks, twenty-four pots had been reserved, and the students decided to plant fifteen more. To allow some choice for visitors who had not reserved, they always kept at least ten pots for direct sale. All but four pots were sold. The students donated those four to a local playgroup. Next time, they want to keep records of which plants sell first, so they can choose a better mix.\n\n[E248] How many pots were reserved in the first two weeks?",
+          "answer": "D",
+          "analysis": "第二段直接给出 24。",
+          "category": "阅读理解",
+          "options": {
+            "A": "Thirty.",
+            "B": "Fifteen.",
+            "C": "Ten.",
+            "D": "Twenty-four."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 1,
+          "score": 2,
+          "content": "Passage 4 · A Stall at the Market\n\nSeveral students wanted to sell small plants at the spring market to support their school garden. They had enough pots and labels, but they could not agree on how many plants to prepare. One student suggested asking visitors how many they would like to buy. Another pointed out that people might give a high number when they were only answering a question, without actually buying that many on the day.\n\nThe group planted thirty small pots first. It put a sign at school asking people to reserve a pot by writing their names down. After two weeks, twenty-four pots had been reserved, and the students decided to plant fifteen more. To allow some choice for visitors who had not reserved, they always kept at least ten pots for direct sale. All but four pots were sold. The students donated those four to a local playgroup. Next time, they want to keep records of which plants sell first, so they can choose a better mix.\n\n[E249] What happened to the four unsold pots?",
+          "answer": "A",
+          "analysis": "第二段倒数第二句说明赠送给本地儿童活动小组。",
+          "category": "阅读理解",
+          "options": {
+            "A": "They were given to a local playgroup.",
+            "B": "They were sent back to a large shop.",
+            "C": "They were kept in a market office.",
+            "D": "They were thrown away."
+          }
+        },
+        {
+          "type": 0,
+          "difficulty": 2,
+          "score": 2,
+          "content": "Passage 4 · A Stall at the Market\n\nSeveral students wanted to sell small plants at the spring market to support their school garden. They had enough pots and labels, but they could not agree on how many plants to prepare. One student suggested asking visitors how many they would like to buy. Another pointed out that people might give a high number when they were only answering a question, without actually buying that many on the day.\n\nThe group planted thirty small pots first. It put a sign at school asking people to reserve a pot by writing their names down. After two weeks, twenty-four pots had been reserved, and the students decided to plant fifteen more. To allow some choice for visitors who had not reserved, they always kept at least ten pots for direct sale. All but four pots were sold. The students donated those four to a local playgroup. Next time, they want to keep records of which plants sell first, so they can choose a better mix.\n\n[E250] What do the students plan to record next time?",
+          "answer": "C",
+          "analysis": "末句说明销售先后有助于选择更合适的品种组合。",
+          "category": "阅读理解",
+          "options": {
+            "A": "The name of every visitor nearby.",
+            "B": "The number of market workers only.",
+            "C": "Which kinds of plants sell first.",
+            "D": "The exact weight of each plant."
+          }
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "[E251] Translate into Chinese: Please return the room key before you leave the building.",
+          "answer": "离开这栋楼前，请归还房间钥匙。",
+          "analysis": "before 引出时间关系；return 在这里表示归还。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E252] Translate into Chinese: Neither of the two routes is suitable if you are carrying heavy bags.",
+          "answer": "如果你提着很重的包，这两条路线都不合适。",
+          "analysis": "neither 表示两者均不，if 引出条件。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E253] Translate into Chinese: The new schedule gives students a choice between joining the morning group and staying for the afternoon session.",
+          "answer": "新时间表让学生可以选择参加上午组，或留下来参加下午的活动。",
+          "analysis": "give sb. a choice between A and B 表示给某人两项选择。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E254] Translate into Chinese: What the volunteers learned during the trial will help them decide how to run the service next year.",
+          "answer": "志愿者在试行期间了解到的情况，将帮助他们决定明年如何开展这项服务。",
+          "analysis": "what 引导主语从句，how to run 是 decide 的宾语。",
+          "category": "英译汉"
+        },
+        {
+          "type": 4,
+          "difficulty": 1,
+          "score": 5,
+          "content": "[E255] 译成英语：请先检查网址，再打开链接。",
+          "answer": "Please check the website address before opening the link.",
+          "analysis": "可用 before doing，也可用 Check the website address first, and then open the link.。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E256] 译成英语：尽管时间有限，他们还是完成了所有工作。",
+          "answer": "Although time was limited, they finished all the work.",
+          "analysis": "although 引导让步，后半句为主句；work 表工作量时不可数。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E257] 译成英语：我想知道你是否已经收到了那份通知。",
+          "answer": "I'd like to know whether you have received the notice.",
+          "analysis": "whether 或 if 引导宾语从句；have received 表示已收到。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 5,
+          "content": "[E258] 译成英语：那是我们去年一起参观的工厂。",
+          "answer": "That is the factory we visited together last year.",
+          "analysis": "factory 为先行词，关系代词在定语从句中作 visited 的宾语，可省略。",
+          "category": "汉译英"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 15,
+          "content": "[E259] Write an email of at least 100 words to a teacher asking to change the date of a group presentation. Explain the reason, propose two alternative dates, and say what the group has already finished.",
+          "answer": "Dear Ms. Chen,\n\nI am writing on behalf of our group to ask whether we could change the date of our presentation. We are scheduled to present this Thursday, but two members must attend a required training session at the same time. They are responsible for explaining the results, so it would be difficult for the other members to cover those parts well. We would be available next Monday morning or next Tuesday afternoon, depending on your schedule. We have already collected our information, completed the slides and practised most of the talk together. We can send you the slides this week if that would be helpful. Thank you for considering our request.\n\nBest wishes,\n\nLi Hua",
+          "analysis": "理由明确，两项可行备选时间和已完成进度完整，邮件礼貌且正文至少 100 词。 参考范文正文 110 词。",
+          "category": "短文写作"
+        },
+        {
+          "type": 4,
+          "difficulty": 2,
+          "score": 15,
+          "content": "[E260] Write at least 100 words about a time when you solved a problem with other people. Describe the problem, how responsibilities were shared, and what you learned.",
+          "answer": "Last term our class planned an exhibition, but the display boards arrived one day late. We had only two hours before visitors were due to come in. At first everyone tried to do the same job, and some posters were left on the floor. We stopped for a short discussion and divided the work. Two students put the boards together, three checked the posters, and I wrote simple signs so visitors could find each section. Another classmate walked through the room to check that nothing blocked the doors. We finished before the exhibition opened. I learned that agreeing on responsibilities can save more time than simply asking everyone to work faster.",
+          "analysis": "描述问题、具体分工和所得经验，叙事清楚、时态一致，正文至少 100 词。 参考范文正文 111 词。",
+          "category": "短文写作"
+        }
+      ],
+      "passScore": 66
+    }
+  ]
+}
